@@ -1,0 +1,91 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大连天气网页 - 陈依然 24001010703</title>
+  <link rel="stylesheet" href="css/chen_common.css">
+  <link rel="stylesheet" href="css/chen_weather.css">
+</head>
+<body>
+  <a href="index.html" class="chen_back-home">‹ 返回首页</a>
+
+  <div class="chen_app">
+    <!-- 顶部实时天气 -->
+    <header class="chen_hero">
+      <img class="chen_hero-bg" src="images/weather_sunny.jpg" alt="大连晴空天气背景">
+      <span class="chen_notice">☁</span>
+      <div class="chen_hero-info">
+        <h1 class="chen_city" id="chen_city">大连</h1>
+        <p class="chen_temp"><span id="chen_temp">--</span>℃</p>
+        <p class="chen_cond"><span id="chen_cond">加载中</span> · <span id="chen_aqi">--</span></p>
+        <p class="chen_hero-extra">
+          <span>湿度 <b id="chen_humidity">--</b></span>
+          <span id="chen_wind">--</span>
+        </p>
+      </div>
+    </header>
+
+    <!-- 逐小时预报 -->
+    <section class="chen_block">
+      <h2 class="chen_section-title">逐小时预报</h2>
+      <ul class="chen_hourly" id="chen_hourly-list">
+        <li class="chen_hourly-item">数据加载中…</li>
+      </ul>
+    </section>
+
+    <!-- 城市天气图片 -->
+    <section class="chen_block">
+      <h2 class="chen_section-title">城市天气</h2>
+      <div class="chen_city-scroll">
+        <img class="chen_city-pic" src="images/weather_sunny.jpg" alt="大连晴空">
+        <img class="chen_city-pic" src="images/weather_rain.jpg" alt="城市雨天">
+        <img class="chen_city-pic" src="images/weather_sunset.jpg" alt="城市晚霞">
+        <img class="chen_city-pic" src="images/weather_snow1.jpg" alt="城市雪景">
+      </div>
+    </section>
+
+    <!-- 未来几天 -->
+    <section class="chen_block">
+      <h2 class="chen_section-title">未来几天</h2>
+      <ul class="chen_forecast" id="chen_forecast-list">
+        <li class="chen_forecast-item">数据加载中…</li>
+      </ul>
+    </section>
+
+    <!-- 天气热榜 -->
+    <section class="chen_block">
+      <h2 class="chen_section-title">大连天气热榜</h2>
+      <ul class="chen_hot" id="chen_hot-list">
+        <li class="chen_hot-item">数据加载中…</li>
+      </ul>
+    </section>
+
+    <!-- 天气小贴士 -->
+    <section class="chen_block">
+      <h2 class="chen_section-title">天气小贴士</h2>
+      <p class="chen_tip" id="chen_tip">数据加载中…</p>
+    </section>
+
+    <!-- 后端接口与数据 -->
+    <section class="chen_block chen_api">
+      <h2 class="chen_section-title">后端接口链接与数据</h2>
+      <p class="chen_api-url">
+        接口地址：
+        <a href="/api/weather/all" target="_blank" id="chen_api-link">GET /api/weather/all</a>
+      </p>
+      <p class="chen_api-url chen_api-sub">
+        分接口：
+        <a href="/api/weather/current" target="_blank">/api/weather/current</a>
+        <a href="/api/weather/hourly" target="_blank">/api/weather/hourly</a>
+        <a href="/api/weather/forecast" target="_blank">/api/weather/forecast</a>
+        <a href="/api/weather/hot" target="_blank">/api/weather/hot</a>
+      </p>
+      <pre class="chen_api-json" id="chen_api-json">数据加载中…</pre>
+    </section>
+  </div>
+
+  <script src="js/chen_weather.js"></script>
+</body>
+</html>

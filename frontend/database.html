@@ -1,0 +1,47 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接测试 - 陈依然 24001010703</title>
+  <link rel="stylesheet" href="css/chen_common.css">
+  <link rel="stylesheet" href="css/chen_database.css">
+</head>
+<body>
+  <a href="index.html" class="chen_back-home">‹ 返回首页</a>
+
+  <main class="chen_db-wrap">
+    <section class="chen_db-card">
+      <h1 class="chen_db-title">MySQL 数据库连接测试</h1>
+      <p class="chen_db-sub">输入用户名与密码，测试后端能否成功连接 MySQL 数据库</p>
+
+      <form class="chen_db-form" id="chen_db-form">
+        <label class="chen_db-label" for="chen_username">用户名</label>
+        <input class="chen_db-input" type="text" id="chen_username" value="root" placeholder="请输入数据库用户名" autocomplete="off">
+
+        <label class="chen_db-label" for="chen_password">密码</label>
+        <input class="chen_db-input" type="password" id="chen_password" value="root" placeholder="请输入数据库密码">
+
+        <label class="chen_db-label" for="chen_host">主机地址</label>
+        <input class="chen_db-input" type="text" id="chen_host" value="127.0.0.1" placeholder="默认 127.0.0.1">
+
+        <button class="chen_db-btn" type="submit" id="chen_submit">连接数据库</button>
+      </form>
+
+      <div class="chen_db-result" id="chen_result">
+        <p class="chen_db-result-title">测试结果</p>
+        <p class="chen_db-result-text" id="chen_result-text">尚未测试，请填写信息后点击“连接数据库”。</p>
+        <pre class="chen_db-json" id="chen_result-json"></pre>
+      </div>
+
+      <p class="chen_db-api">
+        接口地址：<a href="/api/db/test" target="_blank">POST /api/db/test</a>
+        （参数：chen_username、chen_password、chen_host）
+      </p>
+    </section>
+  </main>
+
+  <script src="js/chen_database.js"></script>
+</body>
+</html>

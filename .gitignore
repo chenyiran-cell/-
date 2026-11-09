@@ -1,0 +1,13 @@
+# 依赖与运行产物
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# 环境变量（数据库凭据）
+.env
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

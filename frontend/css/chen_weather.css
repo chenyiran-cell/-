@@ -1,0 +1,311 @@
+/* 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash */
+/* 功能：大连天气页面样式 */
+
+body {
+  background: #f2f5fa;
+}
+
+.chen_app {
+  max-width: 560px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-bottom: 30px;
+  background: #f2f5fa;
+  box-shadow: 0 0 30px rgba(30, 50, 80, 0.1);
+}
+
+/* 顶部大图区域 */
+.chen_hero {
+  position: relative;
+  height: 290px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chen_hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chen_hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 30, 55, 0.18), rgba(5, 30, 55, 0.42));
+}
+
+.chen_hero-info {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.38);
+}
+
+.chen_city {
+  font-size: 26px;
+  letter-spacing: 4px;
+}
+
+.chen_temp {
+  font-size: 66px;
+  font-weight: 300;
+  line-height: 1.1;
+  margin-top: 6px;
+}
+
+.chen_cond {
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+.chen_hero-extra {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.chen_notice {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 16px;
+  color: #2b6cb0;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+/* 通用板块 */
+.chen_block {
+  margin-top: 12px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(30, 50, 80, 0.05);
+}
+
+.chen_block:first-of-type {
+  margin-top: 0;
+}
+
+/* 逐小时预报 */
+.chen_hourly {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 0 16px 18px;
+  scrollbar-width: none;
+}
+
+.chen_hourly::-webkit-scrollbar {
+  display: none;
+}
+
+.chen_hourly-item {
+  flex: 0 0 62px;
+  text-align: center;
+  padding: 10px 0;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #7a8ea6;
+  background: #f6f9fd;
+}
+
+.chen_hourly-cond {
+  display: block;
+  margin: 8px 0 6px;
+  font-size: 13px;
+  color: #22324a;
+}
+
+.chen_hourly-temp {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2b6cb0;
+}
+
+/* 城市天气横向滚动 */
+.chen_city-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 0 16px 18px;
+  scrollbar-width: none;
+}
+
+.chen_city-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.chen_city-pic {
+  flex: 0 0 150px;
+  height: 100px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* 未来几天 */
+.chen_forecast {
+  list-style: none;
+  padding: 0 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chen_forecast-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f6f9fd;
+}
+
+.chen_forecast-pic {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+.chen_forecast-name {
+  margin-left: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #22324a;
+}
+
+.chen_forecast-desc {
+  margin-left: auto;
+  font-size: 13px;
+  color: #62778f;
+}
+
+/* 天气热榜 */
+.chen_hot {
+  list-style: none;
+  padding: 0 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chen_hot-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f6f9fd;
+}
+
+.chen_hot-rank {
+  flex: 0 0 22px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #b9c6d6;
+  text-align: center;
+}
+
+.chen_hot-rank-1 {
+  color: #e5484d;
+}
+
+.chen_hot-rank-2 {
+  color: #f5872e;
+}
+
+.chen_hot-rank-3 {
+  color: #e2b203;
+}
+
+.chen_hot-pic {
+  width: 54px;
+  height: 54px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+.chen_hot-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.chen_hot-title {
+  font-size: 14px;
+  color: #22324a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chen_hot-num {
+  font-size: 12px;
+  color: #8fa2b8;
+}
+
+/* 天气小贴士 */
+.chen_tip {
+  padding: 0 16px 18px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #62778f;
+}
+
+/* 接口信息 */
+.chen_api {
+  padding-bottom: 18px;
+}
+
+.chen_api-url {
+  padding: 0 16px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #62778f;
+  word-break: break-all;
+}
+
+.chen_api-url a {
+  color: #2b6cb0;
+  text-decoration: underline;
+}
+
+.chen_api-sub {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chen_api-json {
+  margin: 12px 16px 0;
+  padding: 14px;
+  max-height: 320px;
+  overflow: auto;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #d9e7f5;
+  background: #12263a;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}

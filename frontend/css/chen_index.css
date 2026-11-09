@@ -1,0 +1,186 @@
+/* 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash */
+/* 功能：首页样式（canvas 背景 + 页面导航） */
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: linear-gradient(160deg, #0b2a4a 0%, #14476e 45%, #1f6f8b 100%);
+}
+
+/* canvas 背景动画 */
+.chen_canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+}
+
+.chen_index-wrap {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.chen_index-card {
+  width: 100%;
+  max-width: 620px;
+  padding: 38px 40px 28px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 22px 60px rgba(3, 20, 40, 0.38);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #ffffff;
+  animation: chen_fade-up 0.7s ease both;
+}
+
+@keyframes chen_fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chen_index-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.chen_index-title {
+  font-size: 36px;
+  letter-spacing: 3px;
+  text-shadow: 0 6px 20px rgba(0, 20, 40, 0.4);
+}
+
+.chen_index-sub {
+  margin-top: 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.chen_index-info {
+  margin: 24px 0 26px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.chen_index-info-row {
+  display: flex;
+  align-items: center;
+  padding: 7px 0;
+  font-size: 14px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+}
+
+.chen_index-info-row:last-child {
+  border-bottom: none;
+}
+
+.chen_index-info-row dt {
+  width: 92px;
+  color: rgba(255, 255, 255, 0.68);
+  letter-spacing: 1px;
+}
+
+.chen_index-info-row dd {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* 页面导航 */
+.chen_index-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chen_nav-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1f3350;
+  transition: transform 0.22s, box-shadow 0.22s, background 0.22s;
+}
+
+.chen_nav-link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0, 20, 40, 0.28);
+  background: #ffffff;
+}
+
+.chen_nav-icon {
+  flex: 0 0 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  color: #ffffff;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4a90e2, #2b6cb0);
+}
+
+.chen_nav-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.chen_nav-text strong {
+  font-size: 15px;
+}
+
+.chen_nav-text em {
+  font-style: normal;
+  font-size: 12px;
+  color: #7a8ea6;
+}
+
+.chen_nav-arrow {
+  color: #b9c6d6;
+  font-size: 20px;
+}
+
+.chen_index-foot {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 520px) {
+  .chen_index-card {
+    padding: 28px 22px 22px;
+  }
+  .chen_index-title {
+    font-size: 28px;
+  }
+}

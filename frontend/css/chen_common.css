@@ -1,0 +1,72 @@
+/* 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash */
+/* 功能：全站公共样式 */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  color: #22324a;
+  background: #eef3f9;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 页面顶部返回首页按钮 */
+.chen_back-home {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  z-index: 20;
+  padding: 6px 14px;
+  font-size: 14px;
+  color: #2b6cb0;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 20px;
+  box-shadow: 0 4px 14px rgba(40, 60, 90, 0.14);
+  transition: all 0.2s;
+}
+
+.chen_back-home:hover {
+  color: #1a4f8a;
+  transform: translateX(-2px);
+}
+
+/* 页面通用标题 */
+.chen_section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f3350;
+  padding: 16px 16px 10px;
+}
+
+/* 通用提示条 */
+.chen_hint {
+  margin: 0 16px 16px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  border-radius: 10px;
+  background: #f1f6fd;
+  color: #4a6280;
+  word-break: break-all;
+}
+
+.chen_hint-success {
+  background: #e9f8ee;
+  color: #1f7a43;
+  border-left: 4px solid #34a853;
+}
+
+.chen_hint-error {
+  background: #fdecec;
+  color: #b3261e;
+  border-left: 4px solid #e5484d;
+}

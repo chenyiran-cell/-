@@ -1,64 +1,125 @@
-<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>大连天气网页 | 陈依然 24001010703</title>
-  <link rel="stylesheet" href="css/chen_common.css">
-  <link rel="stylesheet" href="css/chen_index.css">
+  <title>陈依然 · 作品集 | 大连天气网页与 AI 应用</title>
+  <meta name="description" content="陈依然（24001010703）的 Web 应用开发实训项目：个人简历、Supabase AI 新闻、大连天气网页与 AI 应用集合。">
+  <link rel="stylesheet" href="css/chen_home.css">
 </head>
-<body>
-  <canvas id="chen_canvas" class="chen_canvas"></canvas>
+<body class="chen_home-body">
+  <canvas id="chen_home_canvas" class="chen_home-canvas"></canvas>
+  <div class="chen_home-glow"></div>
 
-  <main class="chen_index-wrap">
-    <section class="chen_index-card">
-      <p class="chen_index-badge">WEB 应用开发实训项目</p>
-      <h1 class="chen_index-title">大连天气网页</h1>
-      <p class="chen_index-sub">基于 Node.js + Express + MySQL 的天气数据展示网站</p>
+  <header class="chen_home-topbar">
+    <div class="chen_home-brand">
+      <span class="chen_home-brand-mark">陈</span>
+      <span>陈依然 · Web 应用开发实训项目</span>
+    </div>
+    <div class="chen_home-topbar-meta">
+      <span>STUDENT 24001010703</span>
+      <span>LOCAL :8703</span>
+    </div>
+  </header>
 
-      <dl class="chen_index-info">
-        <div class="chen_index-info-row">
-          <dt>姓　　名</dt>
-          <dd>陈依然</dd>
-        </div>
-        <div class="chen_index-info-row">
-          <dt>学　　号</dt>
-          <dd>24001010703</dd>
-        </div>
-        <div class="chen_index-info-row">
-          <dt>项目名称</dt>
-          <dd>大连天气网页</dd>
-        </div>
-        <div class="chen_index-info-row">
-          <dt>项目类别</dt>
-          <dd>Web 前端 + 后端综合实训项目</dd>
-        </div>
-      </dl>
+  <nav class="chen_home-nav">
+    <a href="index.html" class="chen_home-nav-link chen_home-nav-active">首页</a>
+    <a href="weather.html" class="chen_home-nav-link">大连天气</a>
+    <a href="article.html" class="chen_home-nav-link">天气图文</a>
+    <a href="ai-news.html" class="chen_home-nav-link">AI 新闻</a>
+    <a href="kb.html" class="chen_home-nav-link">知识库</a>
+    <a href="reviews.html" class="chen_home-nav-link">评论分析</a>
+    <a href="ai.html" class="chen_home-nav-link">图像语音</a>
+    <a href="chat.html" class="chen_home-nav-link">多轮对话</a>
+    <a href="profile.html" class="chen_home-nav-link">个人中心</a>
+    <a href="login.html" class="chen_home-nav-link">登录 / 注册</a>
+    <a href="admin.html" class="chen_home-nav-link">后台管理</a>
+  </nav>
 
-      <nav class="chen_index-nav">
-        <a class="chen_nav-link" href="weather.html">
-          <span class="chen_nav-icon">☀</span>
-          <span class="chen_nav-text">
-            <strong>大连天气网页</strong>
-            <em>实时天气 / 逐小时 / 未来几天 / 天气热榜</em>
-          </span>
-          <span class="chen_nav-arrow">›</span>
+  <main class="chen_home-shell">
+    <section class="chen_home-hero">
+      <p class="chen_home-eyebrow">Dalian Weather · AI Application</p>
+      <h1 class="chen_home-title">你好，我是<em>陈依然</em></h1>
+      <p class="chen_home-lede">
+        一个以原生 HTML / CSS / JavaScript 打底、用 Node.js + Express + MySQL 与 Supabase 云端能力搭建的课程项目作品集。
+        这里放着我最想给你看的两样东西：一份完整的个人简历，和一个实时的 AI 新闻频道。
+      </p>
+      <div class="chen_home-meta">
+        <span>姓名 <b>陈依然</b></span>
+        <span>学号 <b>24001010703</b></span>
+        <span>项目 <b>大连天气网页</b></span>
+        <span>时间 <b>2026-11</b></span>
+      </div>
+      <div class="chen_home-cta">
+        <a class="chen_home-btn chen_home-btn-primary" href="resume-chen-yiran/resume-chen-yiran.html">
+          查看我的简历 <span>→</span>
         </a>
-        <a class="chen_nav-link" href="database.html">
-          <span class="chen_nav-icon">▤</span>
-          <span class="chen_nav-text">
-            <strong>数据库连接测试</strong>
-            <em>输入 MySQL 账号密码，验证数据库连通性</em>
-          </span>
-          <span class="chen_nav-arrow">›</span>
-        </a>
-      </nav>
-
-      <p class="chen_index-foot">后端服务端口 8703 · 所有数据来自 MySQL 数据库</p>
+        <a class="chen_home-btn chen_home-btn-ghost" href="ai-news.html">浏览 AI 新闻</a>
+      </div>
     </section>
+
+    <section class="chen_home-entries">
+      <a class="chen_home-card chen_home-card-featured chen_home-card-resume" href="resume-chen-yiran/resume-chen-yiran.html">
+        <span class="chen_home-card-tag">★ 重点推荐</span>
+        <h2 class="chen_home-card-title">陈依然 · 个人简历</h2>
+        <p class="chen_home-card-desc">
+          求职方向、项目经历、技术栈与联系方式集中在一页，深色玻璃质感排版，支持桌面与手机阅读。
+        </p>
+        <ul class="chen_home-card-points">
+          <li>教育背景与求职意向</li>
+          <li>项目经历与作品链接</li>
+          <li>技能清单与证书</li>
+          <li>联系方式一览</li>
+        </ul>
+        <div class="chen_home-card-visual" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <span class="chen_home-card-go">打开简历</span>
+      </a>
+
+      <a class="chen_home-card chen_home-card-news" href="ai-news.html">
+        <span class="chen_home-card-tag">Supabase 云端数据</span>
+        <h2 class="chen_home-card-title">AI 新闻</h2>
+        <p class="chen_home-card-desc">
+          直连 Supabase 数据库的新闻列表，支持关键字搜索、分类筛选与分页加载，数据实时读取、只读公开。
+        </p>
+        <ul class="chen_home-card-points">
+          <li>20 条真实业务数据</li>
+          <li>搜索 + 分类 + 加载更多</li>
+        </ul>
+        <div class="chen_home-card-visual" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <span class="chen_home-card-go">进入新闻列表</span>
+      </a>
+    </section>
+
+    <section class="chen_home-pages">
+      <h2 class="chen_home-pages-title">站点页面一览</h2>
+      <p class="chen_home-pages-sub">前台 10 个页面 + 后台管理，全部由本地 Express 静态托管，数据来自 MySQL 与后端接口</p>
+      <ul class="chen_home-page-list">
+        <li><a href="weather.html"><b>大连天气主页</b><span>实时天气、逐小时、未来预报与热榜</span></a></li>
+        <li><a href="article.html"><b>天气图文列表</b><span>MySQL 图文数据、关键字搜索、按账号点赞</span></a></li>
+        <li><a href="article-detail.html?chen_id=1"><b>图文详情页</b><span>URL 传参 chen_id、完整正文与相关推荐</span></a></li>
+        <li><a href="kb.html"><b>知识库问答</b><span>上传文件、切分检索、大模型问答</span></a></li>
+        <li><a href="reviews.html"><b>评论情感分析</b><span>上传 Excel 批量分析好中差评</span></a></li>
+        <li><a href="ai.html"><b>图像与语音识别</b><span>拍照识别与现场录音转写</span></a></li>
+        <li><a href="chat.html"><b>多轮对话</b><span>历史摘要压缩的长对话</span></a></li>
+        <li><a href="profile.html"><b>个人中心</b><span>账号资料、我的点赞、修改密码</span></a></li>
+        <li><a href="login.html"><b>登录 / 注册</b><span>表单校验、SHA-256 密码、登录态保持</span></a></li>
+        <li><a href="admin.html"><b>后台管理</b><span>图文 / 预报 / 账号三实体 CRUD 与 ECharts 仪表盘</span></a></li>
+      </ul>
+    </section>
+
+    <p class="chen_home-note">// 简历与新闻页均可通过 Express 静态托管直接访问</p>
   </main>
 
-  <script src="js/chen_index.js"></script>
+  <footer class="chen_home-footer">
+    <span>陈依然 · 24001010703 · 大连天气网页</span>
+    <span>原生前端 / Node.js + Express + MySQL / Supabase</span>
+  </footer>
+
+  <script src="js/chen_home.js"></script>
 </body>
 </html>

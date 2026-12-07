@@ -1,0 +1,236 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>页面说明 · 知识库智能客服 | 陈依然 24001010703</title>
+  <meta name="description" content="上传 PDF / TXT / MD 构建专属知识库，后端先检索相关片段，再交给大模型基于资料回答并给出引用来源。">
+  <link rel="stylesheet" href="../css/chen_home.css">
+</head>
+<body class="chen_doc-body" data-chen-page="kb">
+  <div class="chen_doc-layout">
+    <aside class="chen_doc-side">
+      <div class="chen_doc-side-brand">
+        <span class="chen_home-brand-mark">陈</span>
+        <span>接口说明页</span>
+      </div>
+      <p class="chen_doc-side-sub">陈依然 · 24001010703<br>12 个页面 / 接口</p>
+      <p class="chen_doc-side-group">Pages</p>
+      <ul class="chen_doc-side-list">
+        <li><a class="chen_doc-side-link" data-chen-page="weather" href="chen_doc_weather.html"><b>01</b><span>大连天气网页</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="article" href="chen_doc_article.html"><b>02</b><span>大连天气图文列表</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="chat" href="chen_doc_chat.html"><b>03</b><span>AI 聊天助手</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="kb" href="chen_doc_kb.html"><b>04</b><span>知识库智能客服</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="reviews" href="chen_doc_reviews.html"><b>05</b><span>商业评论情感分析</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="ai" href="chen_doc_ai.html"><b>06</b><span>AI 图像与语音识别</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="database" href="chen_doc_database.html"><b>07</b><span>数据库连接测试</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="login" href="chen_doc_login.html"><b>08</b><span>账号登录</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="register" href="chen_doc_register.html"><b>09</b><span>注册新账号</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="admin" href="chen_doc_admin.html"><b>10</b><span>管理员后台</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="supabase-chat" href="chen_doc_supabase_chat.html"><b>11</b><span>AI 聊天（Supabase 版）</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="ai-news" href="chen_doc_ai_news.html"><b>12</b><span>AI 新闻列表</span></a></li>
+      </ul>
+      <a class="chen_doc-side-home" href="../index.html">← 返回首页</a>
+    </aside>
+
+    <main class="chen_doc-main">
+      <p class="chen_doc-breadcrumb"><a href="../index.html">首页</a> / 页面说明 / 04</p>
+
+      <header class="chen_doc-header">
+        <p class="chen_doc-kicker">KNOWLEDGE BASE · PAGE 04</p>
+        <h1 class="chen_doc-title">知识库智能客服</h1>
+        <p class="chen_doc-summary">上传 PDF / TXT / MD 构建专属知识库，后端先检索相关片段，再交给大模型基于资料回答并给出引用来源。</p>
+        <div class="chen_doc-actions">
+          <a class="chen_doc-btn chen_doc-btn-primary" href="../kb.html">打开 kb.html →</a>
+          <a class="chen_doc-btn chen_doc-btn-ghost" href="../index.html">返回首页</a>
+        </div>
+      </header>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">页面用途</h2>
+<p class="chen_doc-p">把课程项目相关的说明文档上传后，页面就变成一个只回答资料内内容的客服。</p><p class="chen_doc-p">文件按登录账号隔离，不同账号之间互相看不到对方的文件与问答记录。</p>
+        <ul class="chen_doc-list"><li>拖拽上传并自动分片</li><li>文件列表与删除</li><li>关键词检索前 4 个片段</li><li>回答附带引用来源</li></ul>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">页面外观（静态预览）</h2>
+        <figure class="chen_doc-shot">
+          <img src="../images/screens/chen_screen_kb.svg" alt="知识库智能客服 页面静态预览图" loading="lazy">
+          <figcaption class="chen_doc-shot-cap">
+            <span>kb.html · 静态预览图</span>
+            <span>由本地 SVG 绘制，非实时截图</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">接口说明</h2>
+        <div class="chen_doc-table-wrap">
+          <table class="chen_doc-table">
+            <thead>
+              <tr><th>HTTP 方法</th><th>接口路径</th><th>用途</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>POST</code></td><td><code>/api/kb/upload</code></td><td>上传并解析知识库文件，自动切分为文本片段。</td></tr>
+              <tr><td><code>GET</code></td><td><code>/api/kb/files</code></td><td>查询当前账号的知识库文件列表。</td></tr>
+              <tr><td><code>DELETE</code></td><td><code>/api/kb/files/:chen_id</code></td><td>删除指定文件及其片段，只能删除当前账号的文件。</td></tr>
+              <tr><td><code>POST</code></td><td><code>/api/kb/ask</code></td><td>基于当前账号的知识库片段回答问题。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="chen_doc-p chen_doc-mt">统一响应格式：<code>{ "code": 0, "msg": "提示信息", "data": {...} }</code>，<code>code = 0</code> 表示成功。</p>
+      <article class="chen_doc-api">
+        <div class="chen_doc-api-head">
+          <span class="chen_doc-method chen_doc-post">POST</span>
+          <span class="chen_doc-path">/api/kb/upload</span>
+        </div>
+        <div class="chen_doc-api-body">
+          <p class="chen_doc-p">上传并解析知识库文件，自动切分为文本片段。</p>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>请求参数 / 调用示例</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_kb_0_params">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_kb_0_params">POST /api/kb/upload
+Content-Type: multipart/form-data
+
+chen_file      PDF / TXT / MD，单文件不超过 10MB
+chen_username  当前登录账号</code>
+          </div>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>响应格式（JSON 示例）</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_kb_0_res">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_kb_0_res">{
+  "code": 0,
+  "msg": "文件上传并解析成功",
+  "data": {
+    "chen_id": 9,
+    "chen_file_name": "chen_kb_test.txt",
+    "chen_file_type": "txt",
+    "chen_file_size": 560,
+    "chen_chunk_count": 1
+  }
+}</code>
+          </div>
+        </div>
+      </article>
+      <article class="chen_doc-api">
+        <div class="chen_doc-api-head">
+          <span class="chen_doc-method">GET</span>
+          <span class="chen_doc-path">/api/kb/files</span>
+        </div>
+        <div class="chen_doc-api-body">
+          <p class="chen_doc-p">查询当前账号的知识库文件列表。</p>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>请求参数 / 调用示例</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_kb_1_params">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_kb_1_params">GET /api/kb/files?chen_username=chen_xiaoyu</code>
+          </div>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>响应格式（JSON 示例）</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_kb_1_res">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_kb_1_res">{
+  "code": 0,
+  "msg": "请求成功",
+  "data": [
+    {
+      "chen_id": 9,
+      "chen_username": "chen_xiaoyu",
+      "chen_file_name": "chen_private_test.txt",
+      "chen_file_type": "txt",
+      "chen_chunk_count": 1,
+      "chen_status": "success"
+    }
+  ]
+}</code>
+          </div>
+        </div>
+      </article>
+      <article class="chen_doc-api">
+        <div class="chen_doc-api-head">
+          <span class="chen_doc-method chen_doc-delete">DELETE</span>
+          <span class="chen_doc-path">/api/kb/files/:chen_id</span>
+        </div>
+        <div class="chen_doc-api-body">
+          <p class="chen_doc-p">删除指定文件及其片段，只能删除当前账号的文件。</p>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>请求参数 / 调用示例</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_kb_2_params">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_kb_2_params">DELETE /api/kb/files/9?chen_username=chen_xiaoyu</code>
+          </div>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>响应格式（JSON 示例）</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_kb_2_res">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_kb_2_res">{
+  "code": 0,
+  "msg": "文件已删除",
+  "data": { "chen_id": 9 }
+}</code>
+          </div>
+        </div>
+      </article>
+      <article class="chen_doc-api">
+        <div class="chen_doc-api-head">
+          <span class="chen_doc-method chen_doc-post">POST</span>
+          <span class="chen_doc-path">/api/kb/ask</span>
+        </div>
+        <div class="chen_doc-api-body">
+          <p class="chen_doc-p">基于当前账号的知识库片段回答问题。</p>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>请求参数 / 调用示例</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_kb_3_params">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_kb_3_params">POST /api/kb/ask
+Content-Type: application/json
+
+{ "chen_question": "会员怎么收费？可以退款吗？", "chen_username": "chen_xiaoyu" }</code>
+          </div>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>响应格式（JSON 示例）</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_kb_3_res">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_kb_3_res">{
+  "code": 0,
+  "msg": "回答成功",
+  "data": {
+    "chen_answer": "您好！关于会员收费和退款问题……",
+    "chen_sources": [
+      { "chen_file_name": "会员与计费说明.txt", "chen_chunk_index": 1 }
+    ]
+  }
+}</code>
+          </div>
+        </div>
+      </article>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">实现说明</h2>
+        <div class="chen_doc-callout">
+          <ul class="chen_doc-list"><li>后端按关键词从 chen_kb_chunk 中检索最相关的 4 个片段，再拼进大模型上下文。</li><li>没有检索到匹配片段时，接口返回固定提示文案，不调用大模型。</li><li>未携带合法账号时返回 code = 400，提示"请先登录后再查看知识库"。</li></ul>
+        </div>
+      </section>
+
+      <nav class="chen_doc-next">
+        <a href="chen_doc_chat.html">← 03 AI 聊天助手</a>
+        <a href="chen_doc_reviews.html">05 商业评论情感分析 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="../js/chen_home.js"></script>
+</body>
+</html>

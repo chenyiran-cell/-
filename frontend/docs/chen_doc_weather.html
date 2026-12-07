@@ -1,0 +1,183 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>页面说明 · 大连天气网页 | 陈依然 24001010703</title>
+  <meta name="description" content="实时天气、逐小时预报、未来 7 天与天气热榜的统一展示页，数据来自 Open-Meteo 实时接口与本地 MySQL。">
+  <link rel="stylesheet" href="../css/chen_home.css">
+</head>
+<body class="chen_doc-body" data-chen-page="weather">
+  <div class="chen_doc-layout">
+    <aside class="chen_doc-side">
+      <div class="chen_doc-side-brand">
+        <span class="chen_home-brand-mark">陈</span>
+        <span>接口说明页</span>
+      </div>
+      <p class="chen_doc-side-sub">陈依然 · 24001010703<br>12 个页面 / 接口</p>
+      <p class="chen_doc-side-group">Pages</p>
+      <ul class="chen_doc-side-list">
+        <li><a class="chen_doc-side-link" data-chen-page="weather" href="chen_doc_weather.html"><b>01</b><span>大连天气网页</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="article" href="chen_doc_article.html"><b>02</b><span>大连天气图文列表</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="chat" href="chen_doc_chat.html"><b>03</b><span>AI 聊天助手</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="kb" href="chen_doc_kb.html"><b>04</b><span>知识库智能客服</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="reviews" href="chen_doc_reviews.html"><b>05</b><span>商业评论情感分析</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="ai" href="chen_doc_ai.html"><b>06</b><span>AI 图像与语音识别</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="database" href="chen_doc_database.html"><b>07</b><span>数据库连接测试</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="login" href="chen_doc_login.html"><b>08</b><span>账号登录</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="register" href="chen_doc_register.html"><b>09</b><span>注册新账号</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="admin" href="chen_doc_admin.html"><b>10</b><span>管理员后台</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="supabase-chat" href="chen_doc_supabase_chat.html"><b>11</b><span>AI 聊天（Supabase 版）</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="ai-news" href="chen_doc_ai_news.html"><b>12</b><span>AI 新闻列表</span></a></li>
+      </ul>
+      <a class="chen_doc-side-home" href="../index.html">← 返回首页</a>
+    </aside>
+
+    <main class="chen_doc-main">
+      <p class="chen_doc-breadcrumb"><a href="../index.html">首页</a> / 页面说明 / 01</p>
+
+      <header class="chen_doc-header">
+        <p class="chen_doc-kicker">WEATHER · PAGE 01</p>
+        <h1 class="chen_doc-title">大连天气网页</h1>
+        <p class="chen_doc-summary">实时天气、逐小时预报、未来 7 天与天气热榜的统一展示页，数据来自 Open-Meteo 实时接口与本地 MySQL。</p>
+        <div class="chen_doc-actions">
+          <a class="chen_doc-btn chen_doc-btn-primary" href="../weather.html">打开 weather.html →</a>
+          <a class="chen_doc-btn chen_doc-btn-ghost" href="../index.html">返回首页</a>
+        </div>
+      </header>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">页面用途</h2>
+<p class="chen_doc-p">展示大连当前的温度、天气状况、空气质量、湿度与风力，并用一句 AI 小贴士给出穿衣出行建议。</p><p class="chen_doc-p">把逐小时、未来几天和天气热榜放在同一屏内，方便快速浏览；天气数据超过 10 分钟会自动联网刷新。</p>
+        <ul class="chen_doc-list"><li>当前天气大字号温度 + 空气质量标签</li><li>12 条逐小时预报柱状展示</li><li>未来 7 天天气趋势</li><li>天气热榜图文列表</li><li>手动强制刷新按钮</li></ul>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">页面外观（静态预览）</h2>
+        <figure class="chen_doc-shot">
+          <img src="../images/screens/chen_screen_weather.svg" alt="大连天气网页 页面静态预览图" loading="lazy">
+          <figcaption class="chen_doc-shot-cap">
+            <span>weather.html · 静态预览图</span>
+            <span>由本地 SVG 绘制，非实时截图</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">接口说明</h2>
+        <div class="chen_doc-table-wrap">
+          <table class="chen_doc-table">
+            <thead>
+              <tr><th>HTTP 方法</th><th>接口路径</th><th>用途</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>GET</code></td><td><code>/api/weather/all</code></td><td>一次性返回当前天气、逐小时、未来几天、热榜与数据来源信息，页面加载时调用。</td></tr>
+              <tr><td><code>POST</code></td><td><code>/api/weather/refresh</code></td><td>忽略 10 分钟缓存，立即请求 Open-Meteo、调用大模型生成小贴士并写入数据库。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="chen_doc-p chen_doc-mt">统一响应格式：<code>{ "code": 0, "msg": "提示信息", "data": {...} }</code>，<code>code = 0</code> 表示成功。</p>
+      <article class="chen_doc-api">
+        <div class="chen_doc-api-head">
+          <span class="chen_doc-method">GET</span>
+          <span class="chen_doc-path">/api/weather/all</span>
+        </div>
+        <div class="chen_doc-api-body">
+          <p class="chen_doc-p">一次性返回当前天气、逐小时、未来几天、热榜与数据来源信息，页面加载时调用。</p>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>请求参数 / 调用示例</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_weather_0_params">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_weather_0_params">GET http://localhost:8703/api/weather/all
+（无请求参数，无请求体）</code>
+          </div>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>响应格式（JSON 示例）</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_weather_0_res">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_weather_0_res">{
+  "code": 0,
+  "msg": "请求成功",
+  "data": {
+    "chenCurrent": {
+      "chen_city": "大连",
+      "chen_temp": 12,
+      "chen_cond": "阴",
+      "chen_aqi": "空气轻度污染",
+      "chen_humidity": 60,
+      "chen_wind": "南风 2 级",
+      "chen_tip": "阴天微凉，建议穿夹克或风衣。",
+      "chen_update_time": "2026-11-26T08:22:37.000Z"
+    },
+    "chenHourly": [
+      { "chen_hour_label": "现在", "chen_temp": 12, "chen_cond": "阴" }
+    ],
+    "chenForecast": [
+      { "chen_day_label": "今天", "chen_cond": "阴", "chen_temp_low": 9, "chen_temp_high": 13 }
+    ],
+    "chenHot": [
+      { "chen_title": "南方多地迎来降温", "chen_heat": "128万", "chen_likes": "12万" }
+    ],
+    "chenMeta": {
+      "chen_source": "Open-Meteo 实时接口 + AI 小贴士",
+      "chen_refreshed": true,
+      "chen_auto_ttl": "10 分钟"
+    }
+  }
+}</code>
+          </div>
+        </div>
+      </article>
+      <article class="chen_doc-api">
+        <div class="chen_doc-api-head">
+          <span class="chen_doc-method chen_doc-post">POST</span>
+          <span class="chen_doc-path">/api/weather/refresh</span>
+        </div>
+        <div class="chen_doc-api-body">
+          <p class="chen_doc-p">忽略 10 分钟缓存，立即请求 Open-Meteo、调用大模型生成小贴士并写入数据库。</p>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>请求参数 / 调用示例</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_weather_1_params">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_weather_1_params">POST http://localhost:8703/api/weather/refresh
+（无请求参数，无请求体）</code>
+          </div>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>响应格式（JSON 示例）</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_weather_1_res">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_weather_1_res">{
+  "code": 0,
+  "msg": "实时天气已刷新",
+  "data": {
+    "chenCurrent": { "chen_temp": 12, "chen_cond": "阴" },
+    "chenMeta": { "chen_refreshed": true }
+  }
+}</code>
+          </div>
+        </div>
+      </article>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">实现说明</h2>
+        <div class="chen_doc-callout">
+          <ul class="chen_doc-list"><li>实时数据来自 Open-Meteo 免费接口，失败时自动回退到数据库中的最近一条记录，页面不会白屏。</li><li>小贴士由大模型生成，提示词限制在 50 字以内，只输出正文。</li><li>数据表：chen_weather_current / chen_weather_hourly / chen_weather_forecast / chen_weather_hot。</li></ul>
+        </div>
+      </section>
+
+      <nav class="chen_doc-next">
+        <a href="chen_doc_ai_news.html">← 12 AI 新闻列表</a>
+        <a href="chen_doc_article.html">02 大连天气图文列表 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="../js/chen_home.js"></script>
+</body>
+</html>

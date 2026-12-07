@@ -1,0 +1,176 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>页面说明 · AI 聊天助手 | 陈依然 24001010703</title>
+  <meta name="description" content="本地 Express 代理 SiliconFlow 大模型的对话页，支持多轮对话、历史摘要压缩与 Markdown 渲染。">
+  <link rel="stylesheet" href="../css/chen_home.css">
+</head>
+<body class="chen_doc-body" data-chen-page="chat">
+  <div class="chen_doc-layout">
+    <aside class="chen_doc-side">
+      <div class="chen_doc-side-brand">
+        <span class="chen_home-brand-mark">陈</span>
+        <span>接口说明页</span>
+      </div>
+      <p class="chen_doc-side-sub">陈依然 · 24001010703<br>12 个页面 / 接口</p>
+      <p class="chen_doc-side-group">Pages</p>
+      <ul class="chen_doc-side-list">
+        <li><a class="chen_doc-side-link" data-chen-page="weather" href="chen_doc_weather.html"><b>01</b><span>大连天气网页</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="article" href="chen_doc_article.html"><b>02</b><span>大连天气图文列表</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="chat" href="chen_doc_chat.html"><b>03</b><span>AI 聊天助手</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="kb" href="chen_doc_kb.html"><b>04</b><span>知识库智能客服</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="reviews" href="chen_doc_reviews.html"><b>05</b><span>商业评论情感分析</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="ai" href="chen_doc_ai.html"><b>06</b><span>AI 图像与语音识别</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="database" href="chen_doc_database.html"><b>07</b><span>数据库连接测试</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="login" href="chen_doc_login.html"><b>08</b><span>账号登录</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="register" href="chen_doc_register.html"><b>09</b><span>注册新账号</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="admin" href="chen_doc_admin.html"><b>10</b><span>管理员后台</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="supabase-chat" href="chen_doc_supabase_chat.html"><b>11</b><span>AI 聊天（Supabase 版）</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="ai-news" href="chen_doc_ai_news.html"><b>12</b><span>AI 新闻列表</span></a></li>
+      </ul>
+      <a class="chen_doc-side-home" href="../index.html">← 返回首页</a>
+    </aside>
+
+    <main class="chen_doc-main">
+      <p class="chen_doc-breadcrumb"><a href="../index.html">首页</a> / 页面说明 / 03</p>
+
+      <header class="chen_doc-header">
+        <p class="chen_doc-kicker">CHAT · PAGE 03</p>
+        <h1 class="chen_doc-title">AI 聊天助手</h1>
+        <p class="chen_doc-summary">本地 Express 代理 SiliconFlow 大模型的对话页，支持多轮对话、历史摘要压缩与 Markdown 渲染。</p>
+        <div class="chen_doc-actions">
+          <a class="chen_doc-btn chen_doc-btn-primary" href="../chat.html">打开 chat.html →</a>
+          <a class="chen_doc-btn chen_doc-btn-ghost" href="../index.html">返回首页</a>
+        </div>
+      </header>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">页面用途</h2>
+<p class="chen_doc-p">提供与 SiliconFlow 大模型的多轮中文对话，密钥只保存在后端 .env，浏览器不接触密钥。</p><p class="chen_doc-p">聊天记录超过 12 条时自动调用压缩接口，把早期内容合并成摘要，只保留最近 6 条原文。</p>
+        <ul class="chen_doc-list"><li>多轮对话与流式打字效果</li><li>Markdown 代码块渲染</li><li>历史摘要自动压缩</li><li>会话记录本地保存</li></ul>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">页面外观（静态预览）</h2>
+        <figure class="chen_doc-shot">
+          <img src="../images/screens/chen_screen_chat.svg" alt="AI 聊天助手 页面静态预览图" loading="lazy">
+          <figcaption class="chen_doc-shot-cap">
+            <span>chat.html · 静态预览图</span>
+            <span>由本地 SVG 绘制，非实时截图</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">接口说明</h2>
+        <div class="chen_doc-table-wrap">
+          <table class="chen_doc-table">
+            <thead>
+              <tr><th>HTTP 方法</th><th>接口路径</th><th>用途</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>POST</code></td><td><code>/api/chat/send</code></td><td>发送对话消息，可携带早期对话摘要。</td></tr>
+              <tr><td><code>POST</code></td><td><code>/api/chat/compress</code></td><td>把较早的聊天记录压缩成一段摘要。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="chen_doc-p chen_doc-mt">统一响应格式：<code>{ "code": 0, "msg": "提示信息", "data": {...} }</code>，<code>code = 0</code> 表示成功。</p>
+      <article class="chen_doc-api">
+        <div class="chen_doc-api-head">
+          <span class="chen_doc-method chen_doc-post">POST</span>
+          <span class="chen_doc-path">/api/chat/send</span>
+        </div>
+        <div class="chen_doc-api-body">
+          <p class="chen_doc-p">发送对话消息，可携带早期对话摘要。</p>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>请求参数 / 调用示例</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_chat_0_params">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_chat_0_params">POST /api/chat/send
+Content-Type: application/json
+
+{
+  "chen_summary": "陈依然，大连读书，喜欢海边和雪景。",
+  "chen_messages": [
+    { "role": "user", "content": "你还记得我叫什么吗？" }
+  ]
+}</code>
+          </div>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>响应格式（JSON 示例）</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_chat_0_res">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_chat_0_res">{
+  "code": 0,
+  "msg": "对话成功",
+  "data": {
+    "chen_reply": "记得，你叫陈依然。",
+    "chen_model": "deepseek-ai/DeepSeek-V4-Flash",
+    "chen_usage": { "prompt_tokens": 32, "completion_tokens": 58, "total_tokens": 90 }
+  }
+}</code>
+          </div>
+        </div>
+      </article>
+      <article class="chen_doc-api">
+        <div class="chen_doc-api-head">
+          <span class="chen_doc-method chen_doc-post">POST</span>
+          <span class="chen_doc-path">/api/chat/compress</span>
+        </div>
+        <div class="chen_doc-api-body">
+          <p class="chen_doc-p">把较早的聊天记录压缩成一段摘要。</p>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>请求参数 / 调用示例</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_chat_1_params">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_chat_1_params">POST /api/chat/compress
+Content-Type: application/json
+
+{
+  "chen_summary": "此前对话摘要（首次压缩可为空）",
+  "chen_messages": [
+    { "role": "user", "content": "我叫陈依然，在大连读书" }
+  ]
+}</code>
+          </div>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>响应格式（JSON 示例）</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_chat_1_res">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_chat_1_res">{
+  "code": 0,
+  "msg": "历史记录压缩成功",
+  "data": {
+    "chen_summary": "陈依然，大连读书，喜欢海边和雪景。",
+    "chen_compressed_count": 4
+  }
+}</code>
+          </div>
+        </div>
+      </article>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">实现说明</h2>
+        <div class="chen_doc-callout">
+          <ul class="chen_doc-list"><li>大模型接口地址为 https://api.siliconflow.cn/v1/chat/completions，由后端代理请求。</li><li>密钥读取 backend/.env 的 SILICONFLOW_API_KEY，代码中不出现明文密钥。</li><li>前端把每一轮回复同步输出到浏览器控制台，便于调试。</li></ul>
+        </div>
+      </section>
+
+      <nav class="chen_doc-next">
+        <a href="chen_doc_article.html">← 02 大连天气图文列表</a>
+        <a href="chen_doc_kb.html">04 知识库智能客服 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="../js/chen_home.js"></script>
+</body>
+</html>

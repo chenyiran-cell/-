@@ -1,0 +1,179 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>页面说明 · AI 图像与语音识别 | 陈依然 24001010703</title>
+  <meta name="description" content="同一页面内完成图片内容理解（视觉大模型）与浏览器录音转文字（语音识别模型）。">
+  <link rel="stylesheet" href="../css/chen_home.css">
+</head>
+<body class="chen_doc-body" data-chen-page="ai">
+  <div class="chen_doc-layout">
+    <aside class="chen_doc-side">
+      <div class="chen_doc-side-brand">
+        <span class="chen_home-brand-mark">陈</span>
+        <span>接口说明页</span>
+      </div>
+      <p class="chen_doc-side-sub">陈依然 · 24001010703<br>12 个页面 / 接口</p>
+      <p class="chen_doc-side-group">Pages</p>
+      <ul class="chen_doc-side-list">
+        <li><a class="chen_doc-side-link" data-chen-page="weather" href="chen_doc_weather.html"><b>01</b><span>大连天气网页</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="article" href="chen_doc_article.html"><b>02</b><span>大连天气图文列表</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="chat" href="chen_doc_chat.html"><b>03</b><span>AI 聊天助手</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="kb" href="chen_doc_kb.html"><b>04</b><span>知识库智能客服</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="reviews" href="chen_doc_reviews.html"><b>05</b><span>商业评论情感分析</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="ai" href="chen_doc_ai.html"><b>06</b><span>AI 图像与语音识别</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="database" href="chen_doc_database.html"><b>07</b><span>数据库连接测试</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="login" href="chen_doc_login.html"><b>08</b><span>账号登录</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="register" href="chen_doc_register.html"><b>09</b><span>注册新账号</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="admin" href="chen_doc_admin.html"><b>10</b><span>管理员后台</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="supabase-chat" href="chen_doc_supabase_chat.html"><b>11</b><span>AI 聊天（Supabase 版）</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="ai-news" href="chen_doc_ai_news.html"><b>12</b><span>AI 新闻列表</span></a></li>
+      </ul>
+      <a class="chen_doc-side-home" href="../index.html">← 返回首页</a>
+    </aside>
+
+    <main class="chen_doc-main">
+      <p class="chen_doc-breadcrumb"><a href="../index.html">首页</a> / 页面说明 / 06</p>
+
+      <header class="chen_doc-header">
+        <p class="chen_doc-kicker">VISION & ASR · PAGE 06</p>
+        <h1 class="chen_doc-title">AI 图像与语音识别</h1>
+        <p class="chen_doc-summary">同一页面内完成图片内容理解（视觉大模型）与浏览器录音转文字（语音识别模型）。</p>
+        <div class="chen_doc-actions">
+          <a class="chen_doc-btn chen_doc-btn-primary" href="../ai.html">打开 ai.html →</a>
+          <a class="chen_doc-btn chen_doc-btn-ghost" href="../index.html">返回首页</a>
+        </div>
+      </header>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">页面用途</h2>
+<p class="chen_doc-p">图像识别：上传图片并可选填写问题，后端转 base64 后调用多模态大模型。</p><p class="chen_doc-p">语音识别：浏览器录音，前端统一转成 16 位单声道 WAV 后上传，后端转发到语音转写接口。</p>
+        <ul class="chen_doc-list"><li>图片上传与预览</li><li>自定义提问文本</li><li>浏览器录音（60 秒上限）</li><li>识别结果与模型名展示</li></ul>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">页面外观（静态预览）</h2>
+        <figure class="chen_doc-shot">
+          <img src="../images/screens/chen_screen_ai.svg" alt="AI 图像与语音识别 页面静态预览图" loading="lazy">
+          <figcaption class="chen_doc-shot-cap">
+            <span>ai.html · 静态预览图</span>
+            <span>由本地 SVG 绘制，非实时截图</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">接口说明</h2>
+        <div class="chen_doc-table-wrap">
+          <table class="chen_doc-table">
+            <thead>
+              <tr><th>HTTP 方法</th><th>接口路径</th><th>用途</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>POST</code></td><td><code>/api/ai/vision</code></td><td>图片内容理解，可带提问。</td></tr>
+              <tr><td><code>POST</code></td><td><code>/api/ai/asr</code></td><td>音频转文字，支持浏览器现场录音。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="chen_doc-p chen_doc-mt">统一响应格式：<code>{ "code": 0, "msg": "提示信息", "data": {...} }</code>，<code>code = 0</code> 表示成功。</p>
+      <article class="chen_doc-api">
+        <div class="chen_doc-api-head">
+          <span class="chen_doc-method chen_doc-post">POST</span>
+          <span class="chen_doc-path">/api/ai/vision</span>
+        </div>
+        <div class="chen_doc-api-body">
+          <p class="chen_doc-p">图片内容理解，可带提问。</p>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>请求参数 / 调用示例</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_ai_0_params">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_ai_0_params">POST /api/ai/vision
+Content-Type: multipart/form-data
+
+chen_file      图片 JPG / PNG / WEBP / BMP，≤10MB
+chen_question  可选，提问文本
+
+示例：
+curl -X POST "http://localhost:8703/api/ai/vision" \
+  -F "chen_file=@chen_article_1.jpg" \
+  -F "chen_question=请用一句话描述这张图片。"</code>
+          </div>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>响应格式（JSON 示例）</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_ai_0_res">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_ai_0_res">{
+  "code": 0,
+  "msg": "图像识别完成",
+  "data": {
+    "chen_file_name": "chen_article_1.jpg",
+    "chen_question": "请用一句话描述这张图片。",
+    "chen_answer": "在碧海蓝天的映衬下，两座雕刻精美的石柱矗立于广场中央……",
+    "chen_model": "Qwen/Qwen3-VL-32B-Instruct",
+    "chen_usage": { "prompt_tokens": 1200, "completion_tokens": 86, "total_tokens": 1286 }
+  }
+}</code>
+          </div>
+        </div>
+      </article>
+      <article class="chen_doc-api">
+        <div class="chen_doc-api-head">
+          <span class="chen_doc-method chen_doc-post">POST</span>
+          <span class="chen_doc-path">/api/ai/asr</span>
+        </div>
+        <div class="chen_doc-api-body">
+          <p class="chen_doc-p">音频转文字，支持浏览器现场录音。</p>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>请求参数 / 调用示例</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_ai_1_params">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_ai_1_params">POST /api/ai/asr
+Content-Type: multipart/form-data
+
+chen_file  音频 MP3 / WAV / M4A / WEBM / OGG / FLAC，≤20MB
+
+前端录音流程：
+getUserMedia → MediaRecorder → 解码并转 WAV → 上传</code>
+          </div>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>响应格式（JSON 示例）</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_ai_1_res">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_ai_1_res">{
+  "code": 0,
+  "msg": "语音识别完成",
+  "data": {
+    "chen_file_name": "chen_asr_test.wav",
+    "chen_text": "今天大连天气晴朗，气温24度，适合去海边散步。",
+    "chen_duration": 7,
+    "chen_model": "FunAudioLLM/SenseVoiceSmall"
+  }
+}</code>
+          </div>
+        </div>
+      </article>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">实现说明</h2>
+        <div class="chen_doc-callout">
+          <ul class="chen_doc-list"><li>视觉模型与语音模型均由 backend/.env 的 VISION_MODEL、ASR_MODEL 配置。</li><li>图片识别完成后后端会删除临时文件，不在磁盘长期保存。</li><li>麦克风被拒绝、无有效语音、格式转换失败都有对应提示，不会卡住页面。</li></ul>
+        </div>
+      </section>
+
+      <nav class="chen_doc-next">
+        <a href="chen_doc_reviews.html">← 05 商业评论情感分析</a>
+        <a href="chen_doc_database.html">07 数据库连接测试 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="../js/chen_home.js"></script>
+</body>
+</html>

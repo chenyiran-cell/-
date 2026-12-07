@@ -1,0 +1,140 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>页面说明 · AI 聊天（Supabase 版） | 陈依然 24001010703</title>
+  <meta name="description" content="与本地版聊天页功能一致，但大模型调用改由 Supabase Edge Function 完成，前端不接触任何 API Key。">
+  <link rel="stylesheet" href="../css/chen_home.css">
+</head>
+<body class="chen_doc-body" data-chen-page="supabase-chat">
+  <div class="chen_doc-layout">
+    <aside class="chen_doc-side">
+      <div class="chen_doc-side-brand">
+        <span class="chen_home-brand-mark">陈</span>
+        <span>接口说明页</span>
+      </div>
+      <p class="chen_doc-side-sub">陈依然 · 24001010703<br>12 个页面 / 接口</p>
+      <p class="chen_doc-side-group">Pages</p>
+      <ul class="chen_doc-side-list">
+        <li><a class="chen_doc-side-link" data-chen-page="weather" href="chen_doc_weather.html"><b>01</b><span>大连天气网页</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="article" href="chen_doc_article.html"><b>02</b><span>大连天气图文列表</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="chat" href="chen_doc_chat.html"><b>03</b><span>AI 聊天助手</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="kb" href="chen_doc_kb.html"><b>04</b><span>知识库智能客服</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="reviews" href="chen_doc_reviews.html"><b>05</b><span>商业评论情感分析</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="ai" href="chen_doc_ai.html"><b>06</b><span>AI 图像与语音识别</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="database" href="chen_doc_database.html"><b>07</b><span>数据库连接测试</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="login" href="chen_doc_login.html"><b>08</b><span>账号登录</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="register" href="chen_doc_register.html"><b>09</b><span>注册新账号</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="admin" href="chen_doc_admin.html"><b>10</b><span>管理员后台</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="supabase-chat" href="chen_doc_supabase_chat.html"><b>11</b><span>AI 聊天（Supabase 版）</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="ai-news" href="chen_doc_ai_news.html"><b>12</b><span>AI 新闻列表</span></a></li>
+      </ul>
+      <a class="chen_doc-side-home" href="../index.html">← 返回首页</a>
+    </aside>
+
+    <main class="chen_doc-main">
+      <p class="chen_doc-breadcrumb"><a href="../index.html">首页</a> / 页面说明 / 11</p>
+
+      <header class="chen_doc-header">
+        <p class="chen_doc-kicker">SUPABASE · PAGE 11</p>
+        <h1 class="chen_doc-title">AI 聊天（Supabase 版）</h1>
+        <p class="chen_doc-summary">与本地版聊天页功能一致，但大模型调用改由 Supabase Edge Function 完成，前端不接触任何 API Key。</p>
+        <div class="chen_doc-actions">
+          <a class="chen_doc-btn chen_doc-btn-primary" href="../supabase-chat.html">打开 supabase-chat.html →</a>
+          <a class="chen_doc-btn chen_doc-btn-ghost" href="../index.html">返回首页</a>
+        </div>
+      </header>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">页面用途</h2>
+<p class="chen_doc-p">演示把后端逻辑迁移到 Supabase Edge Function 之后的前端调用方式。</p><p class="chen_doc-p">页面通过本地 supabase-js 的 functions.invoke 调用 chen-ai-chat，由函数在服务端请求 SiliconFlow。</p>
+        <ul class="chen_doc-list"><li>supabase-js 本地引入</li><li>Edge Function 调用</li><li>多轮对话与摘要</li><li>密钥不下发前端</li></ul>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">页面外观（静态预览）</h2>
+        <figure class="chen_doc-shot">
+          <img src="../images/screens/chen_screen_supabase_chat.svg" alt="AI 聊天（Supabase 版） 页面静态预览图" loading="lazy">
+          <figcaption class="chen_doc-shot-cap">
+            <span>supabase-chat.html · 静态预览图</span>
+            <span>由本地 SVG 绘制，非实时截图</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">接口说明</h2>
+        <div class="chen_doc-table-wrap">
+          <table class="chen_doc-table">
+            <thead>
+              <tr><th>HTTP 方法</th><th>接口路径</th><th>用途</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>POST</code></td><td><code>https://mtrrbfaqtzcfndnpqknc.supabase.co/functions/v1/chen-ai-chat</code></td><td>Supabase Edge Function，服务端调用 SiliconFlow 大模型。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="chen_doc-p chen_doc-mt">统一响应格式：<code>{ "code": 0, "msg": "提示信息", "data": {...} }</code>，<code>code = 0</code> 表示成功。</p>
+      <article class="chen_doc-api">
+        <div class="chen_doc-api-head">
+          <span class="chen_doc-method chen_doc-post">POST</span>
+          <span class="chen_doc-path">https://mtrrbfaqtzcfndnpqknc.supabase.co/functions/v1/chen-ai-chat</span>
+        </div>
+        <div class="chen_doc-api-body">
+          <p class="chen_doc-p">Supabase Edge Function，服务端调用 SiliconFlow 大模型。</p>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>请求参数 / 调用示例</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_supabase_chat_0_params">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_supabase_chat_0_params">POST /functions/v1/chen-ai-chat
+apikey: &lt;publishable key&gt;
+Authorization: Bearer &lt;publishable key&gt;
+Content-Type: application/json
+
+{
+  "chen_messages": [
+    { "role": "user", "content": "你好，请介绍一下你自己" }
+  ],
+  "chen_summary": "（可选）较早对话的摘要",
+  "chen_username": "24001010703"
+}</code>
+          </div>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>响应格式（JSON 示例）</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_supabase_chat_0_res">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_supabase_chat_0_res">{
+  "code": 0,
+  "msg": "成功",
+  "data": {
+    "chen_reply": "你好！我是你的中文 AI 助手……",
+    "chen_model": "deepseek-ai/DeepSeek-V4-Flash",
+    "chen_usage": { "prompt_tokens": 42, "completion_tokens": 83, "total_tokens": 125 }
+  }
+}</code>
+          </div>
+        </div>
+      </article>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">实现说明</h2>
+        <div class="chen_doc-callout">
+          <ul class="chen_doc-list"><li>函数 verify_jwt = true，请求必须带 apikey 与 Authorization 头。</li><li>chen_messages 只允许 user / assistant 角色，取最近 20 条，单条最多 4000 字。</li><li>SILICONFLOW_API_KEY 配置在 Supabase 函数环境变量中，仓库内不出现密钥。</li></ul>
+        </div>
+      </section>
+
+      <nav class="chen_doc-next">
+        <a href="chen_doc_admin.html">← 10 管理员后台</a>
+        <a href="chen_doc_ai_news.html">12 AI 新闻列表 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="../js/chen_home.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>页面说明 · 数据库连接测试 | 陈依然 24001010703</title>
+  <meta name="description" content="输入 MySQL 用户名、密码与主机，验证数据库是否连通，并返回版本与可访问的数据库列表。">
+  <link rel="stylesheet" href="../css/chen_home.css">
+</head>
+<body class="chen_doc-body" data-chen-page="database">
+  <div class="chen_doc-layout">
+    <aside class="chen_doc-side">
+      <div class="chen_doc-side-brand">
+        <span class="chen_home-brand-mark">陈</span>
+        <span>接口说明页</span>
+      </div>
+      <p class="chen_doc-side-sub">陈依然 · 24001010703<br>12 个页面 / 接口</p>
+      <p class="chen_doc-side-group">Pages</p>
+      <ul class="chen_doc-side-list">
+        <li><a class="chen_doc-side-link" data-chen-page="weather" href="chen_doc_weather.html"><b>01</b><span>大连天气网页</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="article" href="chen_doc_article.html"><b>02</b><span>大连天气图文列表</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="chat" href="chen_doc_chat.html"><b>03</b><span>AI 聊天助手</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="kb" href="chen_doc_kb.html"><b>04</b><span>知识库智能客服</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="reviews" href="chen_doc_reviews.html"><b>05</b><span>商业评论情感分析</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="ai" href="chen_doc_ai.html"><b>06</b><span>AI 图像与语音识别</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="database" href="chen_doc_database.html"><b>07</b><span>数据库连接测试</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="login" href="chen_doc_login.html"><b>08</b><span>账号登录</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="register" href="chen_doc_register.html"><b>09</b><span>注册新账号</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="admin" href="chen_doc_admin.html"><b>10</b><span>管理员后台</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="supabase-chat" href="chen_doc_supabase_chat.html"><b>11</b><span>AI 聊天（Supabase 版）</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="ai-news" href="chen_doc_ai_news.html"><b>12</b><span>AI 新闻列表</span></a></li>
+      </ul>
+      <a class="chen_doc-side-home" href="../index.html">← 返回首页</a>
+    </aside>
+
+    <main class="chen_doc-main">
+      <p class="chen_doc-breadcrumb"><a href="../index.html">首页</a> / 页面说明 / 07</p>
+
+      <header class="chen_doc-header">
+        <p class="chen_doc-kicker">DATABASE · PAGE 07</p>
+        <h1 class="chen_doc-title">数据库连接测试</h1>
+        <p class="chen_doc-summary">输入 MySQL 用户名、密码与主机，验证数据库是否连通，并返回版本与可访问的数据库列表。</p>
+        <div class="chen_doc-actions">
+          <a class="chen_doc-btn chen_doc-btn-primary" href="../database.html">打开 database.html →</a>
+          <a class="chen_doc-btn chen_doc-btn-ghost" href="../index.html">返回首页</a>
+        </div>
+      </header>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">页面用途</h2>
+<p class="chen_doc-p">用于课程演示时快速确认 MySQL 是否可用、账号密码是否正确。</p><p class="chen_doc-p">只做连接测试，不创建表、不写入数据，密码只在本次请求内使用。</p>
+        <ul class="chen_doc-list"><li>账号 / 密码 / 主机三项输入</li><li>连接结果与耗时展示</li><li>MySQL 版本与数据库列表</li><li>失败时显示原始错误</li></ul>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">页面外观（静态预览）</h2>
+        <figure class="chen_doc-shot">
+          <img src="../images/screens/chen_screen_database.svg" alt="数据库连接测试 页面静态预览图" loading="lazy">
+          <figcaption class="chen_doc-shot-cap">
+            <span>database.html · 静态预览图</span>
+            <span>由本地 SVG 绘制，非实时截图</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">接口说明</h2>
+        <div class="chen_doc-table-wrap">
+          <table class="chen_doc-table">
+            <thead>
+              <tr><th>HTTP 方法</th><th>接口路径</th><th>用途</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>POST</code></td><td><code>/api/db/test</code></td><td>使用传入的账号密码建立一次临时连接并查询基础信息。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="chen_doc-p chen_doc-mt">统一响应格式：<code>{ "code": 0, "msg": "提示信息", "data": {...} }</code>，<code>code = 0</code> 表示成功。</p>
+      <article class="chen_doc-api">
+        <div class="chen_doc-api-head">
+          <span class="chen_doc-method chen_doc-post">POST</span>
+          <span class="chen_doc-path">/api/db/test</span>
+        </div>
+        <div class="chen_doc-api-body">
+          <p class="chen_doc-p">使用传入的账号密码建立一次临时连接并查询基础信息。</p>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>请求参数 / 调用示例</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_database_0_params">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_database_0_params">POST /api/db/test
+Content-Type: application/json
+
+{
+  "chen_username": "root",
+  "chen_password": "******",
+  "chen_host": "127.0.0.1"
+}</code>
+          </div>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>响应格式（JSON 示例）</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_database_0_res">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_database_0_res">{
+  "code": 0,
+  "msg": "数据库连接成功",
+  "data": {
+    "chen_user": "root",
+    "chen_host": "127.0.0.1",
+    "chen_version": "5.7.26",
+    "chen_databases": [
+      "chen_dalian_weather",
+      "information_schema",
+      "mysql",
+      "performance_schema",
+      "sys"
+    ]
+  }
+}</code>
+          </div>
+        </div>
+      </article>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">实现说明</h2>
+        <div class="chen_doc-callout">
+          <ul class="chen_doc-list"><li>连接失败返回 code = 500，msg 为 MySQL 原始错误（如 Access denied）。</li><li>数据库默认配置来自 backend/.env 的 DB_USER、DB_PASSWORD、DB_HOST、DB_NAME。</li><li>页面仅用于测试，正式业务接口不会接收用户输入的数据库密码。</li></ul>
+        </div>
+      </section>
+
+      <nav class="chen_doc-next">
+        <a href="chen_doc_ai.html">← 06 AI 图像与语音识别</a>
+        <a href="chen_doc_login.html">08 账号登录 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="../js/chen_home.js"></script>
+</body>
+</html>

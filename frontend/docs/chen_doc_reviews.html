@@ -1,0 +1,146 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>页面说明 · 商业评论情感分析 | 陈依然 24001010703</title>
+  <meta name="description" content="上传 Excel 评论表，后端分批调用大模型逐条分类为好评 / 中评 / 差评，前端用饼图与列表展示结果。">
+  <link rel="stylesheet" href="../css/chen_home.css">
+</head>
+<body class="chen_doc-body" data-chen-page="reviews">
+  <div class="chen_doc-layout">
+    <aside class="chen_doc-side">
+      <div class="chen_doc-side-brand">
+        <span class="chen_home-brand-mark">陈</span>
+        <span>接口说明页</span>
+      </div>
+      <p class="chen_doc-side-sub">陈依然 · 24001010703<br>12 个页面 / 接口</p>
+      <p class="chen_doc-side-group">Pages</p>
+      <ul class="chen_doc-side-list">
+        <li><a class="chen_doc-side-link" data-chen-page="weather" href="chen_doc_weather.html"><b>01</b><span>大连天气网页</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="article" href="chen_doc_article.html"><b>02</b><span>大连天气图文列表</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="chat" href="chen_doc_chat.html"><b>03</b><span>AI 聊天助手</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="kb" href="chen_doc_kb.html"><b>04</b><span>知识库智能客服</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="reviews" href="chen_doc_reviews.html"><b>05</b><span>商业评论情感分析</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="ai" href="chen_doc_ai.html"><b>06</b><span>AI 图像与语音识别</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="database" href="chen_doc_database.html"><b>07</b><span>数据库连接测试</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="login" href="chen_doc_login.html"><b>08</b><span>账号登录</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="register" href="chen_doc_register.html"><b>09</b><span>注册新账号</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="admin" href="chen_doc_admin.html"><b>10</b><span>管理员后台</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="supabase-chat" href="chen_doc_supabase_chat.html"><b>11</b><span>AI 聊天（Supabase 版）</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="ai-news" href="chen_doc_ai_news.html"><b>12</b><span>AI 新闻列表</span></a></li>
+      </ul>
+      <a class="chen_doc-side-home" href="../index.html">← 返回首页</a>
+    </aside>
+
+    <main class="chen_doc-main">
+      <p class="chen_doc-breadcrumb"><a href="../index.html">首页</a> / 页面说明 / 05</p>
+
+      <header class="chen_doc-header">
+        <p class="chen_doc-kicker">REVIEW ANALYSIS · PAGE 05</p>
+        <h1 class="chen_doc-title">商业评论情感分析</h1>
+        <p class="chen_doc-summary">上传 Excel 评论表，后端分批调用大模型逐条分类为好评 / 中评 / 差评，前端用饼图与列表展示结果。</p>
+        <div class="chen_doc-actions">
+          <a class="chen_doc-btn chen_doc-btn-primary" href="../reviews.html">打开 reviews.html →</a>
+          <a class="chen_doc-btn chen_doc-btn-ghost" href="../index.html">返回首页</a>
+        </div>
+      </header>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">页面用途</h2>
+<p class="chen_doc-p">演示"文件 → 大模型结构化输出 → 可视化"的完整链路。</p><p class="chen_doc-p">分类结果以饼图和逐条列表同时呈现，并把发给大模型的请求与原始响应完整输出到控制台。</p>
+        <ul class="chen_doc-list"><li>Excel 上传与进度提示</li><li>每批 10 条送入大模型</li><li>饼图 + 统计卡片</li><li>逐条分类明细</li></ul>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">页面外观（静态预览）</h2>
+        <figure class="chen_doc-shot">
+          <img src="../images/screens/chen_screen_reviews.svg" alt="商业评论情感分析 页面静态预览图" loading="lazy">
+          <figcaption class="chen_doc-shot-cap">
+            <span>reviews.html · 静态预览图</span>
+            <span>由本地 SVG 绘制，非实时截图</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">接口说明</h2>
+        <div class="chen_doc-table-wrap">
+          <table class="chen_doc-table">
+            <thead>
+              <tr><th>HTTP 方法</th><th>接口路径</th><th>用途</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>POST</code></td><td><code>/api/review/analyze</code></td><td>上传 Excel，返回情感分类统计、明细与大模型调用日志。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="chen_doc-p chen_doc-mt">统一响应格式：<code>{ "code": 0, "msg": "提示信息", "data": {...} }</code>，<code>code = 0</code> 表示成功。</p>
+      <article class="chen_doc-api">
+        <div class="chen_doc-api-head">
+          <span class="chen_doc-method chen_doc-post">POST</span>
+          <span class="chen_doc-path">/api/review/analyze</span>
+        </div>
+        <div class="chen_doc-api-body">
+          <p class="chen_doc-p">上传 Excel，返回情感分类统计、明细与大模型调用日志。</p>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>请求参数 / 调用示例</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_reviews_0_params">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_reviews_0_params">POST /api/review/analyze
+Content-Type: multipart/form-data
+
+chen_file   .xlsx / .xls，单文件不超过 10MB，最多分析 60 条评论
+
+示例：
+curl -X POST "http://localhost:8703/api/review/analyze" -F "chen_file=@chen_reviews_1.xlsx"</code>
+          </div>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>响应格式（JSON 示例）</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_reviews_0_res">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_reviews_0_res">{
+  "code": 0,
+  "msg": "评论情感分析完成",
+  "data": {
+    "chen_file_name": "chen_reviews_1.xlsx",
+    "chen_total": 20,
+    "chen_counts": { "chen_good": 9, "chen_mid": 7, "chen_bad": 4 },
+    "chen_items": [
+      { "chen_index": 1, "chen_content": "菜品非常新鲜……", "chen_sentiment": "好评" }
+    ],
+    "chen_llm_logs": [
+      {
+        "chen_request": [
+          { "role": "system", "content": "你是商业评论情感分类助手……" }
+        ],
+        "chen_response": "[{\"index\":1,\"sentiment\":\"好评\"}]"
+      }
+    ]
+  }
+}</code>
+          </div>
+        </div>
+      </article>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">实现说明</h2>
+        <div class="chen_doc-callout">
+          <ul class="chen_doc-list"><li>后端自动取每行最长文本列作为评论内容，并跳过表头行。</li><li>只解析大模型返回的 JSON 数组，解析失败会返回 500 并提示重试。</li><li>前端不上传评论原文到第三方，全部经由本机后端转发。</li></ul>
+        </div>
+      </section>
+
+      <nav class="chen_doc-next">
+        <a href="chen_doc_kb.html">← 04 知识库智能客服</a>
+        <a href="chen_doc_ai.html">06 AI 图像与语音识别 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="../js/chen_home.js"></script>
+</body>
+</html>

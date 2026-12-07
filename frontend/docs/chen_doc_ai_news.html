@@ -1,0 +1,160 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>页面说明 · AI 新闻列表 | 陈依然 24001010703</title>
+  <meta name="description" content="前端用 supabase-js 直连 Supabase 的 chen_ai_news 表，支持搜索、分类筛选与分页加载。">
+  <link rel="stylesheet" href="../css/chen_home.css">
+</head>
+<body class="chen_doc-body" data-chen-page="ai-news">
+  <div class="chen_doc-layout">
+    <aside class="chen_doc-side">
+      <div class="chen_doc-side-brand">
+        <span class="chen_home-brand-mark">陈</span>
+        <span>接口说明页</span>
+      </div>
+      <p class="chen_doc-side-sub">陈依然 · 24001010703<br>12 个页面 / 接口</p>
+      <p class="chen_doc-side-group">Pages</p>
+      <ul class="chen_doc-side-list">
+        <li><a class="chen_doc-side-link" data-chen-page="weather" href="chen_doc_weather.html"><b>01</b><span>大连天气网页</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="article" href="chen_doc_article.html"><b>02</b><span>大连天气图文列表</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="chat" href="chen_doc_chat.html"><b>03</b><span>AI 聊天助手</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="kb" href="chen_doc_kb.html"><b>04</b><span>知识库智能客服</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="reviews" href="chen_doc_reviews.html"><b>05</b><span>商业评论情感分析</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="ai" href="chen_doc_ai.html"><b>06</b><span>AI 图像与语音识别</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="database" href="chen_doc_database.html"><b>07</b><span>数据库连接测试</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="login" href="chen_doc_login.html"><b>08</b><span>账号登录</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="register" href="chen_doc_register.html"><b>09</b><span>注册新账号</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="admin" href="chen_doc_admin.html"><b>10</b><span>管理员后台</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="supabase-chat" href="chen_doc_supabase_chat.html"><b>11</b><span>AI 聊天（Supabase 版）</span></a></li>
+        <li><a class="chen_doc-side-link" data-chen-page="ai-news" href="chen_doc_ai_news.html"><b>12</b><span>AI 新闻列表</span></a></li>
+      </ul>
+      <a class="chen_doc-side-home" href="../index.html">← 返回首页</a>
+    </aside>
+
+    <main class="chen_doc-main">
+      <p class="chen_doc-breadcrumb"><a href="../index.html">首页</a> / 页面说明 / 12</p>
+
+      <header class="chen_doc-header">
+        <p class="chen_doc-kicker">SUPABASE · PAGE 12</p>
+        <h1 class="chen_doc-title">AI 新闻列表</h1>
+        <p class="chen_doc-summary">前端用 supabase-js 直连 Supabase 的 chen_ai_news 表，支持搜索、分类筛选与分页加载。</p>
+        <div class="chen_doc-actions">
+          <a class="chen_doc-btn chen_doc-btn-primary" href="../ai-news.html">打开 ai-news.html →</a>
+          <a class="chen_doc-btn chen_doc-btn-ghost" href="../index.html">返回首页</a>
+        </div>
+      </header>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">页面用途</h2>
+<p class="chen_doc-p">展示 Supabase 作为托管数据库的用法：前端只带 publishable key，依靠 RLS 只读策略读取数据。</p><p class="chen_doc-p">新闻按发布时间倒序排列，支持标题 / 摘要关键字搜索与四类分类筛选。</p>
+        <ul class="chen_doc-list"><li>20 条真实业务数据</li><li>关键字搜索</li><li>分类筛选（产品 / 行业 / 研究 / 政策）</li><li>每页 5 条加载更多</li></ul>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">页面外观（静态预览）</h2>
+        <figure class="chen_doc-shot">
+          <img src="../images/screens/chen_screen_ai_news.svg" alt="AI 新闻列表 页面静态预览图" loading="lazy">
+          <figcaption class="chen_doc-shot-cap">
+            <span>ai-news.html · 静态预览图</span>
+            <span>由本地 SVG 绘制，非实时截图</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">接口说明</h2>
+        <div class="chen_doc-table-wrap">
+          <table class="chen_doc-table">
+            <thead>
+              <tr><th>HTTP 方法</th><th>接口路径</th><th>用途</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>GET</code></td><td><code>/rest/v1/chen_ai_news?select=*&amp;order=chen_published_at.desc&amp;limit=5&amp;offset=0</code></td><td>PostgREST 自动生成的查询接口，按发布时间倒序分页。</td></tr>
+              <tr><td><code>GET</code></td><td><code>/rest/v1/chen_ai_news?chen_title=ilike.*关键字*&amp;chen_category=eq.产品应用</code></td><td>搜索与分类筛选，两者可组合使用。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="chen_doc-p chen_doc-mt">统一响应格式：<code>{ "code": 0, "msg": "提示信息", "data": {...} }</code>，<code>code = 0</code> 表示成功。</p>
+      <article class="chen_doc-api">
+        <div class="chen_doc-api-head">
+          <span class="chen_doc-method">GET</span>
+          <span class="chen_doc-path">/rest/v1/chen_ai_news?select=*&amp;order=chen_published_at.desc&amp;limit=5&amp;offset=0</span>
+        </div>
+        <div class="chen_doc-api-body">
+          <p class="chen_doc-p">PostgREST 自动生成的查询接口，按发布时间倒序分页。</p>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>请求参数 / 调用示例</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_ai_news_0_params">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_ai_news_0_params">GET https://mtrrbfaqtzcfndnpqknc.supabase.co/rest/v1/chen_ai_news?select=*&amp;order=chen_published_at.desc&amp;limit=5&amp;offset=0
+apikey: &lt;publishable key&gt;
+Authorization: Bearer &lt;publishable key&gt;</code>
+          </div>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>响应格式（JSON 示例）</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_ai_news_0_res">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_ai_news_0_res">[
+  {
+    "chen_id": 1,
+    "chen_title": "通义千问开放新一批多模态能力",
+    "chen_summary": "开发者可在同一接口内完成图文理解与视频摘要。",
+    "chen_category": "产品应用",
+    "chen_source": "阿里云开发者社区",
+    "chen_tags": ["多模态", "API"],
+    "chen_view_count": 1280,
+    "chen_published_at": "2026-11-25T09:20:00+00:00"
+  }
+]</code>
+          </div>
+        </div>
+      </article>
+      <article class="chen_doc-api">
+        <div class="chen_doc-api-head">
+          <span class="chen_doc-method">GET</span>
+          <span class="chen_doc-path">/rest/v1/chen_ai_news?chen_title=ilike.*关键字*&amp;chen_category=eq.产品应用</span>
+        </div>
+        <div class="chen_doc-api-body">
+          <p class="chen_doc-p">搜索与分类筛选，两者可组合使用。</p>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>请求参数 / 调用示例</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_ai_news_1_params">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_ai_news_1_params">chen_title=ilike.*大模型*    标题模糊搜索（前端同时匹配摘要）
+chen_category=eq.产品应用     分类精确匹配
+select=*                     返回全部字段</code>
+          </div>
+          <div class="chen_doc-field">
+            <div class="chen_doc-field-name">
+              <span>响应格式（JSON 示例）</span>
+              <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_ai_news_1_res">复制</button>
+            </div>
+            <code class="chen_doc-code" id="chen_cp_ai_news_1_res">{ "code": 0, "msg": "请求成功", "data": [ /* 与上一条结构相同 */ ] }</code>
+          </div>
+        </div>
+      </article>
+      </section>
+
+      <section class="chen_doc-section">
+        <h2 class="chen_doc-h2">实现说明</h2>
+        <div class="chen_doc-callout">
+          <ul class="chen_doc-list"><li>数据表 public.chen_ai_news，字段统一 chen_ 前缀，RLS 仅开放 select。</li><li>publishable key 可公开在前端使用，真正的写权限由 RLS 策略控制。</li><li>只修改了 frontend 目录，Supabase 表结构记录在根目录 database.md。</li></ul>
+        </div>
+      </section>
+
+      <nav class="chen_doc-next">
+        <a href="chen_doc_supabase_chat.html">← 11 AI 聊天（Supabase 版）</a>
+        <a href="chen_doc_weather.html">01 大连天气网页 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="../js/chen_home.js"></script>
+</body>
+</html>

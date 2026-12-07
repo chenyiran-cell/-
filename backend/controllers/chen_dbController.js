@@ -1,4 +1,4 @@
-// 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash
+// 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-09 | 大模型：DeepSeek-V4-Flash
 // 功能：数据库连接测试控制器，返回连接成功信息或失败原因
 
 const chenDbModel = require('../models/chen_dbModel');

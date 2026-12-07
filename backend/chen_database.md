@@ -1,4 +1,4 @@
--- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash
+-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-09 | 大模型：DeepSeek-V4-Flash
 -- 执行方式：mysql --host=127.0.0.1 --port=3306 --user=root --password=root < backend/chen_database.md
 -- 说明：本文件仅保留可执行 SQL（建库、建表、插入测试数据），可据此在新机器上完整重建数据库
 
@@ -105,3 +105,177 @@ INSERT INTO chen_weather_hot (chen_title, chen_heat, chen_likes, chen_comments, 
 ('星海广场晨跑温度适宜', '42万', '2.8万', '1500', 'weather_sunny.jpg', 6),
 ('雨天出行安全提示', '35万', '2.1万', '1200', 'weather_rain.jpg', 7),
 ('冬季穿衣搭配指南', '29万', '1.9万', '980', 'weather_snow1.jpg', 8);
+
+-- ============================================================
+-- 六、图文列表数据表（2026-11-09 追加）
+-- ============================================================
+USE chen_dalian_weather;
+
+DROP TABLE IF EXISTS chen_article;
+CREATE TABLE chen_article (
+  chen_id INT PRIMARY KEY AUTO_INCREMENT COMMENT '主键',
+  chen_title VARCHAR(64) NOT NULL COMMENT '图文标题',
+  chen_summary VARCHAR(255) NOT NULL COMMENT '摘要',
+  chen_content VARCHAR(500) NOT NULL COMMENT '详细内容',
+  chen_image VARCHAR(128) NOT NULL COMMENT '配图文件名',
+  chen_author VARCHAR(32) NOT NULL COMMENT '作者',
+  chen_views INT NOT NULL COMMENT '阅读量',
+  chen_likes INT NOT NULL COMMENT '点赞量',
+  chen_publish_time DATETIME NOT NULL COMMENT '发布时间',
+  chen_sort INT NOT NULL COMMENT '展示顺序'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='大连天气图文列表';
+
+INSERT INTO chen_article (chen_title, chen_summary, chen_content, chen_image, chen_author, chen_views, chen_likes, chen_publish_time, chen_sort) VALUES
+('清晨的星海广场，海风带着凉意', '今日大连晴，清晨六点的星海广场海面平静，气温 18℃，适合晨跑与观海。', '清晨六点的大连星海广场，海面泛着淡金色的光，气温 18℃，东南风 2 级。广场上已有不少晨跑的人，海鸥在岸边低飞。今天白天以晴为主，最高气温 24℃，紫外线较强，出门建议涂抹防晒并戴帽子。', 'chen_article_1.jpg', '陈依然', 1520, 236, '2026-11-09 07:30:00', 1),
+('滨海路秋色正好，适合周末自驾', '秋末的滨海路两侧红黄相间，午后气温 21℃，海边风力 3 级，适宜自驾观景。', '滨海路是老大连人心中最美的海岸公路。这两天气温回升到 21℃左右，两侧的枫叶和银杏正处在最佳观赏期。建议午后出发，沿途在燕窝岭、北大桥停车观景，注意海边风大，备一件防风外套。', 'chen_article_2.jpg', '陈依然', 1980, 342, '2026-11-08 15:10:00', 2),
+('初雪过后的大连老街', '昨夜小雪悄然而至，老城区红砖建筑覆上薄雪，今日最低气温 15℃，路面湿滑需注意安全。', '今晨大连迎来入冬后的第一场小雪，胜利桥一带的俄式老建筑覆上一层白霜，成为朋友圈里的热门打卡点。气象部门提醒，今日气温 15~18℃，部分路段可能结冰，出行请穿防滑鞋，老年人尽量减少外出。', 'chen_article_3.jpg', '陈依然', 2640, 487, '2026-11-07 09:20:00', 3),
+('傍晚的渔人码头，晚霞铺满海面', '今日日落时分天空出现橙红色晚霞，气温 20℃，海面风力较小，是拍照的好时机。', '傍晚 17 时 40 分，大连渔人码头上空出现大片橙红色晚霞，灯塔在余晖中格外醒目。今日气温 20℃，海面风力 2 级，能见度良好。摄影爱好者建议携带三脚架，在日落前半小时到达机位。', 'chen_article_4.jpg', '陈依然', 3120, 596, '2026-11-06 19:00:00', 4),
+('多云天气里的大连港', '今日多云，气温 23℃，空气良，港口作业正常，海面有轻雾。', '今日大连以多云为主，气温 23℃，空气良。清晨港口海面有轻雾，能见度约 5 公里，航运部门已加强瞭望提醒。市民出行体感舒适，适合安排户外活动。', 'chen_article_1.jpg', '陈依然', 860, 124, '2026-11-05 10:05:00', 5),
+('雨中漫步东港，别有一番风景', '今日小雨，气温 19℃，湿度 82%，东港音乐喷泉周边人少景美。', '今日大连出现小雨天气，气温 19℃，湿度较高。东港商务区的栈道上行人稀少，雨中的现代建筑与海面倒影相映成趣。提醒市民出门携带雨具，驾车注意路面湿滑，保持车距。', 'chen_article_2.jpg', '陈依然', 1130, 187, '2026-11-04 16:40:00', 6),
+('大风降温来袭，海边注意安全', '冷空气今夜抵达渤海湾，明日气温下降 4~6℃，沿海阵风可达 7 级。', '受冷空气影响，今夜起大连气温将下降 4~6℃，沿海地区阵风可达 7 级。气象部门提醒，海边栈道、礁石区域风浪较大，请勿靠近水边拍照；同时注意添衣保暖，预防感冒。', 'chen_article_3.jpg', '陈依然', 2210, 373, '2026-11-03 18:25:00', 7),
+('冬日晴好，去金石滩看海', '今日晴，气温 22℃，金石滩国家地质公园能见度极佳，适合一日游。', '今日大连天气晴好，气温 22℃，空气优。金石滩国家地质公园的海蚀地貌在晴空下纹理清晰，能见度超过 20 公里。建议上午出发，携带防风外套和饮用水，返程前可在黄金海岸看日落。', 'chen_article_4.jpg', '陈依然', 1760, 268, '2026-11-02 11:35:00', 8);
+
+-- ============================================================
+-- 七、知识库文件表与知识片段表（2026-11-12 追加）
+-- ============================================================
+USE chen_dalian_weather;
+
+DROP TABLE IF EXISTS chen_kb_chunk;
+DROP TABLE IF EXISTS chen_kb_file;
+
+CREATE TABLE chen_kb_file (
+  chen_id INT PRIMARY KEY AUTO_INCREMENT COMMENT '主键',
+  chen_file_name VARCHAR(255) NOT NULL COMMENT '原始文件名',
+  chen_file_type VARCHAR(16) NOT NULL COMMENT '文件类型：pdf/txt/md',
+  chen_file_size INT NOT NULL COMMENT '文件大小（字节）',
+  chen_saved_name VARCHAR(255) NOT NULL COMMENT '服务器保存文件名',
+  chen_chunk_count INT NOT NULL COMMENT '解析出的片段数',
+  chen_status VARCHAR(16) NOT NULL COMMENT '状态：success/failed',
+  chen_upload_time DATETIME NOT NULL COMMENT '上传时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='知识库文件';
+
+INSERT INTO chen_kb_file (chen_file_name, chen_file_type, chen_file_size, chen_saved_name, chen_chunk_count, chen_status, chen_upload_time) VALUES
+('大连天气服务须知.txt', 'txt', 2048, 'seed_weather_notice.txt', 1, 'success', '2026-11-12 09:00:00'),
+('常见问题汇总.txt', 'txt', 4096, 'seed_faq.txt', 1, 'success', '2026-11-12 09:01:00'),
+('会员与计费说明.txt', 'txt', 3072, 'seed_member.txt', 1, 'success', '2026-11-12 09:02:00'),
+('营业时间与服务范围.txt', 'txt', 1536, 'seed_time.txt', 1, 'success', '2026-11-12 09:03:00'),
+('大连旅游路线推荐.txt', 'txt', 5120, 'seed_travel.txt', 1, 'success', '2026-11-12 09:04:00'),
+('天气预警等级说明.txt', 'txt', 2560, 'seed_warning.txt', 1, 'success', '2026-11-12 09:05:00'),
+('退改与售后政策.txt', 'txt', 3584, 'seed_refund.txt', 1, 'success', '2026-11-12 09:06:00'),
+('联系我们.txt', 'txt', 1024, 'seed_contact.txt', 1, 'success', '2026-11-12 09:07:00');
+
+CREATE TABLE chen_kb_chunk (
+  chen_id INT PRIMARY KEY AUTO_INCREMENT COMMENT '主键',
+  chen_file_id INT NOT NULL COMMENT '所属文件主键',
+  chen_chunk_index INT NOT NULL COMMENT '片段序号',
+  chen_content TEXT NOT NULL COMMENT '片段文本内容',
+  INDEX idx_kb_file (chen_file_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='知识库文本片段';
+
+INSERT INTO chen_kb_chunk (chen_file_id, chen_chunk_index, chen_content) VALUES
+(1, 1, '大连天气服务须知：本服务提供大连市区及金州、旅顺、开发区等区域的实时天气、逐小时预报与未来七天预报。数据每小时更新一次，遇到气象预警时会在页面顶部置顶提示。如需订阅短信提醒，可在会员中心开通“天气提醒”服务，每日早晚各推送一次。'),
+(2, 1, '常见问题汇总：1. 为什么页面温度与手机自带天气软件不同？答：数据来源与更新时间不同，本服务以国家气象站观测数据为准，更新延迟约 10 分钟。2. 预报准确率如何？答：24 小时内准确率约 90%，3 天以上为趋势参考。3. 能否查询历史天气？答：会员可使用“历史天气”功能查询近 3 年数据。'),
+(3, 1, '会员与计费说明：免费用户可查看实时天气与当日预报；会员分为月度会员 9.9 元、年度会员 79 元。会员可享受 7 天趋势预报、历史天气查询、灾害预警短信提醒、无广告浏览等权益。支持微信、支付宝支付，开通后即时生效，到期不自动续费。'),
+(4, 1, '营业时间与服务范围：在线客服工作时间为每日 08:30 至 20:30，节假日不休。服务范围覆盖大连全域，其中长海县海岛地区因通信条件限制，数据更新可能延迟 1 至 2 小时。线下服务点位于大连市中山区人民路 88 号 3 层，需提前电话预约。'),
+(5, 1, '大连旅游路线推荐：一日游推荐星海广场—滨海路—北大桥—老虎滩海洋公园；两日游可增加金石滩国家地质公园与发现王国；冬季推荐前往安波温泉与天门山滑雪场。海边景点风力较大，建议携带防风外套，夏季注意防晒，冬季注意路面结冰。'),
+(6, 1, '天气预警等级说明：气象预警由低到高分为蓝色、黄色、橙色、红色四级，分别对应一般、较重、严重、特别严重。台风、暴雨、大风橙色及以上预警时，本服务将暂停户外活动推荐，并通过短信与站内消息同步提醒，请及时关注官方发布。'),
+(7, 1, '退改与售后政策：会员服务为虚拟商品，开通后 7 天内未使用会员权益可申请全额退款；超过 7 天按剩余天数折算退款。短信提醒套餐一经发送不支持退款，如因平台原因未按约定推送，可申请补发或退款。售后问题请通过在线客服或邮箱 chen-service@example.com 提交，48 小时内回复。'),
+(8, 1, '联系我们：客服邮箱 chen-service@example.com；客服电话 0411-8888 6666（工作日 09:00-18:00）；官方微信公众号“大连天气服务”；公司地址大连市中山区人民路 88 号 3 层。如需商务合作，请发送邮件至 chen-business@example.com，并注明合作方向与联系方式。');
+
+-- ============================================================
+-- 八、用户账号表（2026-11-19 追加）
+-- ============================================================
+USE chen_dalian_weather;
+
+DROP TABLE IF EXISTS chen_user;
+
+CREATE TABLE chen_user (
+  chen_id INT PRIMARY KEY AUTO_INCREMENT COMMENT '主键',
+  chen_username VARCHAR(32) NOT NULL UNIQUE COMMENT '登录账号',
+  chen_password VARCHAR(64) NOT NULL COMMENT 'SHA-256 密码摘要',
+  chen_role VARCHAR(16) NOT NULL DEFAULT 'user' COMMENT '角色：admin/user',
+  chen_status VARCHAR(16) NOT NULL DEFAULT 'active' COMMENT '状态：active/disabled',
+  chen_created_time DATETIME NOT NULL COMMENT '注册时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户账号';
+
+INSERT INTO chen_user (chen_username, chen_password, chen_role, chen_status, chen_created_time) VALUES
+('24001010703', '38704a550e6cfd27df5d1c7caddc321c624be5e6295e2b07a0af84e82b852bea', 'admin', 'active', '2026-11-01 09:00:00'),
+('chen_xiaoyu', 'e72c987914e98d00c82547dc16214006ffb623667519e49ca866eea0ac1a2e6b', 'user', 'active', '2026-11-02 10:12:00'),
+('chen_haoran', 'e72c987914e98d00c82547dc16214006ffb623667519e49ca866eea0ac1a2e6b', 'user', 'active', '2026-11-03 14:25:00'),
+('chen_ling', '10e6af40a776f4d6cf519fe9fd8cab0f5ff2380244aeb6cf990b3a8410513d22', 'user', 'active', '2026-11-05 08:40:00'),
+('chen_zimo', '1cd629ef81cdead1395d97d90a58b2c697d1a634311c659d625739c65de94614', 'user', 'active', '2026-11-07 19:05:00'),
+('chen_yutong', 'e72c987914e98d00c82547dc16214006ffb623667519e49ca866eea0ac1a2e6b', 'user', 'active', '2026-11-10 11:30:00'),
+('chen_ruoxi', '955d0db0afece2088aa5c6086526a0ded8763408b226230e12f42083bee7fe95', 'user', 'disabled', '2026-11-12 16:18:00'),
+('chen_junjie', 'e72c987914e98d00c82547dc16214006ffb623667519e49ca866eea0ac1a2e6b', 'user', 'active', '2026-11-15 09:55:00'),
+('chen_meilin', '6c1f5c9656ad6f315af2511b500a32c07017fdc7ee0a32e124af893aa437c3f9', 'user', 'active', '2026-11-18 20:10:00');
+
+-- ============================================================
+-- 九、图文点赞表与 AI 图文标记（2026-11-19 追加）
+-- ============================================================
+USE chen_dalian_weather;
+
+DROP TABLE IF EXISTS chen_article_like;
+CREATE TABLE chen_article_like (
+  chen_id INT PRIMARY KEY AUTO_INCREMENT COMMENT '主键',
+  chen_article_id INT NOT NULL COMMENT '图文主键',
+  chen_username VARCHAR(32) NOT NULL COMMENT '点赞账号',
+  chen_like_time DATETIME NOT NULL COMMENT '点赞时间',
+  UNIQUE KEY uk_article_user (chen_article_id, chen_username),
+  KEY idx_user (chen_username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='图文点赞记录';
+
+INSERT INTO chen_article_like (chen_article_id, chen_username, chen_like_time) VALUES
+(1, 'chen_xiaoyu', '2026-11-10 08:20:00'),
+(2, 'chen_xiaoyu', '2026-11-10 08:22:00'),
+(4, 'chen_xiaoyu', '2026-11-11 19:05:00'),
+(2, 'chen_haoran', '2026-11-09 12:10:00'),
+(3, 'chen_haoran', '2026-11-09 12:12:00'),
+(7, 'chen_haoran', '2026-11-12 18:40:00'),
+(4, 'chen_ling', '2026-11-11 20:00:00'),
+(8, 'chen_ling', '2026-11-13 09:30:00'),
+(5, 'chen_zimo', '2026-11-14 10:15:00'),
+(6, 'chen_yutong', '2026-11-15 16:45:00'),
+(1, 'chen_junjie', '2026-11-16 07:50:00'),
+(8, 'chen_meilin', '2026-11-18 20:30:00');
+
+-- 给图文表增加 AI 生成标记（0 往期图文，1 AI 生成）
+ALTER TABLE chen_article ADD COLUMN chen_ai TINYINT NOT NULL DEFAULT 0 COMMENT '是否 AI 生成：1是 0否' AFTER chen_sort;
+
+-- ============================================================
+-- 十、知识库文件按账号隔离（2026-11-19 追加）
+-- ============================================================
+USE chen_dalian_weather;
+
+-- 知识库文件增加归属账号，原有资料默认归属演示账号 chen_xiaoyu
+ALTER TABLE chen_kb_file ADD COLUMN chen_username VARCHAR(32) NOT NULL DEFAULT '' COMMENT '上传账号' AFTER chen_id;
+
+UPDATE chen_kb_file SET chen_username = 'chen_xiaoyu' WHERE chen_username = '';
+
+-- 说明：chen_user 的编号重排由后端在查询/删除时自动执行，无需额外建表
+-- 示例（等价于后端自动执行的效果）：
+-- UPDATE chen_user SET chen_id = 9 WHERE chen_id = 11;
+-- ALTER TABLE chen_user AUTO_INCREMENT = 10;
+
+-- ============================================================
+-- 十一、后台内容管理新增的图文测试数据（2026-12-07 追加）
+-- 说明：本节数据通过后端 POST /api/admin/articles 接口写入，
+--       用于验证后台新增功能与仪表盘“近 7 天新增图文”图表，无表结构变更。
+-- ============================================================
+USE chen_dalian_weather;
+
+INSERT INTO chen_article
+(chen_id, chen_title, chen_summary, chen_content, chen_image, chen_author, chen_views, chen_likes, chen_publish_time, chen_sort, chen_ai)
+VALUES
+(15, '今日大连风力减弱，午后气温回升至 12℃',
+ '冷空气影响结束，今天白天大连以多云为主，西南风 3 级，午后最高气温回到 12℃。',
+ '冷空气主体今天凌晨东移入海，大连市区风力由 5 级减弱到 3 级。气象台监测显示，上午 8 时市区气温 4℃，随着日照增强，午后最高气温回升到 12℃，体感比前两天明显舒适。需要注意的是，早晚温差仍然接近 10℃，出门上班、上学最好还是穿一件外套。海边风浪减小，滨海路、东港一带适合傍晚散步看海。',
+ 'weather_sunny.jpg', '陈依然', 86, 12, '2026-12-07 09:20:00', 21, 0),
+(16, '明天有小雨，出门记得带伞',
+ '受高空槽影响，明天大连将出现一次小雨过程，气温 6~11℃，路面湿滑注意慢行。',
+ '根据最新天气形势分析，明天上午开始大连自西向东出现小雨，降水主要集中在中午到傍晚，累计雨量 3~8 毫米。白天最高气温 11℃，夜间降到 6℃，东北风 4 级。雨天能见度下降，早高峰驾车请保持车距、开启近光灯；步行建议穿防滑鞋，带好雨具。降水结束后气温还会小幅下降，注意及时添衣。',
+ 'weather_rain.jpg', '陈依然', 54, 9, '2026-12-06 17:05:00', 22, 0),
+(17, '周末晴好，适合去星海广场散步（已更新）',
+ '周六、周日大连以晴为主，最高气温 13℃，风力不大，适合户外活动。',
+ '周末两天大连受高压控制，天气晴好，天空云量少，最高气温 13℃，最低气温 5℃，西南风 2~3 级。这样的天气很适合去星海广场、滨海路、东港音乐喷泉一带散步拍照。午后紫外线中等，注意防晒；海边风比市区略大，建议带一件薄外套。周日夜间云量增多，下周一可能再有一次弱降水过程。',
+ 'weather_sunset.jpg', '陈依然', 73, 15, '2026-12-07 08:10:00', 23, 0);
+

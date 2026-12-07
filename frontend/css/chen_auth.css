@@ -340,6 +340,15 @@ body.chen_auth_body {
   background: #f4f7fb;
 }
 
+/* 作者样式里的 display 会覆盖 HTML hidden 属性的浏览器默认规则，这里显式补回 */
+.chen_admin_shell[hidden] {
+  display: none !important;
+}
+
+.chen_auth_card[hidden] {
+  display: none !important;
+}
+
 .chen_admin_side {
   flex: 0 0 232px;
   display: flex;

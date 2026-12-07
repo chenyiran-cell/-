@@ -127,10 +127,40 @@
     if (chenResult.code === 401) {
       sessionStorage.removeItem(chenTokenKey);
       chen_showLogin();
-      chen_setLoginMsg(chenResult.msg, 'error');
+      chen_setLoginMsg('管理员登录已失效，请重新登录', 'error');
+      const chenPwdInput = document.getElementById('chen_admin_password');
+      if (chenPwdInput) {
+        chenPwdInput.focus();
+      }
       throw new Error(chenResult.msg);
     }
     return chenResult;
+  }
+
+  // 列表加载失败时把表格里的“加载中”行换成错误行 + 重试按钮
+  function chen_renderListError(chenTbody, chenText, chenColspan, chenRetry) {
+    if (!chenTbody) {
+      return;
+    }
+    chenTbody.innerHTML = '';
+    const chenRow = document.createElement('tr');
+    const chenCell = document.createElement('td');
+    chenCell.colSpan = chenColspan;
+    chenCell.className = 'chen_auth_empty';
+    chenCell.textContent = chenText + '　';
+    if (typeof chenRetry === 'function') {
+      const chenRetryBtn = document.createElement('button');
+      chenRetryBtn.type = 'button';
+      chenRetryBtn.className = 'chen_auth_link-btn';
+      chenRetryBtn.textContent = '重试';
+      chenRetryBtn.addEventListener('click', function () {
+        chenCell.textContent = '加载中…';
+        chenRetry();
+      });
+      chenCell.appendChild(chenRetryBtn);
+    }
+    chenRow.appendChild(chenCell);
+    chenTbody.appendChild(chenRow);
   }
 
   function chen_showLogin() {
@@ -464,6 +494,9 @@
       const chenResult = await chen_adminFetch(chenUrl, { method: 'GET' });
       if (chenResult.code !== 0) {
         chenStat.textContent = '加载失败：' + chenResult.msg;
+        chen_renderListError(chenTbody, '加载失败：' + chenResult.msg, 6, function () {
+          chen_loadUsers();
+        });
         return;
       }
 
@@ -478,7 +511,13 @@
       chen_renderUsers(chenUsers);
       chen_renderPager();
     } catch (chenErr) {
-      console.error('【管理员】加载账号列表失败：', chenErr);
+      console.warn('【管理员】加载账号列表失败：', chenErr);
+      const chenTimeout = chenErr && chenErr.name === 'AbortError';
+      const chenText = chenTimeout ? '请求超时（8 秒）' : (chenErr.message || '未知错误');
+      chenStat.textContent = '加载失败：' + chenText;
+      chen_renderListError(chenTbody, '加载失败：' + chenText, 6, function () {
+        chen_loadUsers();
+      });
     }
   }
 
@@ -586,7 +625,8 @@
       sessionStorage.setItem(chenTokenKey, chenResult.data.chen_token);
       chenLoginPwd.value = '';
       chen_showPanel();
-      chen_switchView('dashboard');
+      // 掉线后重新登录：回到掉线前所在的视图，没有记录则进仪表盘
+      chen_switchView(chenCurrentView || 'dashboard');
     } catch (chenErr) {
       chen_setLoginMsg('请求失败：' + chenErr.message, 'error');
       console.error('【管理员登录】请求失败：', chenErr);
@@ -842,6 +882,9 @@
       const chenResult = await chen_adminFetch(chenMeta.chen_url + '?' + chenParams.join('&'), { method: 'GET' });
       if (chenResult.code !== 0) {
         chenDom.chenStat.textContent = '加载失败：' + chenResult.msg;
+        chen_renderListError(chenDom.chenTbody, '加载失败：' + chenResult.msg, 8, function () {
+          chen_loadEntity(chenType);
+        });
         return;
       }
 
@@ -873,8 +916,13 @@
       chenDom.chenPrev.disabled = chenState.chen_page <= 1;
       chenDom.chenNext.disabled = chenState.chen_page >= chenState.chen_total_page;
     } catch (chenErr) {
-      console.error('【后台' + chenMeta.chen_name + '】加载失败：', chenErr);
-      chenDom.chenStat.textContent = '加载失败：' + chenErr.message;
+      console.warn('【后台' + chenMeta.chen_name + '】加载失败：', chenErr);
+      const chenTimeout = chenErr && chenErr.name === 'AbortError';
+      const chenText = chenTimeout ? '请求超时（8 秒）' : (chenErr.message || '未知错误');
+      chenDom.chenStat.textContent = '加载失败：' + chenText;
+      chen_renderListError(chenDom.chenTbody, '加载失败：' + chenText, 8, function () {
+        chen_loadEntity(chenType);
+      });
     }
   }
 
@@ -1104,7 +1152,9 @@
 
   // 仪表盘自动刷新：每 30 秒静默刷新一次（不在仪表盘视图或页面不可见时跳过）
   setInterval(function () {
-    if (chenCurrentView === 'dashboard' && document.visibilityState === 'visible') {
+    // 只在已登录、面板可见、停留在仪表盘时静默刷新，避免掉线后反复触发 401
+    if (chenCurrentView === 'dashboard' && document.visibilityState === 'visible' &&
+      chen_getToken() && !chenPanel.hidden) {
       chen_loadStats(true);
     }
   }, 30000);

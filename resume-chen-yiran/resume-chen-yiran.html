@@ -575,6 +575,36 @@
     .side-col .card:nth-child(3) { animation-delay: 0.26s; }
     .side-col .card:nth-child(4) { animation-delay: 0.32s; }
 
+    /* ---------- 返回按钮 ---------- */
+    .back-link {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      background: rgba(10, 18, 32, 0.72);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(3, 8, 20, 0.42);
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+    .back-link:hover {
+      text-decoration: none;
+      color: var(--accent);
+      border-color: rgba(76, 201, 240, 0.55);
+      background: rgba(14, 26, 44, 0.88);
+      transform: translateY(-1px);
+    }
+    .back-link .back-arrow { font-size: 1rem; line-height: 1; }
+
     /* ---------- 响应式 ---------- */
     @media (max-width: 960px) {
       .hero { grid-template-columns: 1fr; }
@@ -584,7 +614,8 @@
     }
 
     @media (max-width: 600px) {
-      .page { padding: 22px 14px 40px; }
+      .page { padding: 58px 14px 40px; }
+      .back-link { top: 10px; left: 10px; padding: 6px 13px 6px 10px; font-size: 0.76rem; }
       .hero { padding: 24px 20px; }
       .hero h1 { letter-spacing: 0.04em; }
       .card { padding: 18px 16px; }
@@ -614,7 +645,7 @@
         --shadow: none;
       }
       body { background: #fff; }
-      body::before, #resume-bg, .btn { display: none !important; }
+      body::before, #resume-bg, .btn, .back-link { display: none !important; }
       .page { max-width: 100%; padding: 0; }
       .hero, .card, .metrics li {
         box-shadow: none;
@@ -636,6 +667,10 @@
 </head>
 <body>
   <canvas id="resume-bg" aria-hidden="true"></canvas>
+
+  <a class="back-link" href="../frontend/index.html" aria-label="返回作品集首页">
+    <span class="back-arrow" aria-hidden="true">←</span>返回首页
+  </a>
 
   <article class="page">
     <!-- Hero -->

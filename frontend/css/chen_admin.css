@@ -104,3 +104,92 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* 非管理员访问后台的拦截页 */
+.chen_admin_denied {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(620px 420px at 18% 0%, rgba(76, 201, 240, 0.16), transparent 62%),
+    radial-gradient(560px 420px at 88% 100%, rgba(139, 92, 246, 0.14), transparent 60%),
+    #eef3f9;
+}
+
+.chen_admin_denied-box {
+  width: min(520px, 100%);
+  padding: 34px 32px 30px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #dbe5f0;
+  border-radius: 18px;
+  box-shadow: 0 20px 46px rgba(28, 56, 92, 0.14);
+}
+
+.chen_admin_denied-icon {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 14px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #c94a4a;
+  background: #fdecec;
+  border-radius: 999px;
+}
+
+.chen_admin_denied-title {
+  font-size: 21px;
+  font-weight: 700;
+  color: #22324a;
+}
+
+.chen_admin_denied-desc {
+  margin: 12px 0 24px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #6b7f96;
+}
+
+.chen_admin_denied-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.chen_admin_denied-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 132px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2b6cb0;
+  background: #f2f7fd;
+  border: 1px solid #d5e3f2;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.chen_admin_denied-btn:hover {
+  background: #e6f0fb;
+  transform: translateY(-1px);
+}
+
+.chen_admin_denied-btn-primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #3a7bd5, #2b6cb0);
+  border-color: transparent;
+}
+
+.chen_admin_denied-btn-primary:hover {
+  background: linear-gradient(135deg, #3470c4, #255d9b);
+}

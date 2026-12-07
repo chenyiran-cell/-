@@ -1032,6 +1032,11 @@ body.chen_doc-body {
   color: var(--chen_muted);
 }
 
+/* 管理员专属入口：默认隐藏，管理员登录后由 chen_home.js 显示 */
+.chen_home-hidden {
+  display: none !important;
+}
+
 @media (max-width: 720px) {
   .chen_home-page-list {
     grid-template-columns: 1fr;

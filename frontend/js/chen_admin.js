@@ -1,7 +1,13 @@
-// 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
-// 功能：管理员后台逻辑（登录、查看全部账号、修改与注销账号）
+// 姓名：陈依然 | 学号：24001010703 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+// 功能：管理员后台逻辑（登录、仪表盘统计、三实体增删改查、账号管理）
 
 (function () {
+  // 非管理员账号由 chen_admin_guard.js 拦截，这里不再初始化任何后台逻辑
+  if (window.chenAdminBlocked) {
+    console.warn('【管理员】非管理员账号，后台逻辑未初始化');
+    return;
+  }
+
   const chenAdminLoginUrl = '/api/admin/login';
   const chenAdminUsersUrl = '/api/admin/users';
   const chenAdminStatsUrl = '/api/admin/stats';
@@ -92,14 +98,29 @@
     return sessionStorage.getItem(chenTokenKey) || '';
   }
 
-  // 带管理员令牌请求
+  // 带管理员令牌请求（8 秒超时，避免界面一直转圈）
+  const CHEN_REQUEST_TIMEOUT = 8000;
+
   async function chen_adminFetch(chenUrl, chenOptions) {
     const chenOptionsFinal = chenOptions || {};
     chenOptionsFinal.headers = Object.assign(
       { 'Content-Type': 'application/json', 'x-chen-token': chen_getToken() },
       chenOptionsFinal.headers || {}
     );
-    const chenRes = await fetch(chenUrl, chenOptionsFinal);
+
+    const chenController = new AbortController();
+    const chenTimer = setTimeout(function () {
+      chenController.abort();
+    }, CHEN_REQUEST_TIMEOUT);
+    chenOptionsFinal.signal = chenController.signal;
+
+    let chenRes = null;
+    try {
+      chenRes = await fetch(chenUrl, chenOptionsFinal);
+    } finally {
+      clearTimeout(chenTimer);
+    }
+
     const chenResult = await chenRes.json();
     console.log('【管理员】请求 ' + chenUrl + ' 返回：', chenResult);
 
@@ -167,12 +188,26 @@
     }
   }
 
-  // 加载仪表盘统计
-  async function chen_loadStats() {
+  // 加载仪表盘统计：并发请求、加载态、8 秒超时提示，避免卡片长时间停在“--”
+  let chenStatsLoading = false;
+
+  async function chen_loadStats(chenSilent) {
+    if (chenStatsLoading) {
+      return;
+    }
+    chenStatsLoading = true;
+
+    if (!chenSilent) {
+      chenStatTime.textContent = '正在刷新统计数据…';
+      chenRefreshBtn.disabled = true;
+      chenRefreshBtn.textContent = '刷新中…';
+    }
+
     try {
       const chenResult = await chen_adminFetch(chenAdminStatsUrl, { method: 'GET' });
       if (chenResult.code !== 0) {
         console.error('【管理员】统计数据加载失败：' + chenResult.msg);
+        chenStatTime.textContent = '统计失败：' + chenResult.msg;
         return;
       }
 
@@ -188,10 +223,21 @@
       chenStatWeather.textContent = chenData.chen_weather_update_time
         ? '更新于 ' + chen_formatTime(chenData.chen_weather_update_time)
         : '暂无实时天气数据';
-      chenStatTime.textContent = '统计时间：' + chen_formatTime(chenData.chen_server_time);
+      chenStatTime.textContent = '统计时间：' + chen_formatTime(chenData.chen_server_time) +
+        (typeof chenData.chen_query_ms === 'number' ? ' · 后端耗时 ' + chenData.chen_query_ms + ' ms' : '');
       chen_renderCharts(chenData);
     } catch (chenErr) {
+      const chenTimeout = chenErr && chenErr.name === 'AbortError';
       console.error('【管理员】加载统计数据失败：', chenErr);
+      chenStatTime.textContent = chenTimeout
+        ? '请求超时（8 秒），请点“刷新数据”重试'
+        : '统计失败：' + (chenErr && chenErr.message ? chenErr.message : '未知错误');
+    } finally {
+      chenStatsLoading = false;
+      if (!chenSilent) {
+        chenRefreshBtn.disabled = false;
+        chenRefreshBtn.textContent = CHEN_VIEW_META[chenCurrentView].chen_refresh;
+      }
     }
   }
 
@@ -1055,6 +1101,13 @@
       console.error('【管理员】新增账号失败：', chenErr);
     }
   });
+
+  // 仪表盘自动刷新：每 30 秒静默刷新一次（不在仪表盘视图或页面不可见时跳过）
+  setInterval(function () {
+    if (chenCurrentView === 'dashboard' && document.visibilityState === 'visible') {
+      chen_loadStats(true);
+    }
+  }, 30000);
 
   // 页面加载时若已有令牌，直接进入面板（默认仪表盘）
   if (chen_getToken()) {

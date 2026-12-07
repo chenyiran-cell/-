@@ -34,7 +34,7 @@
     <a href="chat.html" class="chen_home-nav-link">多轮对话</a>
     <a href="profile.html" class="chen_home-nav-link">个人中心</a>
     <a href="login.html" class="chen_home-nav-link">登录 / 注册</a>
-    <a href="admin.html" class="chen_home-nav-link">后台管理</a>
+    <a href="admin.html" class="chen_home-nav-link chen_home-admin-only chen_home-hidden">后台管理</a>
   </nav>
 
   <main class="chen_home-shell">
@@ -97,7 +97,7 @@
 
     <section class="chen_home-pages">
       <h2 class="chen_home-pages-title">站点页面一览</h2>
-      <p class="chen_home-pages-sub">前台 10 个页面 + 后台管理，全部由本地 Express 静态托管，数据来自 MySQL 与后端接口</p>
+      <p class="chen_home-pages-sub">前台 10 个页面 + 管理员后台，全部由本地 Express 静态托管，数据来自 MySQL 与后端接口；后台入口仅对管理员账号显示</p>
       <ul class="chen_home-page-list">
         <li><a href="weather.html"><b>大连天气主页</b><span>实时天气、逐小时、未来预报与热榜</span></a></li>
         <li><a href="article.html"><b>天气图文列表</b><span>MySQL 图文数据、关键字搜索、按账号点赞</span></a></li>
@@ -108,7 +108,7 @@
         <li><a href="chat.html"><b>多轮对话</b><span>历史摘要压缩的长对话</span></a></li>
         <li><a href="profile.html"><b>个人中心</b><span>账号资料、我的点赞、修改密码</span></a></li>
         <li><a href="login.html"><b>登录 / 注册</b><span>表单校验、SHA-256 密码、登录态保持</span></a></li>
-        <li><a href="admin.html"><b>后台管理</b><span>图文 / 预报 / 账号三实体 CRUD 与 ECharts 仪表盘</span></a></li>
+        <li class="chen_home-admin-only chen_home-hidden"><a href="admin.html"><b>后台管理</b><span>图文 / 预报 / 账号三实体 CRUD 与 ECharts 仪表盘</span></a></li>
       </ul>
     </section>
 

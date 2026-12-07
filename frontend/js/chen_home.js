@@ -2,6 +2,26 @@
 // 功能：新首页与接口说明页共用脚本（canvas 粒子背景、卡片入场、侧栏高亮、代码复制）
 
 (function () {
+  /* ---------- 首页：后台入口按角色显示 ---------- */
+  const chenAdminEntries = document.querySelectorAll('.chen_home-admin-only');
+
+  if (chenAdminEntries.length) {
+    let chenLoginUser = null;
+    try {
+      chenLoginUser = JSON.parse(localStorage.getItem('chen_login_user') || 'null');
+    } catch (chenErr) {
+      chenLoginUser = null;
+    }
+
+    if (chenLoginUser && chenLoginUser.chen_role === 'admin') {
+      Array.prototype.forEach.call(chenAdminEntries, function (chenEntry) {
+        chenEntry.classList.remove('chen_home-hidden');
+      });
+      console.log('【首页】当前为管理员，显示后台入口');
+    } else {
+      console.log('【首页】当前非管理员，隐藏后台入口');
+    }
+  }
   /* ---------- 首页：轻量粒子背景 ---------- */
   const chen_canvas = document.getElementById('chen_home_canvas');
 

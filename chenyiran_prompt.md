@@ -197,3 +197,11 @@ curl --request POST --url https://api.siliconflow.cn/v1/chat/completions -H "Con
 
 ---
 
+
+---
+
+## 2026-12-07 16:20 | 大模型：DeepSeek-V4.1-Flash
+
+在简历子站 resume-chen-yiran.html 左上角新增固定的“返回首页”按钮；后台增加角色权限：非管理员账号打开 admin.html 时显示 403 无权限页并隐藏全部后台内容，首页的后台入口只对管理员显示；后台统计接口改为并发查询并加 2 秒短缓存，写操作命中时清空缓存，前端补充加载态、8 秒超时提示与 30 秒自动刷新；项目报告同步更新这三处改动。
+
+---

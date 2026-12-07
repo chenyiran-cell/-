@@ -1194,3 +1194,58 @@ curl -X POST "http://localhost:8703/api/ai/asr" -F "chen_file=@C:\Windows\Temp\c
 - 失败示例：`{ "code": 400, "msg": "该账号已存在，请更换", "data": null }`
 - 修改时间：2026-12-07 15:50
 
+
+---
+
+## 41. 后台仪表盘统计（性能优化：并发查询 + 短缓存）
+
+- 接口路径：`/api/admin/stats`
+- HTTP 方法：GET
+- 请求参数：请求头 `x-chen-token`（管理员令牌），无 URL 查询与请求体
+- 修改内容：账号、图文、点赞、知识库文件、知识库片段、实时天气、预报总数、近 7 天图文、点赞 TOP5 共 9 组查询由“逐条 await”改为 `Promise.all` 并发发出，总耗时按最慢的一条计算；结果加 2 秒短缓存，命中缓存的重复刷新直接返回，不再打数据库；后台任意写接口（新增 / 修改 / 删除账号、图文、预报）经 `chenAdminWrite` 中间件先清空缓存，保证刷新立即看到新数据
+- 响应格式（成功示例，data 新增 `chen_query_ms`、`chen_cache` 两个字段）：
+
+```json
+{
+  "code": 0,
+  "msg": "查询成功",
+  "data": {
+    "chen_user_total": 9,
+    "chen_user_admin": 1,
+    "chen_user_active": 9,
+    "chen_user_disabled": 0,
+    "chen_article_total": 17,
+    "chen_article_ai": 6,
+    "chen_like_total": 29,
+    "chen_kb_file_total": 8,
+    "chen_kb_chunk_total": 8,
+    "chen_weather_update_time": "2026-12-07 16:00:04",
+    "chen_forecast_total": 7,
+    "chen_user_status": [
+      { "chen_name": "正常账号", "chen_value": 9 },
+      { "chen_name": "停用账号", "chen_value": 0 }
+    ],
+    "chen_article_daily": [
+      { "chen_date": "12-01", "chen_count": 0 },
+      { "chen_date": "12-02", "chen_count": 0 },
+      { "chen_date": "12-03", "chen_count": 0 },
+      { "chen_date": "12-04", "chen_count": 0 },
+      { "chen_date": "12-05", "chen_count": 0 },
+      { "chen_date": "12-06", "chen_count": 1 },
+      { "chen_date": "12-07", "chen_count": 2 }
+    ],
+    "chen_top_articles": [
+      { "chen_title": "傍晚的渔人码头，晚霞铺满海面", "chen_likes": 597 }
+    ],
+    "chen_query_ms": 2,
+    "chen_cache": false,
+    "chen_server_time": "2026-12-07T08:15:42.000Z"
+  }
+}
+```
+
+- 实测：首次请求 22 ms（含连接池建连），并发查询本身 15 ms；2 秒内重复请求 3 ms、2 ms，`chen_cache` 为 true
+- 失败示例：未携带或携带过期令牌返回 `{ "code": 401, "msg": "管理员登录已失效，请重新登录", "data": null }`
+- 修改时间：2026-12-07 16:25
+
+---

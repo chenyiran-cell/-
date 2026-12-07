@@ -15,6 +15,12 @@ function chenAdminAuth(chenReq, chenRes, chenNext) {
   chenNext();
 }
 
+// 后台写操作：先清掉仪表盘统计缓存，刷新时立刻拿到最新数字
+function chenAdminWrite(chenReq, chenRes, chenNext) {
+  chenUserController.chenClearAdminStatsCache();
+  chenNext();
+}
+
 // 前台用户与个人中心
 chenRouter.post('/user/register', chenUserController.chenRegister);
 chenRouter.post('/user/login', chenUserController.chenLogin);
@@ -25,20 +31,20 @@ chenRouter.put('/user/password', chenUserController.chenUserPassword);
 chenRouter.post('/admin/login', chenUserController.chenAdminLogin);
 chenRouter.get('/admin/stats', chenAdminAuth, chenUserController.chenAdminStats);
 chenRouter.get('/admin/users', chenAdminAuth, chenUserController.chenAdminList);
-chenRouter.post('/admin/users', chenAdminAuth, chenUserController.chenAdminAdd);
-chenRouter.put('/admin/users/:chenId', chenAdminAuth, chenUserController.chenAdminUpdate);
-chenRouter.delete('/admin/users/:chenId', chenAdminAuth, chenUserController.chenAdminDelete);
+chenRouter.post('/admin/users', chenAdminAuth, chenAdminWrite, chenUserController.chenAdminAdd);
+chenRouter.put('/admin/users/:chenId', chenAdminAuth, chenAdminWrite, chenUserController.chenAdminUpdate);
+chenRouter.delete('/admin/users/:chenId', chenAdminAuth, chenAdminWrite, chenUserController.chenAdminDelete);
 
 // 管理员图文管理
 chenRouter.get('/admin/articles', chenAdminAuth, chenAdminContentController.chenArticleList);
-chenRouter.post('/admin/articles', chenAdminAuth, chenAdminContentController.chenArticleAdd);
-chenRouter.put('/admin/articles/:chenId', chenAdminAuth, chenAdminContentController.chenArticleUpdate);
-chenRouter.delete('/admin/articles/:chenId', chenAdminAuth, chenAdminContentController.chenArticleDelete);
+chenRouter.post('/admin/articles', chenAdminAuth, chenAdminWrite, chenAdminContentController.chenArticleAdd);
+chenRouter.put('/admin/articles/:chenId', chenAdminAuth, chenAdminWrite, chenAdminContentController.chenArticleUpdate);
+chenRouter.delete('/admin/articles/:chenId', chenAdminAuth, chenAdminWrite, chenAdminContentController.chenArticleDelete);
 
 // 管理员天气预报管理
 chenRouter.get('/admin/forecast', chenAdminAuth, chenAdminContentController.chenForecastList);
-chenRouter.post('/admin/forecast', chenAdminAuth, chenAdminContentController.chenForecastAdd);
-chenRouter.put('/admin/forecast/:chenId', chenAdminAuth, chenAdminContentController.chenForecastUpdate);
-chenRouter.delete('/admin/forecast/:chenId', chenAdminAuth, chenAdminContentController.chenForecastDelete);
+chenRouter.post('/admin/forecast', chenAdminAuth, chenAdminWrite, chenAdminContentController.chenForecastAdd);
+chenRouter.put('/admin/forecast/:chenId', chenAdminAuth, chenAdminWrite, chenAdminContentController.chenForecastUpdate);
+chenRouter.delete('/admin/forecast/:chenId', chenAdminAuth, chenAdminWrite, chenAdminContentController.chenForecastDelete);
 
 module.exports = chenRouter;

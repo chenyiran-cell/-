@@ -264,6 +264,11 @@ async function chenAdminStats(chenReq, chenRes) {  try {
   }
 }
 
+// 清空仪表盘统计缓存（后台任意写操作命中时调用，保证刷新立即看到新数据）
+function chenClearAdminStatsCache() {
+  chenAdminStatsModel.chenClearStatsCache();
+}
+
 // 管理员新增账号（后台账号管理的新增功能）
 async function chenAdminAdd(chenReq, chenRes) {
   const chenUsername = String((chenReq.body && chenReq.body.chen_username) || '').trim();
@@ -365,5 +370,6 @@ module.exports = {
   chenAdminAdd,
   chenUserInfo,
   chenUserPassword,
-  chenCheckToken
+  chenCheckToken,
+  chenClearAdminStatsCache
 };

@@ -55,9 +55,14 @@
   transition: color 0.2s, background 0.2s;
 }
 
-.chen_dock-item .iconfont {
-  font-size: 16px;
-  line-height: 1;
+.chen_dock-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .chen_dock-item:hover {
@@ -75,8 +80,9 @@
   background: #e9f2fd;
 }
 
-.chen_dock-item-active .iconfont {
-  font-size: 20px;
+.chen_dock-item-active .chen_dock-icon {
+  width: 20px;
+  height: 20px;
 }
 
 /* 加上导航后给页面底部留出空间，避免遮挡最后一条内容 */
@@ -102,3 +108,4 @@ body.chen_dock-on {
     display: none;
   }
 }
+

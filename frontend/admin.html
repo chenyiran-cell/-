@@ -1,0 +1,331 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理员后台 - 陈依然 24001010703</title>
+  <link rel="stylesheet" href="css/chen_common.css">
+  <link rel="stylesheet" href="css/chen_auth.css">
+  <link rel="stylesheet" href="css/chen_admin.css">
+</head>
+<body class="chen_auth_body">
+  <div class="chen_auth_glow chen_auth_glow-1"></div>
+  <div class="chen_auth_glow chen_auth_glow-2"></div>
+
+  <!-- 管理员登录 -->
+  <main class="chen_auth_card" id="chen_admin_login_card">
+    <p class="chen_auth_brand"><span class="chen_auth_brand-dot"></span>大连天气网页 · 管理后台</p>
+    <h1 class="chen_auth_title">管理员登录</h1>
+    <p class="chen_auth_sub">请输入指定管理员账号与密码</p>
+
+    <form id="chen_admin_login_form" autocomplete="off">
+      <div class="chen_auth_field">
+        <label class="chen_auth_label" for="chen_admin_username">管理员账号</label>
+        <input class="chen_auth_input" id="chen_admin_username" type="text" value="24001010703" required>
+      </div>
+
+      <div class="chen_auth_field">
+        <label class="chen_auth_label" for="chen_admin_password">管理员密码</label>
+        <input class="chen_auth_input" id="chen_admin_password" type="password" placeholder="请输入管理员密码" required>
+      </div>
+
+      <button class="chen_auth_btn" type="submit" id="chen_admin_login_submit">进入后台</button>
+    </form>
+
+    <p class="chen_auth_msg" id="chen_admin_login_msg"></p>
+
+    <div class="chen_auth_links">
+      <a href="login.html">‹ 返回用户登录</a>
+      <a href="index.html">返回首页 ›</a>
+    </div>
+
+    <p class="chen_auth_footer">陈依然 · 24001010703</p>
+  </main>
+
+  <!-- 管理员面板：左侧导航 + 右侧内容 -->
+  <div class="chen_admin_shell" id="chen_admin_panel" hidden>
+    <aside class="chen_admin_side">
+      <div class="chen_admin_brand">
+        <span class="chen_admin_logo">气</span>
+        <div class="chen_admin_brand-text">
+          <strong>大连天气数据中心</strong>
+          <small>DALIAN WEATHER ADMIN</small>
+        </div>
+      </div>
+
+      <nav class="chen_admin_nav">
+        <button class="chen_admin_nav-item chen_admin_nav-active" type="button" data-chen-view="dashboard">
+          <span class="chen_admin_nav-icon">▦</span>仪表盘
+        </button>
+        <button class="chen_admin_nav-item" type="button" data-chen-view="articles">
+          <span class="chen_admin_nav-icon">✎</span>图文管理
+        </button>
+        <button class="chen_admin_nav-item" type="button" data-chen-view="forecast">
+          <span class="chen_admin_nav-icon">☀</span>天气预报
+        </button>
+        <button class="chen_admin_nav-item" type="button" data-chen-view="users">
+          <span class="chen_admin_nav-icon">☰</span>账号管理
+        </button>
+        <button class="chen_admin_nav-item" type="button" data-chen-view="system">
+          <span class="chen_admin_nav-icon">ⓘ</span>系统信息
+        </button>
+      </nav>
+
+      <div class="chen_admin_side-foot">
+        <p class="chen_admin_side-user">管理员 · 24001010703</p>
+        <button class="chen_auth_btn chen_auth_btn-ghost chen_auth_btn-sm" type="button" id="chen_admin_logout">退出登录</button>
+      </div>
+    </aside>
+
+    <div class="chen_admin_main">
+      <header class="chen_admin_topbar">
+        <div>
+          <h1 class="chen_admin_view-title" id="chen_admin_view_title">仪表盘</h1>
+          <p class="chen_admin_view-sub" id="chen_admin_view_sub">项目运行概览与关键数据</p>
+        </div>
+        <button class="chen_auth_btn chen_auth_btn-ghost chen_auth_btn-sm" type="button" id="chen_admin_refresh">刷新数据</button>
+      </header>
+
+      <!-- 仪表盘 -->
+      <section class="chen_admin_view" id="chen_admin_view_dashboard">
+        <div class="chen_admin_cards">
+          <article class="chen_admin_card">
+            <p class="chen_admin_card-label">账号总数</p>
+            <p class="chen_admin_card-value" id="chen_stat_user">--</p>
+            <p class="chen_admin_card-note" id="chen_stat_user_note">正常 -- · 停用 --</p>
+          </article>
+          <article class="chen_admin_card">
+            <p class="chen_admin_card-label">图文总数</p>
+            <p class="chen_admin_card-value" id="chen_stat_article">--</p>
+            <p class="chen_admin_card-note" id="chen_stat_article_note">AI 生成 --</p>
+          </article>
+          <article class="chen_admin_card">
+            <p class="chen_admin_card-label">点赞总数</p>
+            <p class="chen_admin_card-value" id="chen_stat_like">--</p>
+            <p class="chen_admin_card-note">来自所有账号的真实点赞记录</p>
+          </article>
+          <article class="chen_admin_card">
+            <p class="chen_admin_card-label">知识库文件</p>
+            <p class="chen_admin_card-value" id="chen_stat_file">--</p>
+            <p class="chen_admin_card-note" id="chen_stat_file_note">文本片段 --</p>
+          </article>
+          <article class="chen_admin_card chen_admin_card-wide">
+            <p class="chen_admin_card-label">实时天气数据</p>
+            <p class="chen_admin_card-value chen_admin_card-value-sm" id="chen_stat_weather">--</p>
+            <p class="chen_admin_card-note">来自 Open-Meteo 实时接口，超过 10 分钟自动刷新</p>
+          </article>
+        </div>
+
+        <div class="chen_admin_charts">
+          <article class="chen_admin_chart-card">
+            <p class="chen_admin_card-label">账号状态分布</p>
+            <div class="chen_admin_chart" id="chen_chart_status"></div>
+          </article>
+          <article class="chen_admin_chart-card">
+            <p class="chen_admin_card-label">近 7 天新增图文</p>
+            <div class="chen_admin_chart" id="chen_chart_daily"></div>
+          </article>
+          <article class="chen_admin_chart-card chen_admin_chart-card-wide">
+            <p class="chen_admin_card-label">图文点赞 TOP 5</p>
+            <div class="chen_admin_chart chen_admin_chart-tall" id="chen_chart_top"></div>
+          </article>
+        </div>
+
+        <div class="chen_admin_quick">
+          <h2 class="chen_admin_section-title">快捷入口</h2>
+          <div class="chen_admin_quick-btns">
+            <button class="chen_auth_btn chen_auth_btn-sm" type="button" data-chen-goto="articles">前往图文管理</button>
+            <button class="chen_auth_btn chen_auth_btn-sm" type="button" data-chen-goto="forecast">前往天气预报</button>
+            <button class="chen_auth_btn chen_auth_btn-sm" type="button" data-chen-goto="users">前往账号管理</button>
+            <a class="chen_admin_link" href="weather.html" target="_blank">打开天气页</a>
+            <a class="chen_admin_link" href="article.html" target="_blank">打开图文页</a>
+          </div>
+        </div>
+
+        <p class="chen_admin_tip" id="chen_stat_time">统计时间：--</p>
+      </section>
+
+      <!-- 图文管理 -->
+      <section class="chen_admin_view" id="chen_admin_view_articles" hidden>
+        <div class="chen_auth_toolbar">
+          <input class="chen_auth_search" id="chen_article_search" type="search" placeholder="搜索标题、摘要或作者，如：雪" autocomplete="off">
+          <button class="chen_auth_btn chen_auth_btn-sm" type="button" id="chen_article_search_btn">搜索</button>
+          <button class="chen_auth_btn chen_auth_btn-ghost chen_auth_btn-sm" type="button" id="chen_article_search_reset">重置</button>
+          <button class="chen_auth_btn chen_auth_btn-sm chen_auth_btn-accent" type="button" id="chen_article_add">＋ 新增图文</button>
+        </div>
+
+        <p class="chen_auth_stat" id="chen_article_stat">图文列表加载中…</p>
+
+        <div class="chen_auth_table-wrap">
+          <table class="chen_auth_table">
+            <thead>
+              <tr>
+                <th>编号</th>
+                <th>标题</th>
+                <th>作者</th>
+                <th>配图</th>
+                <th>阅读</th>
+                <th>点赞</th>
+                <th>发布时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="chen_article_tbody">
+              <tr><td colspan="8" class="chen_auth_empty">图文列表加载中…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chen_auth_pager">
+          <button class="chen_auth_btn chen_auth_btn-ghost chen_auth_btn-sm" type="button" id="chen_article_prev">上一页</button>
+          <span class="chen_auth_pager-info" id="chen_article_pageinfo">第 1 / 1 页</span>
+          <button class="chen_auth_btn chen_auth_btn-ghost chen_auth_btn-sm" type="button" id="chen_article_next">下一页</button>
+        </div>
+      </section>
+
+      <!-- 天气预报管理 -->
+      <section class="chen_admin_view" id="chen_admin_view_forecast" hidden>
+        <div class="chen_auth_toolbar">
+          <input class="chen_auth_search" id="chen_forecast_search" type="search" placeholder="搜索天气状况、日期标签或城市，如：晴" autocomplete="off">
+          <button class="chen_auth_btn chen_auth_btn-sm" type="button" id="chen_forecast_search_btn">搜索</button>
+          <button class="chen_auth_btn chen_auth_btn-ghost chen_auth_btn-sm" type="button" id="chen_forecast_search_reset">重置</button>
+          <button class="chen_auth_btn chen_auth_btn-sm chen_auth_btn-accent" type="button" id="chen_forecast_add">＋ 新增预报</button>
+        </div>
+
+        <p class="chen_auth_stat" id="chen_forecast_stat">预报列表加载中…</p>
+
+        <div class="chen_auth_table-wrap">
+          <table class="chen_auth_table">
+            <thead>
+              <tr>
+                <th>编号</th>
+                <th>城市</th>
+                <th>日期标签</th>
+                <th>天气</th>
+                <th>最低温</th>
+                <th>最高温</th>
+                <th>排序</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="chen_forecast_tbody">
+              <tr><td colspan="8" class="chen_auth_empty">预报列表加载中…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chen_auth_pager">
+          <button class="chen_auth_btn chen_auth_btn-ghost chen_auth_btn-sm" type="button" id="chen_forecast_prev">上一页</button>
+          <span class="chen_auth_pager-info" id="chen_forecast_pageinfo">第 1 / 1 页</span>
+          <button class="chen_auth_btn chen_auth_btn-ghost chen_auth_btn-sm" type="button" id="chen_forecast_next">下一页</button>
+        </div>
+      </section>
+
+      <!-- 账号管理 -->
+      <section class="chen_admin_view" id="chen_admin_view_users" hidden>
+        <div class="chen_auth_toolbar">
+          <input class="chen_auth_search" id="chen_admin_search" type="search" placeholder="输入账号关键字，如 chen" autocomplete="off">
+          <button class="chen_auth_btn chen_auth_btn-sm" type="button" id="chen_admin_search_btn">搜索</button>
+          <button class="chen_auth_btn chen_auth_btn-ghost chen_auth_btn-sm" type="button" id="chen_admin_search_reset">重置</button>
+          <input class="chen_auth_search" id="chen_admin_new_name" type="text" placeholder="新账号（3-20 位字母数字）" autocomplete="off">
+          <input class="chen_auth_search" id="chen_admin_new_pwd" type="password" placeholder="初始密码（≥6 位）" autocomplete="off">
+          <button class="chen_auth_btn chen_auth_btn-sm chen_auth_btn-accent" type="button" id="chen_admin_new_add">＋ 新增账号</button>
+        </div>
+
+        <p class="chen_auth_stat" id="chen_admin_stat">账号列表加载中…</p>
+
+        <div class="chen_auth_table-wrap">
+          <table class="chen_auth_table">
+            <thead>
+              <tr>
+                <th>编号</th>
+                <th>账号</th>
+                <th>角色</th>
+                <th>状态</th>
+                <th>注册时间</th>
+                <th>新密码（留空不改）</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="chen_admin_tbody">
+              <tr><td colspan="7" class="chen_auth_empty">账号列表加载中…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chen_auth_pager">
+          <button class="chen_auth_btn chen_auth_btn-ghost chen_auth_btn-sm" type="button" id="chen_admin_prev">上一页</button>
+          <span class="chen_auth_pager-info" id="chen_admin_pageinfo">第 1 / 1 页</span>
+          <button class="chen_auth_btn chen_auth_btn-ghost chen_auth_btn-sm" type="button" id="chen_admin_next">下一页</button>
+        </div>
+      </section>
+
+      <!-- 系统信息 -->
+      <section class="chen_admin_view" id="chen_admin_view_system" hidden>
+        <div class="chen_admin_cards">
+          <article class="chen_admin_card chen_admin_card-wide">
+            <p class="chen_admin_card-label">项目信息</p>
+            <ul class="chen_admin_info-list">
+              <li><span>项目名称</span>大连天气网页（后台管理系统）</li>
+              <li><span>作者</span>陈依然 · 24001010703</li>
+              <li><span>技术栈</span>原生 HTML / CSS / JavaScript + Node.js / Express + MySQL + ECharts</li>
+              <li><span>服务地址</span>http://localhost:8703</li>
+            </ul>
+          </article>
+          <article class="chen_admin_card chen_admin_card-wide">
+            <p class="chen_admin_card-label">管理规则</p>
+            <ul class="chen_admin_info-list">
+              <li><span>管理员账号</span>24001010703（固定，不可注销）</li>
+              <li><span>管理实体</span>图文 chen_article、天气预报 chen_weather_forecast、账号 chen_user</li>
+              <li><span>账号列表</span>支持模糊搜索，每页最多 10 个，删除后编号自动连续</li>
+              <li><span>内容管理</span>支持图文与预报的搜索、分页、新增、编辑、删除，每页 8 条</li>
+            </ul>
+          </article>
+          <article class="chen_admin_card chen_admin_card-wide">
+            <p class="chen_admin_card-label">主要数据表</p>
+            <ul class="chen_admin_info-list">
+              <li><span>账号</span>chen_user</li>
+              <li><span>图文</span>chen_article、chen_article_like</li>
+              <li><span>知识库</span>chen_kb_file、chen_kb_chunk</li>
+              <li><span>天气</span>chen_weather_current、chen_weather_hourly、chen_weather_forecast</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <p class="chen_auth_msg" id="chen_admin_msg"></p>
+    </div>
+  </div>
+
+  <!-- 注销账号确认弹窗 -->
+  <div class="chen_auth_modal" id="chen_admin_modal" hidden>
+    <div class="chen_auth_modal-card">
+      <h2 class="chen_auth_modal-title">注销账号</h2>
+      <p class="chen_auth_modal-text" id="chen_admin_modal_text"></p>
+      <div class="chen_auth_modal-actions">
+        <button class="chen_auth_btn chen_auth_btn-ghost chen_auth_btn-sm" type="button" id="chen_admin_modal_cancel">取消</button>
+        <button class="chen_auth_btn chen_auth_btn-danger chen_auth_btn-sm" type="button" id="chen_admin_modal_ok">确定注销</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 图文 / 预报 新增编辑弹窗 -->
+  <div class="chen_auth_modal" id="chen_content_modal" hidden>
+    <div class="chen_auth_modal-card chen_content_modal-card">
+      <h2 class="chen_auth_modal-title" id="chen_content_modal_title">新增</h2>
+      <form class="chen_content_form" id="chen_content_form" autocomplete="off">
+        <div class="chen_content_fields" id="chen_content_fields"></div>
+        <p class="chen_content_msg" id="chen_content_msg"></p>
+        <div class="chen_auth_modal-actions">
+          <button class="chen_auth_btn chen_auth_btn-ghost chen_auth_btn-sm" type="button" id="chen_content_cancel">取消</button>
+          <button class="chen_auth_btn chen_auth_btn-sm" type="submit" id="chen_content_save">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="lib/echarts.min.js"></script>
+  <script src="js/chen_admin.js"></script>
+</body>
+</html>

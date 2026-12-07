@@ -1,0 +1,106 @@
+/* 姓名：陈依然 | 学号：24001010703 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+/* 功能：后台仪表盘图表、内容管理弹窗与表格补充样式 */
+
+/* 仪表盘图表区 */
+.chen_admin_charts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 16px 0 6px;
+}
+
+.chen_admin_chart-card {
+  padding: 14px 14px 8px;
+  background: #ffffff;
+  border: 1px solid #dbe5f0;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(28, 56, 92, 0.06);
+}
+
+.chen_admin_chart-card-wide {
+  grid-column: 1 / -1;
+}
+
+.chen_admin_chart {
+  width: 100%;
+  height: 220px;
+}
+
+.chen_admin_chart-tall {
+  height: 260px;
+}
+
+/* 强调按钮（新增类操作） */
+.chen_auth_btn-accent {
+  background: linear-gradient(135deg, #2f9e77, #38b38a);
+  color: #fff;
+  border: 0;
+}
+
+/* 内容管理弹窗表单 */
+.chen_content_modal-card {
+  width: min(720px, 92vw);
+  max-height: 86vh;
+  overflow-y: auto;
+}
+
+.chen_content_fields {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 12px;
+  padding: 4px 0 8px;
+}
+
+.chen_content_field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.chen_content_field-full {
+  grid-column: 1 / -1;
+}
+
+.chen_content_label {
+  font-size: 12px;
+  color: #8fa2b8;
+}
+
+.chen_content_input,
+.chen_content_textarea {
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #22324a;
+  background: #f7fafd;
+  border: 1px solid #dfe8f3;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+}
+
+.chen_content_textarea {
+  min-height: 74px;
+  resize: vertical;
+}
+
+.chen_content_input:focus,
+.chen_content_textarea:focus {
+  border-color: #2b6cb0;
+}
+
+.chen_content_msg {
+  min-height: 18px;
+  font-size: 12px;
+  color: #d05252;
+}
+
+.chen_content_msg-success {
+  color: #4f9b6a;
+}
+
+@media (max-width: 900px) {
+  .chen_admin_charts,
+  .chen_content_fields {
+    grid-template-columns: 1fr;
+  }
+}

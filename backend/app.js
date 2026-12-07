@@ -13,6 +13,7 @@ const chenKbRoutes = require('./routes/chen_kbRoutes');
 const chenReviewRoutes = require('./routes/chen_reviewRoutes');
 const chenAiRoutes = require('./routes/chen_aiRoutes');
 const chenUserRoutes = require('./routes/chen_userRoutes');
+const chenNewsRoutes = require('./routes/chen_newsRoutes');
 
 const chenApp = express();
 const chenPort = Number(process.env.PORT || 8703);
@@ -25,6 +26,11 @@ chenApp.use(express.urlencoded({ extended: true }));
 // 托管前端静态目录
 chenApp.use(express.static(path.join(__dirname, '..', 'frontend')));
 
+// 浏览器默认请求的站点图标：项目未放 ico，直接回 204 避免控制台 404
+chenApp.get('/favicon.ico', function (chenReq, chenRes) {
+  chenRes.status(204).end();
+});
+
 // 业务接口
 chenApp.use('/api/weather', chenWeatherRoutes);
 chenApp.use('/api/db', chenDbRoutes);
@@ -33,6 +39,7 @@ chenApp.use('/api/chat', chenChatRoutes);
 chenApp.use('/api/kb', chenKbRoutes);
 chenApp.use('/api/review', chenReviewRoutes);
 chenApp.use('/api/ai', chenAiRoutes);
+chenApp.use('/api/news', chenNewsRoutes);
 chenApp.use('/api', chenUserRoutes);
 
 // 未匹配的接口统一返回 JSON

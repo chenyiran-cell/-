@@ -155,3 +155,35 @@ order by chen_published_at desc;
 ```
 
 实际验证结果：`chen_total = 20`；分类分布为 大模型 4 条、产品应用 6 条、研究前沿 4 条、行业动态 4 条、政策与治理 2 条。
+
+## 7. 迁移记录：新闻表改存本机 MySQL（2026-12-07）
+
+第 1–6 节记录的是最初的 Supabase 方案。该项目（ref `mtrrbfaqtzcfndnpqknc`）已下线，域名
+`mtrrbfaqtzcfndnpqknc.supabase.co` 无法解析，前端直连会报 `TypeError: Failed to fetch`。
+现在新闻数据落在本机 MySQL 的 `chen_dalian_weather` 库，由 `GET /api/news/list` 提供，
+第 4 节的 20 条数据原样迁移，字段与内容未改。
+
+```sql
+create table if not exists chen_ai_news (
+  chen_id int auto_increment primary key,
+  chen_title varchar(200) not null,
+  chen_summary varchar(500) not null,
+  chen_content text not null,
+  chen_category varchar(32) not null,
+  chen_source varchar(64) not null,
+  chen_author varchar(32) null,
+  chen_tags varchar(200) not null default '',
+  chen_view_count int not null default 0,
+  chen_is_top tinyint(1) not null default 0,
+  chen_published_at datetime not null,
+  key idx_chen_news_order (chen_is_top, chen_published_at)
+) engine=InnoDB default charset=utf8mb4 collate=utf8mb4_general_ci;
+```
+
+与 Supabase 版的字段差异：
+
+- `chen_tags` 由 `text[]` 改成逗号分隔的 `varchar`，接口返回时再拆成数组
+- `chen_is_top` 由 `boolean` 改成 `tinyint(1)`，接口返回时转成 true / false
+- `chen_published_at` 由 `timestamptz` 改成 `datetime`，连接池开启 `dateStrings`，接口直接返回 `2026-11-23 09:20:00` 这样的字符串
+
+迁移后的核对结果：`chen_total = 20`，置顶 4 条，分类分布与第 6 节一致。

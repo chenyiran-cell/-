@@ -14,7 +14,7 @@
   <main class="chen_news-wrap">
     <header class="chen_news-head">
       <h1 class="chen_news-title">AI 新闻列表</h1>
-      <p class="chen_news-sub">数据来自 Supabase 云端数据库 <code class="chen_news-code">chen_ai_news</code> · 已加载 <span id="chen_news-loaded">0</span> / <span id="chen_news-total">0</span> 条</p>
+      <p class="chen_news-sub">数据来自本机 MySQL 数据库 <code class="chen_news-code">chen_ai_news</code> · 已加载 <span id="chen_news-loaded">0</span> / <span id="chen_news-total">0</span> 条</p>
 
       <div class="chen_news-tools">
         <input class="chen_news-search" id="chen_news_search" type="search" placeholder="搜索标题、摘要或正文，如：大模型、气象" autocomplete="off">
@@ -31,7 +31,7 @@
         <button type="button" class="chen_news-chip" data-chen-category="政策与治理">政策与治理</button>
       </div>
 
-      <p class="chen_news-status" id="chen_news_status">正在从 Supabase 加载新闻…</p>
+      <p class="chen_news-status" id="chen_news_status">正在加载新闻…</p>
     </header>
 
     <ul class="chen_news-list" id="chen_news_list">
@@ -42,7 +42,7 @@
       <button type="button" class="chen_news-btn chen_news-btn-load" id="chen_news_more" hidden>加载更多</button>
     </div>
 
-    <p class="chen_news-foot">Supabase 项目：mtrrbfaqtzcfndnpqknc · 前端通过 supabase-js 直连云端 REST API</p>
+    <p class="chen_news-foot">数据接口：GET /api/news/list（Express + MySQL）· 置顶优先、按发布时间倒序、支持关键字与分类筛选</p>
   </main>
 
   <!-- 新闻详情弹窗 -->
@@ -57,8 +57,6 @@
       </div>
     </div>
   </div>
-
-  <script src="js/vendor/supabase-js.min.js"></script>
   <script src="js/chen_ai_news.js"></script>
 </body>
 </html>

@@ -27,6 +27,8 @@
 
   let chenHistory = [];
   let chenSending = false;
+  // 云端 Edge Function 是否仍可用：一旦调用失败就永久降级到本机接口，避免每次都等超时
+  let chenCloudOk = true;
 
   if (typeof supabase === 'undefined') {
     chenBody.innerHTML = '<div class="chen_chat-msg chen_chat-msg-ai"><div class="chen_chat-bubble">supabase-js 未加载，请检查 js/vendor/supabase-js.min.js</div></div>';
@@ -86,7 +88,7 @@
     chenBody.innerHTML = '';
     if (chenHistory.length === 0) {
       chen_appendMessage('assistant',
-        '你好，我是部署在 Supabase Edge Function 上的 AI 聊天助手，可以帮你介绍大连天气、解释代码，或聊聊任何话题。', false);
+        '你好，我是 AI 聊天助手，优先调用云端 Edge Function，云端不可用时自动走本机接口。可以帮你介绍大连天气、解释代码，或聊聊任何话题。', false);
       return;
     }
     chenHistory.forEach(function (chenItem) {
@@ -99,7 +101,39 @@
     chenInput.style.height = Math.min(chenInput.scrollHeight, 120) + 'px';
   }
 
-  // 调用 Edge Function
+  // 调用 Supabase Edge Function（域名不可用时 invoke 会立即 reject，由调用方降级）
+  async function chen_callCloud(chenMessages) {
+    const chenRes = await chenClient.functions.invoke(chenFunctionName, {
+      body: {
+        chen_messages: chenMessages,
+        chen_username: (chenUser && chenUser.chen_username) || 'guest'
+      }
+    });
+    if (chenRes.error) {
+      throw new Error(chenRes.error.message || '云端函数返回错误');
+    }
+    const chenResult = chenRes.data || {};
+    if (chenResult.code !== 0 || !chenResult.data || !chenResult.data.chen_reply) {
+      throw new Error(chenResult.msg || '云端函数未返回有效内容');
+    }
+    return chenResult.data.chen_reply;
+  }
+
+  // 降级通道：本机 Express 的 /api/chat/send
+  async function chen_callLocal(chenMessages) {
+    const chenResponse = await fetch('/api/chat/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chen_messages: chenMessages })
+    });
+    const chenResult = await chenResponse.json();
+    if (chenResult.code !== 0 || !chenResult.data || !chenResult.data.chen_reply) {
+      throw new Error(chenResult.msg || '本机接口未返回有效内容');
+    }
+    return chenResult.data.chen_reply;
+  }
+
+  // 调用 Edge Function，失败自动降级到本机接口
   async function chen_sendMessage(chenText) {
     const chenQuestion = (chenText || '').trim();
     if (!chenQuestion || chenSending) {
@@ -119,48 +153,44 @@
     const chenLoadingBubble = chen_appendMessage('assistant', 'AI 正在思考…', false);
     chenLoadingBubble.classList.add('chen_chat-loading');
 
+    const chenMessages = chenHistory.slice(-chenMaxHistory);
+
     try {
-      const chenRes = await chenClient.functions.invoke(chenFunctionName, {
-        body: {
-          chen_messages: chenHistory.slice(-chenMaxHistory),
-          chen_username: (chenUser && chenUser.chen_username) || 'guest'
+      let chenReply = '';
+      let chenUsedCloud = false;
+
+      if (chenCloudOk) {
+        try {
+          chenReply = await chen_callCloud(chenMessages);
+          chenUsedCloud = true;
+        } catch (chenCloudErr) {
+          chenCloudOk = false;
+          chenFnEl.textContent = chenFunctionName + '（云端不可用，已降级本机接口）';
+          console.warn('【Supabase 聊天】云端函数调用失败，降级本机接口：', chenCloudErr);
         }
-      });
-      console.log('【Supabase 聊天】Edge Function 返回：', chenRes);
+      }
+
+      if (!chenReply) {
+        chenReply = await chen_callLocal(chenMessages);
+      }
 
       if (chenLoadingBubble.parentNode) {
         chenLoadingBubble.parentNode.remove();
       }
 
-      if (chenRes.error) {
-        console.error('【Supabase 聊天】函数调用失败：', chenRes.error);
-        chenHistory.pop();
-        chen_saveHistory();
-        chen_appendMessage('assistant', '调用失败：' + (chenRes.error.message || chenRes.error), true);
-        return;
-      }
-
-      const chenResult = chenRes.data || {};
-      if (chenResult.code !== 0) {
-        chenHistory.pop();
-        chen_saveHistory();
-        chen_appendMessage('assistant', '请求失败：' + (chenResult.msg || '未知错误'), true);
-        console.error('【Supabase 聊天】接口返回异常：', chenResult);
-        return;
-      }
-
-      const chenReply = chenResult.data.chen_reply;
       chen_appendMessage('assistant', chenReply, false);
       chenHistory.push({ role: 'assistant', content: chenReply });
       chen_saveHistory();
+
+      console.log('【Supabase 聊天】回复来源：' + (chenUsedCloud ? 'Supabase Edge Function' : '本机 /api/chat/send'));
     } catch (chenErr) {
       if (chenLoadingBubble.parentNode) {
         chenLoadingBubble.parentNode.remove();
       }
       chenHistory.pop();
       chen_saveHistory();
-      chen_appendMessage('assistant', '网络请求失败：' + chenErr.message, true);
-      console.error('【Supabase 聊天】请求异常：', chenErr);
+      chen_appendMessage('assistant', '请求失败：' + chenErr.message, true);
+      console.error('【Supabase 聊天】请求失败：', chenErr);
     } finally {
       chenSending = false;
       chenSendBtn.disabled = false;

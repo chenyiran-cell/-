@@ -1249,3 +1249,54 @@ curl -X POST "http://localhost:8703/api/ai/asr" -F "chen_file=@C:\Windows\Temp\c
 - 修改时间：2026-12-07 16:25
 
 ---
+
+## 42. AI 新闻列表（本机 MySQL）
+
+- 接口地址：`GET /api/news/list`
+- 认证：无（前台只读）
+- 查询参数：
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| chen_keyword | string | 否 | 关键字，同时在标题、摘要、正文中模糊匹配 |
+| chen_category | string | 否 | 分类，取值：大模型 / 产品应用 / 研究前沿 / 行业动态 / 政策与治理；`all` 或省略表示全部 |
+| chen_page | number | 否 | 页码，从 1 开始，默认 1 |
+| chen_page_size | number | 否 | 每页条数，1–20，默认 5 |
+
+- 成功返回（截取前两条）：
+
+```json
+{
+  "code": 0,
+  "msg": "请求成功",
+  "data": {
+    "chen_total": 20,
+    "chen_page": 1,
+    "chen_page_size": 5,
+    "chen_total_page": 4,
+    "chen_list": [
+      {
+        "chen_id": 1,
+        "chen_title": "多模态大模型推理成本再降四成，长上下文成为标配",
+        "chen_summary": "新一代多模态大模型通过稀疏注意力与算子融合，把长文本推理成本降低约四成，128K 上下文逐步成为默认配置。",
+        "chen_content": "多家云厂商在近期技术开放日上披露……",
+        "chen_category": "大模型",
+        "chen_source": "智源观察",
+        "chen_author": "林澈",
+        "chen_tags": ["多模态", "推理成本", "长上下文"],
+        "chen_view_count": 1862,
+        "chen_is_top": true,
+        "chen_published_at": "2026-11-23 09:20:00"
+      }
+    ]
+  }
+}
+```
+
+- 排序规则：`chen_is_top DESC, chen_published_at DESC, chen_id DESC`，置顶的 4 条固定在最前
+- 数据来源：本机 MySQL 库 `chen_dalian_weather` 的 `chen_ai_news` 表（20 条，分类分布 大模型 4 / 产品应用 6 / 研究前沿 4 / 行业动态 4 / 政策与治理 2）
+- 失败示例：分类不在枚举内返回 `{ "code": 400, "msg": "分类不合法", "data": null }`
+- 说明：原方案由前端 supabase-js 直连 Supabase 的 REST 接口，该项目下线后域名无法解析，改为本机接口；`frontend/js/vendor/supabase-js.min.js` 仍保留，供 supabase-chat.html 调用云端 Edge Function 并在失败时降级到 `/api/chat/send`
+- 修改时间：2026-12-07 18:30
+
+---

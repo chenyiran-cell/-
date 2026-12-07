@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>陈依然 · 作品集 | 大连天气网页与 AI 应用</title>
-  <meta name="description" content="陈依然（24001010703）的 Web 应用开发实训项目：个人简历、Supabase AI 新闻、大连天气网页与 AI 应用集合。">
+  <meta name="description" content="陈依然（24001010703）的 Web 应用开发实训项目：个人简历、AI 新闻列表、大连天气网页与 AI 应用集合。">
   <link rel="stylesheet" href="css/chen_home.css">
 </head>
 <body class="chen_home-body">
@@ -42,7 +42,7 @@
       <p class="chen_home-eyebrow">Dalian Weather · AI Application</p>
       <h1 class="chen_home-title">你好，我是<em>陈依然</em></h1>
       <p class="chen_home-lede">
-        一个以原生 HTML / CSS / JavaScript 打底、用 Node.js + Express + MySQL 与 Supabase 云端能力搭建的课程项目作品集。
+        一个以原生 HTML / CSS / JavaScript 打底、用 Node.js + Express + MySQL 搭建的课程项目作品集。
         这里放着我最想给你看的两样东西：一份完整的个人简历，和一个实时的 AI 新闻频道。
       </p>
       <div class="chen_home-meta">
@@ -79,10 +79,10 @@
       </a>
 
       <a class="chen_home-card chen_home-card-news" href="ai-news.html">
-        <span class="chen_home-card-tag">Supabase 云端数据</span>
+        <span class="chen_home-card-tag">MySQL 业务数据</span>
         <h2 class="chen_home-card-title">AI 新闻</h2>
         <p class="chen_home-card-desc">
-          直连 Supabase 数据库的新闻列表，支持关键字搜索、分类筛选与分页加载，数据实时读取、只读公开。
+          读取 MySQL 中 chen_ai_news 表的新闻列表，置顶优先、按发布时间倒序，支持关键字搜索、分类筛选与分页加载。
         </p>
         <ul class="chen_home-card-points">
           <li>20 条真实业务数据</li>
@@ -97,7 +97,7 @@
 
     <section class="chen_home-pages">
       <h2 class="chen_home-pages-title">站点页面一览</h2>
-      <p class="chen_home-pages-sub">前台 10 个页面 + 管理员后台，全部由本地 Express 静态托管，数据来自 MySQL 与后端接口；后台入口仅对管理员账号显示</p>
+      <p class="chen_home-pages-sub">前台页面 + 管理员后台，全部由本地 Express 静态托管，数据来自 MySQL 与后端接口；后台入口仅对管理员账号显示</p>
       <ul class="chen_home-page-list">
         <li><a href="weather.html"><b>大连天气主页</b><span>实时天气、逐小时、未来预报与热榜</span></a></li>
         <li><a href="article.html"><b>天气图文列表</b><span>MySQL 图文数据、关键字搜索、按账号点赞</span></a></li>
@@ -117,7 +117,7 @@
 
   <footer class="chen_home-footer">
     <span>陈依然 · 24001010703 · 大连天气网页</span>
-    <span>原生前端 / Node.js + Express + MySQL / Supabase</span>
+    <span>原生前端 / Node.js + Express + MySQL</span>
   </footer>
 
   <script src="js/chen_home.js"></script>

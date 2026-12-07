@@ -1,10 +1,8 @@
 // 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash
-// 功能：AI 新闻列表——前端通过 supabase-js 直连 Supabase 的 chen_ai_news 表
+// 功能：AI 新闻列表——前端调用本机后端 /api/news/list，数据落在本地 MySQL 的 chen_ai_news 表
 
 (function () {
-  const chenSupabaseUrl = 'https://mtrrbfaqtzcfndnpqknc.supabase.co';
-  const chenSupabaseKey = 'sb_publishable_0THQfWp8T-sRTGkudGl0uQ_4TbxgRfe';
-  const chenTableName = 'chen_ai_news';
+  const chenApiUrl = '/api/news/list';
   const chenPageSize = 5;
 
   const chenLoadedEl = document.getElementById('chen_news-loaded');
@@ -30,15 +28,13 @@
   let chenRows = [];
   let chenTotal = 0;
   let chenLoading = false;
+  // 上一次加载失败后，“加载更多”按钮切换成“重试”
+  let chenRetryMode = false;
 
-  if (typeof supabase === 'undefined') {
-    chenStatusEl.textContent = 'supabase-js 未加载，请检查 js/vendor/supabase-js.min.js';
-    console.error('【AI新闻】未找到 supabase 全局对象');
+  if (!chenListEl || !chenStatusEl) {
+    console.error('【AI新闻】页面结构缺失：未找到新闻列表容器');
     return;
   }
-
-  const chenClient = supabase.createClient(chenSupabaseUrl, chenSupabaseKey);
-  console.log('【AI新闻】已创建 Supabase 客户端：', chenSupabaseUrl);
 
   // 时间格式化：2026-11-23 09:20
   function chen_formatTime(chenValue) {
@@ -162,6 +158,9 @@
 
     chenLoadedEl.textContent = chenRows.length;
     chenTotalEl.textContent = chenTotal;
+    if (!chenRetryMode) {
+      chenMoreBtn.textContent = '加载更多';
+    }
     chenMoreBtn.hidden = chenRows.length >= chenTotal;
 
     if (chenTotal === 0) {
@@ -171,7 +170,7 @@
     }
   }
 
-  // 从 Supabase 加载新闻：chenAppend 为 true 时追加下一页
+  // 从本机后端加载新闻：chenAppend 为 true 时追加下一页
   async function chen_loadNews(chenAppend) {
     if (chenLoading) {
       return;
@@ -183,48 +182,47 @@
       chenRows = [];
       chenTotal = 0;
       chenListEl.innerHTML = '<li class="chen_news-empty">新闻加载中…</li>';
-      chen_setStatus('正在从 Supabase 加载新闻…', false);
+      chen_setStatus('正在加载新闻列表…', false);
     }
 
     try {
-      let chenQuery = chenClient.from(chenTableName).select('*', { count: 'exact' });
+      const chenPage = Math.floor((chenAppend ? chenRows.length : 0) / chenPageSize) + 1;
+      const chenParams = ['chen_page=' + chenPage, 'chen_page_size=' + chenPageSize];
 
       const chenKw = chenKeyword.replace(/[,()%]/g, ' ').trim();
       if (chenKw) {
-        chenQuery = chenQuery.or(
-          'chen_title.ilike.%' + chenKw + '%,chen_summary.ilike.%' + chenKw +
-          '%,chen_content.ilike.%' + chenKw + '%'
-        );
+        chenParams.push('chen_keyword=' + encodeURIComponent(chenKw));
       }
       if (chenCategory !== 'all') {
-        chenQuery = chenQuery.eq('chen_category', chenCategory);
+        chenParams.push('chen_category=' + encodeURIComponent(chenCategory));
       }
 
-      const chenFrom = chenAppend ? chenRows.length : 0;
-      const chenResult = await chenQuery
-        .order('chen_is_top', { ascending: false })
-        .order('chen_published_at', { ascending: false })
-        .range(chenFrom, chenFrom + chenPageSize - 1);
+      const chenResponse = await fetch(chenApiUrl + '?' + chenParams.join('&'), {
+        method: 'GET',
+        headers: { Accept: 'application/json' }
+      });
 
-      console.log('【AI新闻】Supabase 返回：', chenResult);
-
-      if (chenResult.error) {
-        console.error('【AI新闻】查询失败：', chenResult.error);
-        chen_setStatus('加载失败：' + chenResult.error.message, true);
-        if (!chenAppend) {
-          chenListEl.innerHTML = '<li class="chen_news-empty">加载失败，请稍后重试</li>';
-        }
-        return;
+      if (!chenResponse.ok) {
+        throw new Error('接口返回 HTTP ' + chenResponse.status);
       }
 
-      chenTotal = chenResult.count || 0;
-      chenRows = chenAppend ? chenRows.concat(chenResult.data || []) : (chenResult.data || []);
+      const chenResult = await chenResponse.json();
+      if (chenResult.code !== 0) {
+        throw new Error(chenResult.msg || '接口返回业务错误');
+      }
+
+      const chenData = chenResult.data || {};
+      chenTotal = chenData.chen_total || 0;
+      chenRows = chenAppend ? chenRows.concat(chenData.chen_list || []) : (chenData.chen_list || []);
       chen_renderList();
     } catch (chenErr) {
-      console.error('【AI新闻】请求异常：', chenErr);
-      chen_setStatus('请求异常：' + chenErr.message, true);
+      console.error('【AI新闻】加载失败：', chenErr);
+      chen_setStatus('加载失败：' + chenErr.message + '（请确认后端 8703 已启动）', true);
       if (!chenAppend) {
-        chenListEl.innerHTML = '<li class="chen_news-empty">请求异常，请检查网络后重试</li>';
+        chenListEl.innerHTML = '<li class="chen_news-empty">新闻加载失败，点击“重试”再试一次</li>';
+        chenMoreBtn.hidden = false;
+        chenMoreBtn.textContent = '重试';
+        chenRetryMode = true;
       }
     } finally {
       chenLoading = false;
@@ -267,8 +265,14 @@
     });
   });
 
-  // 加载更多
+  // 加载更多（失败后按钮变为重试，点击重新拉第一页）
   chenMoreBtn.addEventListener('click', function () {
+    if (chenRetryMode) {
+      chenRetryMode = false;
+      chenMoreBtn.textContent = '加载更多';
+      chen_loadNews(false);
+      return;
+    }
     chen_loadNews(true);
   });
 

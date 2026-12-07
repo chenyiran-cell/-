@@ -1,0 +1,74 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 - 陈依然 24001010703</title>
+  <link rel="stylesheet" href="css/chen_common.css">
+  <link rel="stylesheet" href="css/chen_profile.css">
+</head>
+<body>
+  <a href="index.html" class="chen_back-home">‹ 返回首页</a>
+
+  <main class="chen_profile-wrap">
+    <header class="chen_profile-head">
+      <div class="chen_profile-avatar" id="chen_profile_avatar">陈</div>
+      <div class="chen_profile-headtext">
+        <h1 class="chen_profile-title" id="chen_profile_name">我的</h1>
+        <p class="chen_profile-sub" id="chen_profile_sub">正在读取账号资料…</p>
+      </div>
+      <button type="button" class="chen_profile-logout" id="chen_profile_logout">退出登录</button>
+    </header>
+
+    <div class="chen_profile-grid">
+      <!-- 账号资料 -->
+      <section class="chen_profile-card">
+        <h2 class="chen_profile-section-title">账号资料</h2>
+        <ul class="chen_profile-info" id="chen_profile_info">
+          <li><span>账号</span><b>加载中…</b></li>
+        </ul>
+        <p class="chen_profile-tip" id="chen_profile_tip">账号资料来自 GET /api/user/info 接口</p>
+      </section>
+
+      <!-- 修改密码 -->
+      <section class="chen_profile-card">
+        <h2 class="chen_profile-section-title">修改密码</h2>
+        <form class="chen_profile-form" id="chen_profile_pwd_form" autocomplete="off">
+          <label class="chen_profile-label" for="chen_profile_old">原密码</label>
+          <input class="chen_profile-input" id="chen_profile_old" type="password" placeholder="请输入当前密码" required>
+
+          <label class="chen_profile-label" for="chen_profile_new">新密码</label>
+          <input class="chen_profile-input" id="chen_profile_new" type="password" placeholder="不少于 6 位" required>
+
+          <label class="chen_profile-label" for="chen_profile_confirm">确认新密码</label>
+          <input class="chen_profile-input" id="chen_profile_confirm" type="password" placeholder="再次输入新密码" required>
+
+          <button class="chen_profile-btn" type="submit" id="chen_profile_pwd_submit">保存新密码</button>
+        </form>
+        <p class="chen_profile-msg" id="chen_profile_pwd_msg"></p>
+      </section>
+    </div>
+
+    <!-- 我的点赞 -->
+    <section class="chen_profile-card chen_profile-card-wide">
+      <h2 class="chen_profile-section-title">我的点赞</h2>
+      <p class="chen_profile-tip" id="chen_profile_like_tip">正在读取点赞记录…</p>
+      <ul class="chen_profile-likes" id="chen_profile_likes">
+        <li class="chen_profile-empty">点赞记录加载中…</li>
+      </ul>
+    </section>
+
+    <p class="chen_profile-foot">
+      页面导航：
+      <a href="weather.html">天气主页</a> ·
+      <a href="article.html">图文列表</a> ·
+      <a href="kb.html">知识库问答</a> ·
+      <a href="ai.html">图像与语音识别</a>
+    </p>
+  </main>
+
+  <script src="js/chen_auth_guard.js"></script>
+  <script src="js/chen_profile.js"></script>
+</body>
+</html>

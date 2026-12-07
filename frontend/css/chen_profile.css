@@ -1,0 +1,266 @@
+/* 姓名：陈依然 | 学号：24001010703 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+/* 功能：个人中心（我的）页面样式 */
+
+.chen_profile-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 72px 20px 48px;
+}
+
+.chen_profile-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #1f6f8b, #2b6cb0);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(31, 65, 105, 0.22);
+}
+
+.chen_profile-avatar {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 700;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  animation: chen_profile_pulse 3s ease-in-out infinite;
+}
+
+.chen_profile-headtext {
+  flex: 1;
+}
+
+.chen_profile-title {
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+
+.chen_profile-sub {
+  margin-top: 6px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.chen_profile-logout {
+  padding: 8px 18px;
+  font-size: 13px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.chen_profile-logout:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.chen_profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.chen_profile-card {
+  padding: 6px 0 18px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(30, 50, 80, 0.08);
+}
+
+.chen_profile-card-wide {
+  margin-top: 16px;
+}
+
+.chen_profile-section-title {
+  padding: 16px 20px 10px;
+  font-size: 16px;
+  color: #1f3350;
+}
+
+.chen_profile-info {
+  list-style: none;
+  padding: 0 20px;
+}
+
+.chen_profile-info li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  font-size: 14px;
+  color: #5a7089;
+  border-bottom: 1px dashed #edf2f9;
+}
+
+.chen_profile-info li b {
+  color: #22324a;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.chen_profile-form {
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+}
+
+.chen_profile-label {
+  margin: 8px 0 6px;
+  font-size: 13px;
+  color: #5a7089;
+}
+
+.chen_profile-input {
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #22324a;
+  background: #f7fafd;
+  border: 1px solid #dfe8f3;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.chen_profile-input:focus {
+  border-color: #2b6cb0;
+  box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.12);
+}
+
+.chen_profile-btn {
+  margin-top: 14px;
+  padding: 11px 0;
+  font-size: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, #1f6f8b, #2b6cb0);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.chen_profile-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(43, 108, 176, 0.28);
+}
+
+.chen_profile-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.chen_profile-tip,
+.chen_profile-msg {
+  padding: 8px 20px 0;
+  font-size: 12px;
+  color: #8fa2b8;
+}
+
+.chen_profile-msg-success {
+  color: #4f9b6a;
+}
+
+.chen_profile-msg-error {
+  color: #d05252;
+}
+
+.chen_profile-likes {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 4px 20px 0;
+}
+
+.chen_profile-likes li {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background: #f7fafd;
+  border-radius: 12px;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.chen_profile-likes li:hover {
+  background: #eaf3ff;
+  transform: translateY(-2px);
+}
+
+.chen_profile-likes img {
+  width: 78px;
+  height: 62px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.chen_profile-like-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.chen_profile-like-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #22324a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chen_profile-like-meta {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #8fa2b8;
+}
+
+.chen_profile-empty {
+  grid-column: 1 / -1;
+  padding: 26px;
+  text-align: center;
+  font-size: 13px;
+  color: #8fa2b8;
+}
+
+.chen_profile-foot {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #7f93aa;
+  text-align: center;
+}
+
+.chen_profile-foot a {
+  color: #2b6cb0;
+}
+
+/* 头像呼吸动画 */
+@keyframes chen_profile_pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 255, 255, 0);
+  }
+}
+
+@media (max-width: 760px) {
+  .chen_profile-grid,
+  .chen_profile-likes {
+    grid-template-columns: 1fr;
+  }
+
+  .chen_profile-head {
+    flex-wrap: wrap;
+  }
+}

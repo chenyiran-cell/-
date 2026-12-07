@@ -1,0 +1,49 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>天气图文详情 - 陈依然 24001010703</title>
+  <link rel="stylesheet" href="css/chen_common.css">
+  <link rel="stylesheet" href="css/chen_detail.css">
+</head>
+<body>
+  <a href="article.html" class="chen_back-home">‹ 返回图文列表</a>
+
+  <main class="chen_detail-wrap">
+    <nav class="chen_detail_crumb">
+      <a href="index.html">首页</a><span>/</span>
+      <a href="article.html">天气图文</a><span>/</span>
+      <em id="chen_detail_crumb">详情</em>
+    </nav>
+
+    <article class="chen_detail_card" id="chen_detail_card">
+      <p class="chen_detail_status" id="chen_detail_status">正在按 URL 中的 chen_id 加载图文详情…</p>
+    </article>
+
+    <section class="chen_detail_aside">
+      <h2 class="chen_detail_section-title">相关推荐</h2>
+      <ul class="chen_detail_related" id="chen_detail_related">
+        <li class="chen_detail_empty">推荐加载中…</li>
+      </ul>
+    </section>
+
+    <section class="chen_detail_api">
+      <h2 class="chen_detail_section-title">本页使用的接口</h2>
+      <p class="chen_detail_api-line">
+        详情接口：<a href="/api/article/detail/1" target="_blank">GET /api/article/detail/:chen_id</a>
+      </p>
+      <p class="chen_detail_api-line">
+        点赞接口：POST /api/article/like（参数 chen_article_id、chen_username）
+      </p>
+      <p class="chen_detail_api-line">
+        当前页面地址参数：<code id="chen_detail_query">--</code>
+      </p>
+    </section>
+  </main>
+
+  <script src="js/chen_auth_guard.js"></script>
+  <script src="js/chen_detail.js"></script>
+</body>
+</html>

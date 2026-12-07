@@ -1,0 +1,59 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户登录 - 陈依然 24001010703</title>
+  <link rel="stylesheet" href="css/chen_common.css">
+  <link rel="stylesheet" href="css/chen_auth.css">
+</head>
+<body class="chen_auth_body">
+  <div class="chen_auth_glow chen_auth_glow-1"></div>
+  <div class="chen_auth_glow chen_auth_glow-2"></div>
+
+  <main class="chen_auth_card">
+    <p class="chen_auth_brand"><span class="chen_auth_brand-dot"></span>大连天气网页 · 账号中心</p>
+    <h1 class="chen_auth_title">用户登录</h1>
+    <p class="chen_auth_sub">登录成功后会记住当前账号，方便继续使用各项功能</p>
+
+    <form id="chen_login_form" autocomplete="off">
+      <div class="chen_auth_field">
+        <label class="chen_auth_label" for="chen_login_username">账号</label>
+        <input class="chen_auth_input" id="chen_login_username" type="text" placeholder="请输入账号，例如 chen_xiaoyu" required>
+      </div>
+
+      <div class="chen_auth_field">
+        <label class="chen_auth_label" for="chen_login_password">密码</label>
+        <input class="chen_auth_input" id="chen_login_password" type="password" placeholder="请输入密码" required>
+      </div>
+
+      <label class="chen_auth_check">
+        <input type="checkbox" id="chen_login_encrypt" checked>
+        <span>密码加密传输（SHA-256）
+          <small>勾选后由浏览器计算密码摘要，明文不离开本机</small>
+        </span>
+      </label>
+
+      <button class="chen_auth_btn" type="submit" id="chen_login_submit">登 录</button>
+    </form>
+
+    <p class="chen_auth_msg" id="chen_login_msg"></p>
+
+    <div class="chen_auth_links">
+      <a href="register.html">还没有账号？去注册 ›</a>
+      <a href="admin.html">管理员入口 ›</a>
+    </div>
+
+    <div class="chen_auth_divider">快捷入口</div>
+    <div class="chen_auth_links">
+      <a href="index.html">返回首页</a>
+      <a href="weather.html">大连天气</a>
+    </div>
+
+    <p class="chen_auth_footer">陈依然 · 24001010703</p>
+  </main>
+
+  <script src="js/chen_login.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+/* 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-16 | 大模型：DeepSeek-V4-Flash */
+/* 功能：商业评论情感分析页面样式 */
+
+body {
+  background: #eef3f9;
+}
+
+.chen_rv-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 72px 20px 40px;
+}
+
+.chen_rv-head {
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #1f6f8b, #2b6cb0);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(31, 65, 105, 0.22);
+}
+
+.chen_rv-title {
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+
+.chen_rv-sub {
+  margin-top: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.chen_rv-card {
+  margin-top: 16px;
+  padding: 20px 22px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(30, 50, 80, 0.07);
+}
+
+.chen_rv-card-title {
+  font-size: 16px;
+  color: #1f3350;
+}
+
+/* 上传区 */
+.chen_rv-drop {
+  margin-top: 16px;
+  padding: 26px 20px;
+  text-align: center;
+  border: 2px dashed #c9dbee;
+  border-radius: 14px;
+  background: #f8fbfe;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.chen_rv-drop:hover,
+.chen_rv-drop-active {
+  border-color: #4a90e2;
+  background: #eef6ff;
+}
+
+.chen_rv-drop-icon {
+  font-size: 26px;
+  color: #4a90e2;
+}
+
+.chen_rv-drop-text {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #22324a;
+}
+
+.chen_rv-drop-tip {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #8fa2b8;
+}
+
+.chen_rv-file-input {
+  display: none;
+}
+
+.chen_rv-status {
+  margin-top: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #62778f;
+  background: #f1f6fd;
+  border-radius: 10px;
+}
+
+.chen_rv-status-success {
+  color: #1f7a43;
+  background: #e9f8ee;
+}
+
+.chen_rv-status-error {
+  color: #b3261e;
+  background: #fdecec;
+}
+
+/* 模拟数据下载 */
+.chen_rv-samples {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.chen_rv-samples-label {
+  color: #8fa2b8;
+}
+
+.chen_rv-samples a {
+  color: #2b6cb0;
+  text-decoration: underline;
+}
+
+/* 统计与图表 */
+.chen_rv-summary {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chen_rv-stat {
+  flex: 1 1 calc(25% - 8px);
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f6f9fd;
+  border: 1px solid #e6eef7;
+}
+
+/* 分析文件占满一行，下面四个数值卡各占四分之一，避免出现 4+1 的断行 */
+.chen_rv-stat-wide {
+  flex: 1 1 100%;
+  padding: 10px 14px;
+}
+
+.chen_rv-stat-label {
+  font-size: 12px;
+  color: #8fa2b8;
+}
+
+.chen_rv-stat-value {
+  margin-top: 4px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1f3350;
+}
+
+.chen_rv-chart-area {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.chen_rv-canvas-box {
+  flex: 0 0 320px;
+  max-width: 100%;
+}
+
+#chen_rv-canvas {
+  width: 320px;
+  height: 260px;
+}
+
+.chen_rv-legend {
+  flex: 1;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 180px;
+}
+
+.chen_rv-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #4a6280;
+}
+
+.chen_rv-dot {
+  flex: 0 0 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.chen_rv-dot-good {
+  background: #38a169;
+}
+
+.chen_rv-dot-mid {
+  background: #ed8936;
+}
+
+.chen_rv-dot-bad {
+  background: #e53e3e;
+}
+
+.chen_rv-legend-num {
+  margin-left: auto;
+  font-weight: 700;
+  color: #1f3350;
+}
+
+/* 精选评论 */
+.chen_rv-gap {
+  margin-top: 22px;
+}
+
+.chen_rv-selected {
+  list-style: none;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chen_rv-review {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f8fbfe;
+  border-left: 4px solid #cddcec;
+}
+
+.chen_rv-review-good {
+  border-left-color: #38a169;
+  background: #f3fbf6;
+}
+
+.chen_rv-review-mid {
+  border-left-color: #ed8936;
+  background: #fffaf3;
+}
+
+.chen_rv-review-bad {
+  border-left-color: #e53e3e;
+  background: #fdf5f5;
+}
+
+.chen_rv-review-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #8fa2b8;
+}
+
+.chen_rv-tag {
+  padding: 2px 10px;
+  font-size: 12px;
+  border-radius: 10px;
+  color: #fff;
+  background: #9bb0c4;
+}
+
+.chen_rv-tag-good {
+  background: #38a169;
+}
+
+.chen_rv-tag-mid {
+  background: #ed8936;
+}
+
+.chen_rv-tag-bad {
+  background: #e53e3e;
+}
+
+.chen_rv-review-text {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #22324a;
+}
+
+.chen_rv-empty {
+  padding: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: #8fa2b8;
+}
+
+.chen_rv-api-line {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #62778f;
+}
+
+.chen_rv-api-line a {
+  color: #2b6cb0;
+  text-decoration: underline;
+}
+
+@media (max-width: 620px) {
+  .chen_rv-wrap {
+    padding: 64px 14px 30px;
+  }
+  .chen_rv-chart-area {
+    justify-content: center;
+  }
+  .chen_rv-stat {
+    flex: 1 1 calc(50% - 8px);
+  }
+}

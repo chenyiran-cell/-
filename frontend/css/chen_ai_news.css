@@ -1,0 +1,369 @@
+/* 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash */
+/* 功能：AI 新闻列表页面样式（数据来自 Supabase） */
+
+body {
+  background: #eef3f9;
+}
+
+.chen_news-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 72px 20px 40px;
+}
+
+.chen_news-head {
+  margin-bottom: 18px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2b3f8f, #1f6f8b);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(31, 65, 105, 0.22);
+}
+
+.chen_news-title {
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+
+.chen_news-sub {
+  margin-top: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.chen_news-code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* 搜索工具栏 */
+.chen_news-tools {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chen_news-search {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 9px 14px;
+  border: none;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #1f3350;
+  background: rgba(255, 255, 255, 0.94);
+  outline: none;
+}
+
+.chen_news-search::placeholder {
+  color: #93a6bb;
+}
+
+.chen_news-btn {
+  padding: 9px 16px;
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.chen_news-btn:hover {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.chen_news-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.chen_news-btn-ghost {
+  color: #1f4f8a;
+  background: #f2f7ff;
+  border-color: #d6e4f7;
+}
+
+.chen_news-btn-ghost:hover {
+  background: #e6f0ff;
+}
+
+/* 分类标签 */
+.chen_news-chips {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chen_news-chip {
+  padding: 5px 13px;
+  font-family: inherit;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.chen_news-chip:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.chen_news-chip-on {
+  color: #1f3c6e;
+  background: #fff;
+  border-color: #fff;
+  font-weight: 700;
+}
+
+.chen_news-status {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* 新闻列表：单列资讯流 */
+.chen_news-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chen_news-empty {
+  padding: 40px;
+  text-align: center;
+  font-size: 14px;
+  color: #8fa2b8;
+  background: #fff;
+  border-radius: 14px;
+}
+
+.chen_news-item {
+  position: relative;
+  padding: 16px 18px 14px 20px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(30, 50, 80, 0.07);
+  cursor: pointer;
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+
+.chen_news-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 4px;
+  border-radius: 4px;
+  background: #2f6fed;
+}
+
+.chen_news-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(30, 50, 80, 0.16);
+}
+
+/* 不同分类的左侧色条 */
+.chen_news-item[data-chen-cat="产品应用"]::before {
+  background: #f0932b;
+}
+.chen_news-item[data-chen-cat="行业动态"]::before {
+  background: #0f9b8e;
+}
+.chen_news-item[data-chen-cat="研究前沿"]::before {
+  background: #8e5bd9;
+}
+.chen_news-item[data-chen-cat="政策与治理"]::before {
+  background: #e5484d;
+}
+
+.chen_news-topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.chen_news-badge {
+  padding: 2px 9px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #1d4f9c;
+  background: #e8f0ff;
+}
+
+.chen_news-badge-product {
+  color: #8a4b00;
+  background: #fff0dc;
+}
+
+.chen_news-badge-industry {
+  color: #0b6b62;
+  background: #ddf5f1;
+}
+
+.chen_news-badge-research {
+  color: #5b2ea6;
+  background: #f0e8ff;
+}
+
+.chen_news-badge-policy {
+  color: #a3242a;
+  background: #ffe8e9;
+}
+
+.chen_news-pin {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  color: #8a5a00;
+  background: #fff1cc;
+}
+
+.chen_news-item-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #1f3350;
+}
+
+.chen_news-summary {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #62778f;
+}
+
+.chen_news-tags {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chen_news-tag {
+  padding: 1px 8px;
+  border-radius: 9px;
+  font-size: 11px;
+  color: #6b7f96;
+  background: #f2f6fb;
+}
+
+.chen_news-meta {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+  color: #9bb0c4;
+}
+
+.chen_news-more {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.chen_news-btn-load {
+  color: #1f4f8a;
+  background: #fff;
+  border: 1px solid #d6e4f7;
+  padding: 10px 26px;
+}
+
+.chen_news-btn-load:hover {
+  background: #f2f7ff;
+}
+
+.chen_news-foot {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 12px;
+  color: #9bb0c4;
+}
+
+/* 详情弹窗 */
+.chen_news-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 34, 52, 0.48);
+}
+
+.chen_news-modal[hidden] {
+  display: none;
+}
+
+.chen_news_modal-card {
+  width: 100%;
+  max-width: 620px;
+  max-height: 82vh;
+  overflow-y: auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(15, 30, 50, 0.3);
+}
+
+.chen_news_modal-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1d4f9c;
+  background: #e8f0ff;
+}
+
+.chen_news_modal-title {
+  margin-top: 10px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #1f3350;
+}
+
+.chen_news_modal-meta {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #9bb0c4;
+}
+
+.chen_news_modal-content {
+  margin-top: 14px;
+  padding-top: 14px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #40556f;
+  border-top: 1px dashed #e6eef7;
+}
+
+.chen_news_modal-actions {
+  margin-top: 20px;
+  text-align: right;
+}
+
+@media (max-width: 720px) {
+  .chen_news-wrap {
+    padding: 64px 14px 30px;
+  }
+  .chen_news-item {
+    padding: 14px 14px 12px 18px;
+  }
+}

@@ -1,0 +1,50 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-12 | 大模型：DeepSeek-V4-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 聊天助手 - 陈依然 24001010703</title>
+  <link rel="stylesheet" href="css/chen_common.css">
+  <link rel="stylesheet" href="css/chen_chat.css">
+</head>
+<body>
+  <a href="index.html" class="chen_back-home">‹ 返回首页</a>
+
+  <div class="chen_chat-app">
+    <header class="chen_chat-head">
+      <div class="chen_chat-head-main">
+        <span class="chen_chat-avatar">AI</span>
+        <div>
+          <h1 class="chen_chat-title">AI 聊天助手</h1>
+          <p class="chen_chat-model">模型：deepseek-ai/DeepSeek-V4-Flash · 接口：POST /api/chat/send · 自动保存并按需压缩历史记录</p>
+        </div>
+      </div>
+      <button class="chen_chat-clear" id="chen_clear" type="button">清空对话</button>
+    </header>
+
+    <main class="chen_chat-body" id="chen_chat-body">
+      <div class="chen_chat-msg chen_chat-msg-ai">
+        <div class="chen_chat-bubble">
+          你好，我是 AI 聊天助手，可以帮你介绍大连天气、解释代码，或聊聊任何话题。
+        </div>
+      </div>
+    </main>
+
+    <div class="chen_chat-quick" id="chen_quick">
+      <button class="chen_chat-chip" type="button">介绍一下大连的天气特点</button>
+      <button class="chen_chat-chip" type="button">冬天去大连旅游要注意什么？</button>
+      <button class="chen_chat-chip" type="button">用一句话解释什么是 RESTful 接口</button>
+    </div>
+
+    <form class="chen_chat-input-bar" id="chen_chat-form">
+      <textarea class="chen_chat-input" id="chen_input" rows="1" placeholder="输入你的问题，Enter 发送，Shift + Enter 换行"></textarea>
+      <button class="chen_chat-send" id="chen_send" type="submit">发送</button>
+    </form>
+  </div>
+
+  <script src="js/chen_auth_guard.js"></script>
+  <script src="js/chen_markdown.js"></script>
+  <script src="js/chen_chat.js"></script>
+</body>
+</html>

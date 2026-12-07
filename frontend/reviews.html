@@ -1,0 +1,66 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-16 | 大模型：DeepSeek-V4-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商业评论情感分析 - 陈依然 24001010703</title>
+  <link rel="stylesheet" href="css/chen_common.css">
+  <link rel="stylesheet" href="css/chen_review.css">
+</head>
+<body>
+  <a href="index.html" class="chen_back-home">‹ 返回首页</a>
+
+  <main class="chen_rv-wrap">
+    <header class="chen_rv-head">
+      <h1 class="chen_rv-title">商业评论情感分析</h1>
+      <p class="chen_rv-sub">上传 Excel 评论文件，由大模型逐条判断“好评 / 中评 / 差评”，并生成饼状图与精选评论</p>
+    </header>
+
+    <section class="chen_rv-card">
+      <h2 class="chen_rv-card-title">1. 上传评论 Excel</h2>
+
+      <div class="chen_rv-drop" id="chen_rv-drop">
+        <p class="chen_rv-drop-icon">⇪</p>
+        <p class="chen_rv-drop-text">点击选择 .xlsx / .xls 文件，或拖拽到此处</p>
+        <p class="chen_rv-drop-tip">建议包含“评论内容”列，单文件不超过 10MB，最多分析 60 条评论</p>
+        <input class="chen_rv-file-input" type="file" id="chen_rv-file" accept=".xlsx,.xls">
+      </div>
+
+      <p class="chen_rv-status" id="chen_rv-status">尚未上传文件</p>
+
+      <div class="chen_rv-samples">
+        <span class="chen_rv-samples-label">模拟数据下载：</span>
+        <a href="files/chen_reviews_1.xlsx" download>海鲜餐厅评论（20 条）</a>
+        <a href="files/chen_reviews_2.xlsx" download>酒店评论（20 条）</a>
+        <a href="files/chen_reviews_3.xlsx" download>电商商品评论（20 条）</a>
+      </div>
+    </section>
+
+    <section class="chen_rv-card" id="chen_rv-result" hidden>
+      <h2 class="chen_rv-card-title">2. 情感分布</h2>
+
+      <div class="chen_rv-summary" id="chen_rv-summary"></div>
+
+      <div class="chen_rv-chart-area">
+        <div class="chen_rv-canvas-box">
+          <canvas id="chen_rv-canvas" width="320" height="260"></canvas>
+        </div>
+        <ul class="chen_rv-legend" id="chen_rv-legend"></ul>
+      </div>
+
+      <h2 class="chen_rv-card-title chen_rv-gap">3. 精选评论</h2>
+      <ul class="chen_rv-selected" id="chen_rv-selected"></ul>
+    </section>
+
+    <section class="chen_rv-card">
+      <h2 class="chen_rv-card-title">接口说明</h2>
+      <p class="chen_rv-api-line">分析接口：<code>POST /api/review/analyze</code>（multipart/form-data，字段 chen_file）</p>
+      <p class="chen_rv-api-line">提示：发送给大模型的请求数据与大模型返回的原始数据，均会输出到浏览器控制台（F12 查看）。</p>
+    </section>
+  </main>
+
+  <script src="js/chen_auth_guard.js"></script>
+  <script src="js/chen_review.js"></script>
+</body>
+</html>

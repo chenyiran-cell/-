@@ -1,0 +1,52 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-09 | 大模型：DeepSeek-V4-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大连天气图文列表 - 陈依然 24001010703</title>
+  <link rel="stylesheet" href="css/chen_common.css">
+  <link rel="stylesheet" href="css/chen_article.css">
+</head>
+<body>
+  <a href="index.html" class="chen_back-home">‹ 返回首页</a>
+
+  <main class="chen_article-wrap">
+    <header class="chen_article-head">
+      <h1 class="chen_article-title">大连天气图文列表</h1>
+      <p class="chen_article-sub">数据来自 MySQL 数据表 chen_article，共 <span id="chen_article-count">0</span> 条图文</p>
+      <div class="chen_article-tools">
+        <input class="chen_article-search" id="chen_search-input" type="search" placeholder="搜索标题、内容或作者，如：雪、海边">
+        <button type="button" class="chen_article-btn" id="chen_search-btn">搜索</button>
+        <button type="button" class="chen_article-btn chen_article-btn-ghost" id="chen_search-reset">重置</button>
+        <button type="button" class="chen_article-btn chen_article-btn-ai" id="chen_generate-btn">AI 刷新图文</button>
+      </div>
+      <p class="chen_article-status" id="chen_article-status">正在加载图文…</p>
+    </header>
+
+    <ul class="chen_article-list" id="chen_article-list">
+      <li class="chen_article-empty">图文数据加载中…</li>
+    </ul>
+
+    <section class="chen_article-api">
+      <h2 class="chen_section-title">后端接口链接与数据</h2>
+      <p class="chen_api-url">
+        接口地址：<a href="/api/article/list" target="_blank">GET /api/article/list</a>
+      </p>
+      <p class="chen_api-url chen_api-sub">
+        详情接口：<a href="/api/article/detail/1" target="_blank">GET /api/article/detail/1</a>
+      </p>
+      <p class="chen_api-url chen_api-sub">
+        点赞接口：POST /api/article/like（参数 chen_article_id、chen_username）
+      </p>
+      <p class="chen_api-url chen_api-sub">
+        AI 生成接口：POST /api/article/generate（参数 chen_username）
+      </p>
+      <pre class="chen_api-json" id="chen_article-json">数据加载中…</pre>
+    </section>
+  </main>
+
+  <script src="js/chen_auth_guard.js"></script>
+  <script src="js/chen_article.js"></script>
+</body>
+</html>

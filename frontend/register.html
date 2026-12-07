@@ -1,0 +1,54 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户注册 - 陈依然 24001010703</title>
+  <link rel="stylesheet" href="css/chen_common.css">
+  <link rel="stylesheet" href="css/chen_auth.css">
+</head>
+<body class="chen_auth_body">
+  <div class="chen_auth_glow chen_auth_glow-1"></div>
+  <div class="chen_auth_glow chen_auth_glow-2"></div>
+
+  <main class="chen_auth_card">
+    <p class="chen_auth_brand"><span class="chen_auth_brand-dot"></span>大连天气网页 · 账号中心</p>
+    <h1 class="chen_auth_title">注册新账号</h1>
+    <p class="chen_auth_sub">账号一经注册即保存到数据库，之后可随时用它登录</p>
+
+    <form id="chen_register_form" autocomplete="off">
+      <div class="chen_auth_field">
+        <label class="chen_auth_label" for="chen_register_username">账号（未被使用）</label>
+        <input class="chen_auth_input" id="chen_register_username" type="text"
+          placeholder="3-20 位字母、数字或下划线" required>
+      </div>
+
+      <div class="chen_auth_field">
+        <label class="chen_auth_label" for="chen_register_password">密码</label>
+        <input class="chen_auth_input" id="chen_register_password" type="password"
+          placeholder="至少 6 位" required>
+      </div>
+
+      <div class="chen_auth_field">
+        <label class="chen_auth_label" for="chen_register_confirm">确认密码</label>
+        <input class="chen_auth_input" id="chen_register_confirm" type="password"
+          placeholder="请再次输入密码" required>
+      </div>
+
+      <button class="chen_auth_btn" type="submit" id="chen_register_submit">注 册</button>
+    </form>
+
+    <p class="chen_auth_msg" id="chen_register_msg"></p>
+
+    <div class="chen_auth_links">
+      <a href="login.html">已有账号？返回登录 ›</a>
+      <a href="index.html">返回首页 ›</a>
+    </div>
+
+    <p class="chen_auth_footer">陈依然 · 24001010703</p>
+  </main>
+
+  <script src="js/chen_register.js"></script>
+</body>
+</html>

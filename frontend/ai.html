@@ -1,0 +1,81 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-16 | 大模型：Qwen3-VL-32B（图像）、SenseVoiceSmall（语音） -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 图像与语音识别 - 陈依然 24001010703</title>
+  <link rel="stylesheet" href="css/chen_common.css">
+  <link rel="stylesheet" href="css/chen_ai.css">
+</head>
+<body>
+  <a href="index.html" class="chen_back-home">‹ 返回首页</a>
+
+  <main class="chen_ai-wrap">
+    <header class="chen_ai-head">
+      <h1 class="chen_ai-title">AI 图像与语音识别</h1>
+      <p class="chen_ai-sub">图像理解：Qwen3-VL 视觉大模型 · 语音识别：现场录音后实时转写（SenseVoiceSmall）· 请求与响应数据同步输出到浏览器控制台</p>
+    </header>
+
+    <!-- 图像识别 -->
+    <section class="chen_ai-card">
+      <h2 class="chen_ai-card-title">图像识别</h2>
+
+      <div class="chen_ai-drop" id="chen_ai-img-drop">
+        <p class="chen_ai-drop-icon">◉</p>
+        <p class="chen_ai-drop-text">点击选择图片，或拖拽 JPG / PNG / WEBP 到此处</p>
+        <p class="chen_ai-drop-tip">单张图片不超过 10MB</p>
+        <input class="chen_ai-file-input" type="file" id="chen_ai-img-file" accept=".jpg,.jpeg,.png,.webp,.bmp">
+      </div>
+
+      <div class="chen_ai-preview-box" id="chen_ai-img-preview-box" hidden>
+        <img class="chen_ai-preview-img" id="chen_ai-img-preview" alt="待识别图片预览">
+      </div>
+
+      <div class="chen_ai-question-row">
+        <input class="chen_ai-question" id="chen_ai-question" type="text"
+          placeholder="想问什么？例如：图片里有什么？请识别其中的文字">
+        <button class="chen_ai-btn" type="button" id="chen_ai-vision-btn">开始识别</button>
+      </div>
+
+      <div class="chen_ai-chips" id="chen_ai-chips">
+        <button class="chen_ai-chip" type="button">请详细描述这张图片的内容。</button>
+        <button class="chen_ai-chip" type="button">请识别图片中的文字，并按行输出。</button>
+        <button class="chen_ai-chip" type="button">这张图片适合用作什么场景的配图？</button>
+      </div>
+
+      <p class="chen_ai-status" id="chen_ai-img-status">尚未选择图片</p>
+      <div class="chen_ai-answer" id="chen_ai-img-answer" hidden></div>
+    </section>
+
+    <!-- 语音识别（现场录音） -->
+    <section class="chen_ai-card">
+      <h2 class="chen_ai-card-title">语音识别（现场录音）</h2>
+
+      <div class="chen_ai-recorder">
+        <button class="chen_ai-rec-btn" type="button" id="chen_ai-rec-btn">
+          <span class="chen_ai-rec-dot"></span>
+          <span class="chen_ai-rec-label" id="chen_ai-rec-label">开始录音</span>
+        </button>
+        <p class="chen_ai-rec-time" id="chen_ai-rec-time">00:00</p>
+        <p class="chen_ai-rec-hint" id="chen_ai-rec-hint">点击按钮开始说话，再次点击结束并自动识别（最长 60 秒）</p>
+      </div>
+
+      <audio class="chen_ai-audio" id="chen_ai-rec-audio" controls hidden></audio>
+
+      <p class="chen_ai-status" id="chen_ai-audio-status">尚未录音</p>
+      <div class="chen_ai-answer" id="chen_ai-audio-answer" hidden></div>
+    </section>
+
+    <section class="chen_ai-card">
+      <h2 class="chen_ai-card-title">接口说明</h2>
+      <p class="chen_ai-api-line">图像识别：<code>POST /api/ai/vision</code>（multipart/form-data，字段 chen_file，可选 chen_question）</p>
+      <p class="chen_ai-api-line">语音识别：<code>POST /api/ai/asr</code>（multipart/form-data，字段 chen_file）</p>
+    </section>
+  </main>
+
+  <script src="js/chen_auth_guard.js"></script>
+  <script src="js/chen_markdown.js"></script>
+  <script src="js/chen_ai.js"></script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+/* 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-12 | 大模型：DeepSeek-V4-Flash */
+/* 功能：知识库页面样式 */
+
+body {
+  background: #eef3f9;
+}
+
+.chen_kb-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 72px 20px 40px;
+}
+
+.chen_kb-head {
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #1f6f8b, #2b6cb0);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(31, 65, 105, 0.22);
+}
+
+.chen_kb-title {
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+
+.chen_kb-sub {
+  margin-top: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* 卡片 */
+.chen_kb-card {
+  margin-top: 16px;
+  padding: 20px 22px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(30, 50, 80, 0.07);
+}
+
+.chen_kb-card-title {
+  font-size: 16px;
+  color: #1f3350;
+}
+
+/* 上传区 */
+.chen_kb-drop {
+  position: relative;
+  margin-top: 16px;
+  padding: 26px 20px;
+  text-align: center;
+  border: 2px dashed #c9dbee;
+  border-radius: 14px;
+  background: #f8fbfe;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.chen_kb-drop:hover,
+.chen_kb-drop-active {
+  border-color: #4a90e2;
+  background: #eef6ff;
+}
+
+.chen_kb-drop-icon {
+  font-size: 26px;
+  color: #4a90e2;
+}
+
+.chen_kb-drop-text {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #22324a;
+}
+
+.chen_kb-drop-tip {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #8fa2b8;
+}
+
+.chen_kb-file-input {
+  display: none;
+}
+
+.chen_kb-upload-status {
+  margin-top: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #62778f;
+  background: #f1f6fd;
+  border-radius: 10px;
+  word-break: break-all;
+}
+
+.chen_kb-status-success {
+  color: #1f7a43;
+  background: #e9f8ee;
+}
+
+.chen_kb-status-error {
+  color: #b3261e;
+  background: #fdecec;
+}
+
+/* 文件列表 */
+.chen_kb-list-title {
+  margin-top: 22px;
+  font-size: 14px;
+  color: #4a6280;
+}
+
+.chen_kb-file-list {
+  list-style: none;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chen_kb-empty {
+  padding: 24px;
+  text-align: center;
+  font-size: 13px;
+  color: #8fa2b8;
+  background: #f8fbfe;
+  border-radius: 10px;
+}
+
+.chen_kb-file-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #f6f9fd;
+}
+
+.chen_kb-file-type {
+  flex: 0 0 42px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #4a90e2, #2b6cb0);
+}
+
+.chen_kb-file-type-pdf {
+  background: linear-gradient(135deg, #e5484d, #b3261e);
+}
+
+.chen_kb-file-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.chen_kb-file-name {
+  font-size: 14px;
+  color: #22324a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chen_kb-file-meta {
+  margin-top: 3px;
+  font-size: 12px;
+  color: #8fa2b8;
+}
+
+/* 问答区 */
+.chen_kb-ask-form {
+  margin-top: 16px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.chen_kb-ask-input {
+  flex: 1;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #22324a;
+  border: 1px solid #dbe5f0;
+  border-radius: 12px;
+  background: #f8fbfe;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.chen_kb-ask-input:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.14);
+}
+
+.chen_kb-ask-btn {
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0 24px;
+  font-size: 14px;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4a90e2, #2b6cb0);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.chen_kb-ask-btn:hover {
+  opacity: 0.92;
+}
+
+.chen_kb-ask-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.chen_kb-answer {
+  margin-top: 16px;
+  padding: 16px;
+  min-height: 90px;
+  border-radius: 12px;
+  background: #f6f9fd;
+  border: 1px solid #e6eef7;
+}
+
+.chen_kb-answer-placeholder {
+  font-size: 13px;
+  color: #8fa2b8;
+}
+
+.chen_kb-answer-text {
+  font-size: 14px;
+  line-height: 1.85;
+  color: #22324a;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.chen_kb-sources {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #dbe5f0;
+}
+
+.chen_kb-sources-title {
+  font-size: 12px;
+  color: #8fa2b8;
+}
+
+.chen_kb-source {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #62778f;
+}
+
+/* 接口信息 */
+.chen_kb-api-line {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #62778f;
+}
+
+.chen_kb-api-line a {
+  color: #2b6cb0;
+  text-decoration: underline;
+}
+
+.chen_kb-api-json {
+  margin-top: 12px;
+  padding: 14px;
+  max-height: 240px;
+  overflow: auto;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #d9e7f5;
+  background: #12263a;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+@media (max-width: 620px) {
+  .chen_kb-wrap {
+    padding: 64px 14px 30px;
+  }
+  .chen_kb-ask-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* 单个知识库文件的删除按钮 */
+.chen_kb-file-del {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: #c53030;
+  background: #fff;
+  border: 1px solid #f2cdcd;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.chen_kb-file-del:hover {
+  background: #fff6f6;
+  border-color: #e2a9a9;
+}

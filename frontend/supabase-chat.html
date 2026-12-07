@@ -1,0 +1,50 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 聊天（Supabase 版）- 陈依然 24001010703</title>
+  <link rel="stylesheet" href="css/chen_common.css">
+  <link rel="stylesheet" href="css/chen_chat.css">
+</head>
+<body>
+  <a href="index.html" class="chen_back-home">‹ 返回首页</a>
+
+  <div class="chen_chat-app">
+    <header class="chen_chat-head">
+      <div class="chen_chat-head-main">
+        <span class="chen_chat-avatar">AI</span>
+        <div>
+          <h1 class="chen_chat-title">AI 聊天（Supabase 版）</h1>
+          <p class="chen_chat-model">模型：deepseek-ai/DeepSeek-V4-Flash · 调用方式：Supabase Edge Function <span id="chen_schat_fn">chen-ai-chat</span> · 聊天记录按账号保存在本地</p>
+        </div>
+      </div>
+      <button class="chen_chat-clear" id="chen_schat_clear" type="button">清空对话</button>
+    </header>
+
+    <main class="chen_chat-body" id="chen_schat_body">
+      <div class="chen_chat-msg chen_chat-msg-ai">
+        <div class="chen_chat-bubble">
+          你好，我是部署在 Supabase Edge Function 上的 AI 聊天助手，可以帮你介绍大连天气、解释代码，或聊聊任何话题。
+        </div>
+      </div>
+    </main>
+
+    <div class="chen_chat-quick" id="chen_schat_quick">
+      <button class="chen_chat-chip" type="button">介绍一下大连的天气特点</button>
+      <button class="chen_chat-chip" type="button">Supabase Edge Function 是什么？</button>
+      <button class="chen_chat-chip" type="button">用一句话解释什么是 RESTful 接口</button>
+    </div>
+
+    <form class="chen_chat-input-bar" id="chen_schat_form">
+      <textarea class="chen_chat-input" id="chen_schat_input" rows="1" placeholder="输入你的问题，Enter 发送，Shift + Enter 换行"></textarea>
+      <button class="chen_chat-send" id="chen_schat_send" type="submit">发送</button>
+    </form>
+  </div>
+
+  <script src="js/vendor/supabase-js.min.js"></script>
+  <script src="js/chen_markdown.js"></script>
+  <script src="js/chen_supabase_chat.js"></script>
+</body>
+</html>

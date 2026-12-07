@@ -1,4 +1,4 @@
-<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-09 | 大模型：DeepSeek-V4-Flash -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -14,7 +14,7 @@
   <div class="chen_app">
     <!-- 顶部实时天气 -->
     <header class="chen_hero">
-      <img class="chen_hero-bg" src="images/weather_sunny.jpg" alt="大连晴空天气背景">
+      <img class="chen_hero-bg" id="chen_hero-bg" src="images/weather_sunny.jpg" alt="大连实时天气背景">
       <span class="chen_notice">☁</span>
       <div class="chen_hero-info">
         <h1 class="chen_city" id="chen_city">大连</h1>
@@ -26,6 +26,12 @@
         </p>
       </div>
     </header>
+
+    <!-- 实时数据状态栏 -->
+    <section class="chen_live-bar">
+      <span class="chen_live-meta" id="chen_live-meta">数据加载中…</span>
+      <button type="button" class="chen_live-btn" id="chen_refresh-btn">刷新实时天气</button>
+    </section>
 
     <!-- 逐小时预报 -->
     <section class="chen_block">
@@ -81,11 +87,13 @@
         <a href="/api/weather/hourly" target="_blank">/api/weather/hourly</a>
         <a href="/api/weather/forecast" target="_blank">/api/weather/forecast</a>
         <a href="/api/weather/hot" target="_blank">/api/weather/hot</a>
+        <a href="/api/weather/refresh" target="_blank">/api/weather/refresh</a>
       </p>
       <pre class="chen_api-json" id="chen_api-json">数据加载中…</pre>
     </section>
   </div>
 
+  <script src="js/chen_auth_guard.js"></script>
   <script src="js/chen_weather.js"></script>
 </body>
 </html>

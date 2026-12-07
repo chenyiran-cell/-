@@ -1,0 +1,64 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 新闻列表 - 陈依然 24001010703</title>
+  <link rel="stylesheet" href="css/chen_common.css">
+  <link rel="stylesheet" href="css/chen_ai_news.css">
+</head>
+<body>
+  <a href="index.html" class="chen_back-home">‹ 返回首页</a>
+
+  <main class="chen_news-wrap">
+    <header class="chen_news-head">
+      <h1 class="chen_news-title">AI 新闻列表</h1>
+      <p class="chen_news-sub">数据来自 Supabase 云端数据库 <code class="chen_news-code">chen_ai_news</code> · 已加载 <span id="chen_news-loaded">0</span> / <span id="chen_news-total">0</span> 条</p>
+
+      <div class="chen_news-tools">
+        <input class="chen_news-search" id="chen_news_search" type="search" placeholder="搜索标题、摘要或正文，如：大模型、气象" autocomplete="off">
+        <button type="button" class="chen_news-btn" id="chen_news_search_btn">搜索</button>
+        <button type="button" class="chen_news-btn chen_news-btn-ghost" id="chen_news_reset">重置</button>
+      </div>
+
+      <div class="chen_news-chips" id="chen_news_chips">
+        <button type="button" class="chen_news-chip chen_news-chip-on" data-chen-category="all">全部</button>
+        <button type="button" class="chen_news-chip" data-chen-category="大模型">大模型</button>
+        <button type="button" class="chen_news-chip" data-chen-category="产品应用">产品应用</button>
+        <button type="button" class="chen_news-chip" data-chen-category="行业动态">行业动态</button>
+        <button type="button" class="chen_news-chip" data-chen-category="研究前沿">研究前沿</button>
+        <button type="button" class="chen_news-chip" data-chen-category="政策与治理">政策与治理</button>
+      </div>
+
+      <p class="chen_news-status" id="chen_news_status">正在从 Supabase 加载新闻…</p>
+    </header>
+
+    <ul class="chen_news-list" id="chen_news_list">
+      <li class="chen_news-empty">新闻加载中…</li>
+    </ul>
+
+    <div class="chen_news-more">
+      <button type="button" class="chen_news-btn chen_news-btn-load" id="chen_news_more" hidden>加载更多</button>
+    </div>
+
+    <p class="chen_news-foot">Supabase 项目：mtrrbfaqtzcfndnpqknc · 前端通过 supabase-js 直连云端 REST API</p>
+  </main>
+
+  <!-- 新闻详情弹窗 -->
+  <div class="chen_news-modal" id="chen_news_modal" hidden>
+    <div class="chen_news_modal-card">
+      <p class="chen_news_modal-badge" id="chen_news_modal_badge">大模型</p>
+      <h2 class="chen_news_modal-title" id="chen_news_modal_title"></h2>
+      <p class="chen_news_modal-meta" id="chen_news_modal_meta"></p>
+      <p class="chen_news_modal-content" id="chen_news_modal_content"></p>
+      <div class="chen_news_modal-actions">
+        <button type="button" class="chen_news-btn chen_news-btn-ghost" id="chen_news_modal_close">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/vendor/supabase-js.min.js"></script>
+  <script src="js/chen_ai_news.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+/* 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-12 | 大模型：DeepSeek-V4-Flash */
+/* 功能：AI 聊天页面样式 */
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: linear-gradient(160deg, #eaf2fb 0%, #dce8f6 100%);
+  overflow: hidden;
+}
+
+.chen_chat-app {
+  height: calc(100vh - 56px);
+  max-width: 760px;
+  margin: 56px auto 0;
+  display: flex;
+  flex-direction: column;
+  background: #f5f8fc;
+  box-shadow: 0 0 40px rgba(35, 60, 95, 0.12);
+}
+
+/* 顶部栏 */
+.chen_chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, #1f6f8b, #2b6cb0);
+  color: #fff;
+}
+
+.chen_chat-head-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.chen_chat-avatar {
+  flex: 0 0 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+}
+
+.chen_chat-title {
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.chen_chat-model {
+  margin-top: 3px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.78);
+  word-break: break-all;
+}
+
+.chen_chat-clear {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 18px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.chen_chat-clear:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* 消息区 */
+.chen_chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 20px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chen_chat-msg {
+  display: flex;
+}
+
+.chen_chat-msg-user {
+  justify-content: flex-end;
+}
+
+.chen_chat-bubble {
+  max-width: 78%;
+  padding: 11px 15px;
+  font-size: 14px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-radius: 14px;
+  background: #fff;
+  color: #22324a;
+  box-shadow: 0 2px 8px rgba(30, 50, 80, 0.08);
+}
+
+.chen_chat-msg-user .chen_chat-bubble {
+  color: #fff;
+  background: linear-gradient(135deg, #4a90e2, #2b6cb0);
+}
+
+.chen_chat-msg-error .chen_chat-bubble {
+  color: #b3261e;
+  background: #fdf0f0;
+  border: 1px solid #f6d5d5;
+}
+
+.chen_chat-loading {
+  color: #8fa2b8;
+}
+
+/* 历史记录压缩提示 */
+.chen_chat-summary-tip {
+  align-self: center;
+  padding: 5px 14px;
+  font-size: 12px;
+  color: #7a8ea6;
+  background: #eaf0f8;
+  border: 1px dashed #cddcec;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.chen_chat-summary-tip:hover {
+  background: #dfe9f5;
+}
+
+.chen_chat-summary-text {
+  font-size: 13px;
+  color: #62778f;
+  background: #f0f5fb;
+  border: 1px solid #e1ebf6;
+}
+
+/* 快捷问题 */
+.chen_chat-quick {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 20px 0;
+  scrollbar-width: none;
+}
+
+.chen_chat-quick::-webkit-scrollbar {
+  display: none;
+}
+
+.chen_chat-chip {
+  flex: 0 0 auto;
+  padding: 7px 14px;
+  font-size: 12px;
+  color: #2b6cb0;
+  background: #fff;
+  border: 1px solid #d7e4f2;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.chen_chat-chip:hover {
+  background: #eaf2fb;
+}
+
+/* 输入栏 */
+.chen_chat-input-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 12px 20px 16px;
+  background: #f5f8fc;
+  border-top: 1px solid #e4ecf5;
+}
+
+.chen_chat-input {
+  flex: 1;
+  max-height: 120px;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #22324a;
+  background: #fff;
+  border: 1px solid #dbe5f0;
+  border-radius: 12px;
+  outline: none;
+  resize: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.chen_chat-input:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.14);
+}
+
+.chen_chat-send {
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0 22px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4a90e2, #2b6cb0);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.chen_chat-send:hover {
+  opacity: 0.92;
+}
+
+.chen_chat-send:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-width: 520px) {
+  .chen_chat-bubble {
+    max-width: 86%;
+  }
+  .chen_chat-head,
+  .chen_chat-body,
+  .chen_chat-input-bar {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}

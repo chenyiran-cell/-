@@ -1,0 +1,809 @@
+/* 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash */
+/* 功能：登录、注册、管理员页面的自定义样式 */
+
+:root {
+  --chen_auth_bg: #0b1729;
+  --chen_auth_card: rgba(255, 255, 255, 0.94);
+  --chen_auth_primary: #2f6fed;
+  --chen_auth_primary_dark: #1d4ed8;
+  --chen_auth_text: #1b2b44;
+  --chen_auth_muted: #7b8ca3;
+  --chen_auth_border: #dbe5f1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.chen_auth_body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 18px;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: radial-gradient(circle at 18% 20%, #1b3b66 0%, transparent 46%),
+              radial-gradient(circle at 82% 78%, #0f4c5c 0%, transparent 42%),
+              linear-gradient(135deg, #081120 0%, #0d1f38 55%, #0a1a2e 100%);
+  overflow-x: hidden;
+}
+
+/* 背景光斑 */
+.chen_auth_glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  z-index: 0;
+  animation: chen_auth_float 12s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.chen_auth_glow-1 {
+  width: 320px;
+  height: 320px;
+  top: -90px;
+  left: -70px;
+  background: #2f6fed;
+}
+
+.chen_auth_glow-2 {
+  width: 280px;
+  height: 280px;
+  right: -80px;
+  bottom: -80px;
+  background: #12b8a6;
+  animation-delay: -6s;
+}
+
+@keyframes chen_auth_float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.08);
+  }
+}
+
+/* 卡片 */
+.chen_auth_card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: 34px 32px 28px;
+  border-radius: 20px;
+  background: var(--chen_auth_card);
+  box-shadow: 0 26px 70px rgba(4, 14, 30, 0.46);
+  backdrop-filter: blur(6px);
+}
+
+.chen_auth_card-wide {
+  max-width: 980px;
+}
+
+.chen_auth_brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--chen_auth_muted);
+}
+
+.chen_auth_brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2f6fed, #12b8a6);
+}
+
+.chen_auth_title {
+  margin: 14px 0 4px;
+  font-size: 26px;
+  letter-spacing: 1px;
+  color: var(--chen_auth_text);
+}
+
+.chen_auth_sub {
+  margin: 0 0 22px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--chen_auth_muted);
+}
+
+/* 表单 */
+.chen_auth_field {
+  margin-bottom: 16px;
+}
+
+.chen_auth_label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+  color: #40556f;
+}
+
+.chen_auth_input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--chen_auth_text);
+  border: 1px solid var(--chen_auth_border);
+  border-radius: 11px;
+  background: #f7fafd;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.chen_auth_input:focus {
+  border-color: var(--chen_auth_primary);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.15);
+}
+
+.chen_auth_check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 4px 0 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4a5f7a;
+  cursor: pointer;
+}
+
+.chen_auth_check input {
+  margin-top: 3px;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--chen_auth_primary);
+  cursor: pointer;
+}
+
+.chen_auth_check small {
+  display: block;
+  font-size: 12px;
+  color: var(--chen_auth_muted);
+}
+
+/* 按钮 */
+.chen_auth_btn {
+  width: 100%;
+  height: 46px;
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: #fff;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--chen_auth_primary), var(--chen_auth_primary_dark));
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+  box-shadow: 0 10px 22px rgba(47, 111, 237, 0.3);
+}
+
+.chen_auth_btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px rgba(47, 111, 237, 0.36);
+}
+
+.chen_auth_btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}
+
+.chen_auth_btn-ghost {
+  color: var(--chen_auth_primary);
+  background: #fff;
+  border: 1px solid #c9d9ee;
+  box-shadow: none;
+}
+
+.chen_auth_btn-ghost:hover {
+  background: #f3f8ff;
+  box-shadow: 0 6px 16px rgba(47, 111, 237, 0.12);
+}
+
+.chen_auth_btn-sm {
+  height: 34px;
+  width: auto;
+  padding: 0 14px;
+  font-size: 13px;
+  border-radius: 9px;
+  letter-spacing: 0;
+}
+
+/* 提示信息 */
+.chen_auth_msg {
+  margin-top: 16px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  border-radius: 10px;
+  color: #4a5f7a;
+  background: #f1f6fd;
+  display: none;
+}
+
+.chen_auth_msg-show {
+  display: block;
+}
+
+/* 管理员搜索工具栏 */
+.chen_auth_toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 6px;
+}
+
+.chen_auth_search {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 34px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #1f3350;
+  border: 1px solid #d7e0ec;
+  border-radius: 9px;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.chen_auth_search:focus {
+  border-color: var(--chen_auth_primary);
+  box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.15);
+}
+
+.chen_auth_btn-danger {
+  background: #e5484d;
+  box-shadow: 0 8px 18px rgba(229, 72, 77, 0.28);
+}
+
+.chen_auth_btn-danger:hover {
+  background: #d33b40;
+  box-shadow: 0 12px 22px rgba(229, 72, 77, 0.34);
+}
+
+/* 分页 */
+.chen_auth_pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.chen_auth_pager-info {
+  font-size: 12px;
+  color: #5d7692;
+}
+
+/* 居中确认弹窗 */
+.chen_auth_modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 32, 54, 0.45);
+}
+
+.chen_auth_modal[hidden] {
+  display: none;
+}
+
+.chen_auth_modal-card {
+  width: 100%;
+  max-width: 360px;
+  padding: 24px 22px 18px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 48px rgba(15, 32, 54, 0.28);
+  text-align: center;
+}
+
+.chen_auth_modal-title {
+  margin: 0 0 10px;
+  font-size: 17px;
+  color: #1f3350;
+}
+
+.chen_auth_modal-text {
+  margin: 0 0 20px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #5d7692;
+  word-break: break-all;
+}
+
+.chen_auth_modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* 管理员后台：左侧导航 + 右侧内容 */
+.chen_admin_shell {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  background: #f4f7fb;
+}
+
+.chen_admin_side {
+  flex: 0 0 232px;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 16px 18px;
+  color: #dbe8f8;
+  background: linear-gradient(180deg, #12365c, #0d2440 60%, #0a1b30);
+}
+
+.chen_admin_brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 6px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.chen_admin_logo {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3b82f6, #22d3ee);
+  box-shadow: 0 8px 18px rgba(34, 211, 238, 0.3);
+}
+
+.chen_admin_brand-text strong {
+  display: block;
+  font-size: 15px;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+.chen_admin_brand-text small {
+  display: block;
+  margin-top: 3px;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  color: #7fa6cc;
+}
+
+.chen_admin_nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.chen_admin_nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  color: #b9cfe6;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.chen_admin_nav-item:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.chen_admin_nav-active,
+.chen_admin_nav-active:hover {
+  color: #fff;
+  background: linear-gradient(135deg, #2f6fed, #4f9bff);
+  box-shadow: 0 8px 18px rgba(47, 111, 237, 0.35);
+}
+
+.chen_admin_nav-icon {
+  width: 18px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.chen_admin_side-foot {
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.chen_admin_side-user {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: #8fb2d4;
+}
+
+.chen_admin_side-foot .chen_auth_btn {
+  width: 100%;
+  color: #dbe8f8;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: none;
+}
+
+.chen_admin_side-foot .chen_auth_btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+.chen_admin_main {
+  flex: 1;
+  min-width: 0;
+  padding: 24px 28px 32px;
+  overflow-y: auto;
+  background: #f4f7fb;
+}
+
+.chen_admin_topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.chen_admin_view-title {
+  margin: 0;
+  font-size: 22px;
+  color: #16324f;
+}
+
+.chen_admin_view-sub {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: #6d8299;
+}
+
+.chen_admin_view[hidden] {
+  display: none;
+}
+
+.chen_admin_cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.chen_admin_card {
+  padding: 18px;
+  border: 1px solid #e6eef8;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(22, 50, 79, 0.05);
+}
+
+.chen_admin_card-wide {
+  grid-column: 1 / -1;
+}
+
+.chen_admin_card-label {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: #6d8299;
+}
+
+.chen_admin_card-value {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #16324f;
+}
+
+.chen_admin_card-value-sm {
+  font-size: 17px;
+}
+
+.chen_admin_card-note {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #8aa0b6;
+}
+
+.chen_admin_quick {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid #e6eef8;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.chen_admin_section-title {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: #16324f;
+}
+
+.chen_admin_quick-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.chen_admin_link {
+  padding: 8px 14px;
+  font-size: 13px;
+  color: #2f6fed;
+  text-decoration: none;
+  border: 1px solid #c9d9ee;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.chen_admin_link:hover {
+  background: #f3f8ff;
+}
+
+.chen_admin_tip {
+  margin-top: 16px;
+  font-size: 11.5px;
+  color: #8aa0b6;
+}
+
+.chen_admin_info-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chen_admin_info-list li {
+  display: flex;
+  gap: 14px;
+  padding: 9px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #3f5670;
+  border-bottom: 1px dashed #edf2f8;
+}
+
+.chen_admin_info-list li:last-child {
+  border-bottom: none;
+}
+
+.chen_admin_info-list span {
+  flex: 0 0 88px;
+  color: #8aa0b6;
+}
+
+@media (max-width: 820px) {
+  .chen_admin_shell {
+    flex-direction: column;
+  }
+
+  .chen_admin_side {
+    flex: none;
+    padding: 14px;
+  }
+
+  .chen_admin_nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .chen_admin_nav-item {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .chen_admin_side-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .chen_admin_side-foot .chen_auth_btn {
+    width: auto;
+  }
+
+  .chen_admin_main {
+    padding: 18px;
+  }
+}
+
+.chen_auth_msg-error {
+  color: #b3261e;
+  background: #fdecec;
+}
+
+/* 链接与分隔 */
+.chen_auth_links {
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.chen_auth_links a {
+  color: var(--chen_auth_primary);
+  text-decoration: none;
+}
+
+.chen_auth_links a:hover {
+  text-decoration: underline;
+}
+
+.chen_auth_divider {
+  margin: 20px 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #a8b6c8;
+}
+
+.chen_auth_divider::before,
+.chen_auth_divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e4ecf6;
+}
+
+.chen_auth_footer {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 12px;
+  color: #a8b6c8;
+}
+
+/* 管理员面板 */
+.chen_auth_admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.chen_auth_admin-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.chen_auth_stat {
+  margin: 10px 0 16px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #40628a;
+  background: #f1f7ff;
+  border-radius: 10px;
+}
+
+.chen_auth_table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e6eef7;
+  border-radius: 12px;
+}
+
+.chen_auth_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.chen_auth_table th,
+.chen_auth_table td {
+  padding: 11px 12px;
+  text-align: left;
+  border-bottom: 1px solid #eef4fa;
+}
+
+.chen_auth_table th {
+  font-weight: 600;
+  color: #5b7089;
+  background: #f7fafd;
+}
+
+.chen_auth_table tr:last-child td {
+  border-bottom: none;
+}
+
+.chen_auth_table tbody tr:hover {
+  background: #fbfdff;
+}
+
+.chen_auth_badge {
+  display: inline-block;
+  padding: 2px 9px;
+  font-size: 12px;
+  border-radius: 10px;
+  color: #157347;
+  background: #e8f8ef;
+}
+
+.chen_auth_badge-disabled {
+  color: #b3261e;
+  background: #fdecec;
+}
+
+.chen_auth_badge-admin {
+  color: #1d4ed8;
+  background: #e9f0ff;
+}
+
+.chen_auth_cell-input {
+  width: 130px;
+  height: 32px;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 13px;
+  border: 1px solid var(--chen_auth_border);
+  border-radius: 8px;
+  background: #fff;
+  outline: none;
+}
+
+.chen_auth_cell-input:focus {
+  border-color: var(--chen_auth_primary);
+}
+
+.chen_auth_link-btn {
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--chen_auth_primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.chen_auth_link-btn + .chen_auth_link-btn {
+  margin-left: 12px;
+}
+
+.chen_auth_link-btn-danger {
+  color: #cf2f2f;
+}
+
+.chen_auth_link-btn:hover {
+  text-decoration: underline;
+}
+
+.chen_auth_empty {
+  padding: 26px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--chen_auth_muted);
+}
+
+@media (max-width: 640px) {
+  .chen_auth_card {
+    padding: 26px 20px 22px;
+  }
+  .chen_auth_title {
+    font-size: 22px;
+  }
+}

@@ -1,0 +1,316 @@
+/* 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-09 | 大模型：DeepSeek-V4-Flash */
+/* 功能：图文列表页面样式 */
+
+body {
+  background: #eef3f9;
+}
+
+.chen_article-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 72px 20px 40px;
+}
+
+.chen_article-head {
+  margin-bottom: 20px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #1f6f8b, #2b6cb0);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(31, 65, 105, 0.22);
+}
+
+.chen_article-title {
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+
+.chen_article-sub {
+  margin-top: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* 列表：桌面端两列，窄屏单列 */
+.chen_article-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.chen_article-empty {
+  grid-column: 1 / -1;
+  padding: 40px;
+  text-align: center;
+  font-size: 14px;
+  color: #8fa2b8;
+  background: #fff;
+  border-radius: 14px;
+}
+
+.chen_article-item {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(30, 50, 80, 0.07);
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+
+.chen_article-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(30, 50, 80, 0.16);
+}
+
+.chen_article-pic {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.chen_article-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 12px;
+}
+
+.chen_article-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f3350;
+  line-height: 1.45;
+}
+
+.chen_article-summary {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #62778f;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.chen_article-content {
+  margin-top: 2px;
+  padding-top: 10px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #8fa2b8;
+  border-top: 1px dashed #e6eef7;
+}
+
+.chen_article-meta {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: #9bb0c4;
+}
+
+/* 搜索与刷新工具栏 */
+.chen_article-tools {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chen_article-search {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 9px 14px;
+  border: none;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #1f3350;
+  background: rgba(255, 255, 255, 0.92);
+  outline: none;
+}
+
+.chen_article-search::placeholder {
+  color: #93a6bb;
+}
+
+.chen_article-btn {
+  padding: 9px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.chen_article-btn:hover {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.chen_article-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.chen_article-btn-ai {
+  background: #ffb020;
+  border-color: #ffb020;
+  color: #3a2600;
+  font-weight: 700;
+}
+
+.chen_article-btn-ai:hover {
+  background: #ffc247;
+}
+
+.chen_article-status {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* 卡片顶部标签 */
+.chen_article-tagline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chen_article-badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8a5a00;
+  background: #fff1cc;
+}
+
+.chen_article-badge-seed {
+  color: #4a6a8a;
+  background: #eaf2fb;
+  font-weight: 400;
+}
+
+.chen_article-fav {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  color: #b02a2a;
+  background: #ffe8e8;
+}
+
+/* 点赞按钮 */
+.chen_article-like {
+  margin-left: auto;
+  padding: 4px 12px;
+  border: 1px solid #ffd0d0;
+  border-radius: 14px;
+  font-size: 12px;
+  color: #c0392b;
+  background: #fff5f5;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+
+.chen_article-like:hover {
+  background: #ffe8e8;
+}
+
+.chen_article-like:active {
+  transform: scale(0.96);
+}
+
+.chen_article-like:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.chen_article-like-on {
+  color: #fff;
+  background: #e5484d;
+  border-color: #e5484d;
+}
+
+.chen_article-like-on:hover {
+  background: #d33b40;
+}
+
+/* 接口信息 */
+.chen_article-api {
+  margin-top: 26px;
+  padding-bottom: 20px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(30, 50, 80, 0.07);
+}
+
+.chen_api-url {
+  padding: 0 16px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #62778f;
+  word-break: break-all;
+}
+
+.chen_api-url a {
+  color: #2b6cb0;
+  text-decoration: underline;
+}
+
+.chen_api-sub {
+  margin-top: 2px;
+}
+
+.chen_api-json {
+  margin: 12px 16px 0;
+  padding: 14px;
+  max-height: 300px;
+  overflow: auto;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #d9e7f5;
+  background: #12263a;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+@media (max-width: 720px) {
+  .chen_article-wrap {
+    padding: 64px 14px 30px;
+  }
+  .chen_article-list {
+    grid-template-columns: 1fr;
+  }
+  .chen_article-pic {
+    height: 160px;
+  }
+}
+
+/* 标题跳转详情页 */
+.chen_article-name-link {
+  color: inherit;
+  transition: color 0.25s ease;
+}
+
+.chen_article-name-link:hover {
+  color: #2b6cb0;
+}
+
+/* 阅读全文入口 */
+.chen_article-more {
+  margin-left: auto;
+  font-size: 13px;
+  color: #2b6cb0;
+  transition: transform 0.25s ease;
+}
+
+.chen_article-more:hover {
+  transform: translateX(3px);
+}

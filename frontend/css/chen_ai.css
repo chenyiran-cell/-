@@ -1,0 +1,314 @@
+/* 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-16 | 大模型：Qwen3-VL-32B（图像）、SenseVoiceSmall（语音） */
+/* 功能：AI 图像与语音识别页面样式 */
+
+body {
+  background: #eef3f9;
+}
+
+.chen_ai-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 72px 20px 40px;
+}
+
+.chen_ai-head {
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #1f6f8b, #2b6cb0);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(31, 65, 105, 0.22);
+}
+
+.chen_ai-title {
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+
+.chen_ai-sub {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.chen_ai-card {
+  margin-top: 16px;
+  padding: 20px 22px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(30, 50, 80, 0.07);
+}
+
+.chen_ai-card-title {
+  font-size: 16px;
+  color: #1f3350;
+}
+
+/* 上传区 */
+.chen_ai-drop {
+  margin-top: 16px;
+  padding: 24px 20px;
+  text-align: center;
+  border: 2px dashed #c9dbee;
+  border-radius: 14px;
+  background: #f8fbfe;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.chen_ai-drop:hover,
+.chen_ai-drop-active {
+  border-color: #4a90e2;
+  background: #eef6ff;
+}
+
+.chen_ai-drop-icon {
+  font-size: 26px;
+  color: #4a90e2;
+}
+
+.chen_ai-drop-text {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #22324a;
+}
+
+.chen_ai-drop-tip {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #8fa2b8;
+}
+
+.chen_ai-file-input {
+  display: none;
+}
+
+/* 预览 */
+.chen_ai-preview-box {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f6f9fd;
+  border: 1px solid #e6eef7;
+  text-align: center;
+}
+
+.chen_ai-preview-img {
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: 10px;
+}
+
+.chen_ai-audio {
+  width: 100%;
+}
+
+/* 现场录音 */
+.chen_ai-recorder {
+  margin-top: 16px;
+  padding: 24px 20px;
+  text-align: center;
+  border-radius: 14px;
+  background: #f8fbfe;
+  border: 1px solid #e6eef7;
+}
+
+.chen_ai-rec-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 116px;
+  height: 116px;
+  color: #2b6cb0;
+  border: 2px solid #cfe0f2;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.chen_ai-rec-btn:hover {
+  border-color: #4a90e2;
+  box-shadow: 0 6px 18px rgba(74, 144, 226, 0.18);
+}
+
+.chen_ai-rec-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #e5484d;
+}
+
+.chen_ai-rec-label {
+  font-size: 13px;
+}
+
+.chen_ai-recording {
+  border-color: #e5484d;
+  color: #b3261e;
+  animation: chen_rec_pulse 1.4s ease-out infinite;
+}
+
+@keyframes chen_rec_pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(229, 72, 77, 0.34);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(229, 72, 77, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(229, 72, 77, 0);
+  }
+}
+
+.chen_ai-rec-time {
+  margin-top: 14px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 22px;
+  color: #1f3350;
+}
+
+.chen_ai-rec-hint {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #8fa2b8;
+}
+
+/* 提问与按钮 */
+.chen_ai-question-row {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+}
+
+.chen_ai-question {
+  flex: 1;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #22324a;
+  border: 1px solid #dbe5f0;
+  border-radius: 12px;
+  background: #f8fbfe;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.chen_ai-question:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.14);
+}
+
+.chen_ai-btn {
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0 22px;
+  font-size: 14px;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4a90e2, #2b6cb0);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.chen_ai-btn-wide {
+  width: 100%;
+}
+
+.chen_ai-btn:hover {
+  opacity: 0.92;
+}
+
+.chen_ai-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* 快捷提问 */
+.chen_ai-chips {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chen_ai-chip {
+  padding: 6px 13px;
+  font-size: 12px;
+  color: #2b6cb0;
+  background: #fff;
+  border: 1px solid #d7e4f2;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.chen_ai-chip:hover {
+  background: #eaf2fb;
+}
+
+/* 状态与结果 */
+.chen_ai-status {
+  margin-top: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #62778f;
+  background: #f1f6fd;
+  border-radius: 10px;
+}
+
+.chen_ai-status-success {
+  color: #1f7a43;
+  background: #e9f8ee;
+}
+
+.chen_ai-status-error {
+  color: #b3261e;
+  background: #fdecec;
+}
+
+.chen_ai-answer {
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f6f9fd;
+  border: 1px solid #e6eef7;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #22324a;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.chen_ai-answer-meta {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #dbe5f0;
+  font-size: 12px;
+  color: #8fa2b8;
+}
+
+.chen_ai-api-line {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #62778f;
+}
+
+.chen_ai-api-line a {
+  color: #2b6cb0;
+  text-decoration: underline;
+}
+
+@media (max-width: 620px) {
+  .chen_ai-wrap {
+    padding: 64px 14px 30px;
+  }
+  .chen_ai-question-row {
+    flex-direction: column;
+  }
+}

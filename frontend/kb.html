@@ -1,0 +1,66 @@
+<!-- 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-12 | 大模型：DeepSeek-V4-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库智能客服 - 陈依然 24001010703</title>
+  <link rel="stylesheet" href="css/chen_common.css">
+  <link rel="stylesheet" href="css/chen_kb.css">
+</head>
+<body>
+  <a href="index.html" class="chen_back-home">‹ 返回首页</a>
+
+  <main class="chen_kb-wrap">
+    <header class="chen_kb-head">
+      <h1 class="chen_kb-title">知识库智能客服</h1>
+      <p class="chen_kb-sub">上传 PDF / TXT 资料自动解析入库，基于知识库内容回答用户问题</p>
+    </header>
+
+    <!-- 知识库文件上传模块 -->
+    <section class="chen_kb-card">
+      <h2 class="chen_kb-card-title">知识库文件上传</h2>
+
+      <div class="chen_kb-drop" id="chen_kb-drop">
+        <p class="chen_kb-drop-icon">⇪</p>
+        <p class="chen_kb-drop-text">点击选择文件，或将 PDF / TXT / MD 文件拖到此处</p>
+        <p class="chen_kb-drop-tip">单个文件不超过 10MB，上传后自动切分文本并写入数据库</p>
+        <input class="chen_kb-file-input" type="file" id="chen_kb-file" accept=".pdf,.txt,.md">
+      </div>
+
+      <p class="chen_kb-upload-status" id="chen_kb-upload-status">尚未上传文件</p>
+
+      <h3 class="chen_kb-list-title">已入库文件（<span id="chen_kb-file-count">0</span> 个）</h3>
+      <ul class="chen_kb-file-list" id="chen_kb-file-list">
+        <li class="chen_kb-empty">文件列表加载中…</li>
+      </ul>
+    </section>
+
+    <!-- 知识库问答模块 -->
+    <section class="chen_kb-card">
+      <h2 class="chen_kb-card-title">知识库问答</h2>
+      <form class="chen_kb-ask-form" id="chen_kb-ask-form">
+        <textarea class="chen_kb-ask-input" id="chen_kb-question" rows="2" placeholder="请输入你的问题，例如：会员怎么收费？"></textarea>
+        <button class="chen_kb-ask-btn" type="submit" id="chen_kb-ask-btn">提问</button>
+      </form>
+
+      <div class="chen_kb-answer" id="chen_kb-answer">
+        <p class="chen_kb-answer-placeholder">回答会显示在这里，并标注引用的知识库资料</p>
+      </div>
+    </section>
+
+    <!-- 接口信息 -->
+    <section class="chen_kb-card">
+      <h2 class="chen_kb-card-title">后端接口链接</h2>
+      <p class="chen_kb-api-line">文件上传：<a href="/api/kb/files" target="_blank">POST /api/kb/upload</a></p>
+      <p class="chen_kb-api-line">文件列表：<a href="/api/kb/files" target="_blank">GET /api/kb/files</a></p>
+      <p class="chen_kb-api-line">知识库问答：<a href="/api/kb/files" target="_blank">POST /api/kb/ask</a></p>
+      <pre class="chen_kb-api-json" id="chen_kb-api-json">文件列表接口数据加载中…</pre>
+    </section>
+  </main>
+
+  <script src="js/chen_auth_guard.js"></script>
+  <script src="js/chen_markdown.js"></script>
+  <script src="js/chen_kb.js"></script>
+</body>
+</html>

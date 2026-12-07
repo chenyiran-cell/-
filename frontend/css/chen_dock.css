@@ -1,0 +1,104 @@
+/* 姓名：陈依然 | 学号：24001010703 | 四级项目2 下导航（接入三级项目主要页面） */
+
+/* 底部导航条容器：固定在视口底部居中，宽屏时限制在 720px 内不横跨整屏 */
+.chen_dock {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: calc(100% - 24px);
+  max-width: 720px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e3ebf5;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(30, 50, 80, 0.14);
+  backdrop-filter: blur(8px);
+  box-sizing: border-box;
+}
+
+/* 横向滚动轨道：导航项多于一屏时可左右滑动查看 */
+.chen_dock-track {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chen_dock-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* 两端渐隐，提示还可以继续横向滑动 */
+.chen_dock-track {
+  mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 22px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 22px), transparent 100%);
+}
+
+/* 未选中项：图标 16px、文字 10px，相当于选中项 0.8 的比例 */
+.chen_dock-item {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 46px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  font-size: 10px;
+  line-height: 1.2;
+  color: #8fa2b8;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s, background 0.2s;
+}
+
+.chen_dock-item .iconfont {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.chen_dock-item:hover {
+  color: #2b6cb0;
+  background: #f2f7fd;
+}
+
+/* 当前页项：恢复原尺寸（图标 20px、文字 12px）并高亮，其余项与之形成 0.8 的等比差 */
+.chen_dock-item-active {
+  min-width: 58px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2b6cb0;
+  background: #e9f2fd;
+}
+
+.chen_dock-item-active .iconfont {
+  font-size: 20px;
+}
+
+/* 加上导航后给页面底部留出空间，避免遮挡最后一条内容 */
+body.chen_dock-on {
+  padding-bottom: 84px;
+}
+
+@media (max-width: 420px) {
+  .chen_dock {
+    bottom: 8px;
+    width: calc(100% - 16px);
+  }
+
+  .chen_dock-item {
+    min-width: 44px;
+    padding: 6px 6px;
+  }
+}
+
+/* 窄屏时顶部导航让位给底部导航，避免同一套入口出现两次 */
+@media (max-width: 768px) {
+  body.chen_dock-on .chen_home-nav {
+    display: none;
+  }
+}

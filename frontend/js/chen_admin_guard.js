@@ -21,10 +21,9 @@
     return;
   }
 
-  // 完全未登录：走登录页，登录成功后回到后台
+  // 完全未登录：保留管理员登录卡，由管理员在此输入管理员账号密码
   if (!chenUser || !chenUser.chen_username) {
-    console.warn('【后台守卫】未登录，跳转登录页');
-    window.location.replace('login.html?chen_redirect=' + encodeURIComponent('admin.html'));
+    console.log('【后台守卫】未登录，显示管理员登录卡');
     return;
   }
 

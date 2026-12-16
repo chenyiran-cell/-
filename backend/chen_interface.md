@@ -945,48 +945,7 @@ curl -X POST "http://localhost:8703/api/ai/asr" -F "chen_file=@C:\Windows\Temp\c
 
 ---
 
-## 34. AI 聊天（Supabase Edge Function）
-
-- 接口路径：`https://mtrrbfaqtzcfndnpqknc.supabase.co/functions/v1/chen-ai-chat`
-- 函数名称：`chen-ai-chat`（Deno 运行时，部署在 Supabase，不在本机 backend 目录）
-- HTTP 方法：POST（另支持 OPTIONS 预检，返回 CORS 头）
-- 鉴权：`verify_jwt = true`，请求头需携带 `apikey` 与 `Authorization: Bearer <anon 或 publishable key>`
-- 请求参数（JSON）：
-
-```json
-{
-  "chen_messages": [
-    { "role": "user", "content": "你好，请介绍一下你自己" }
-  ],
-  "chen_summary": "（可选）较早对话的摘要",
-  "chen_username": "24001010703"
-}
-```
-
-  - `chen_messages`：对话历史，role 仅允许 `user` / `assistant`，取最近 20 条，单条最多 4000 字
-  - `chen_summary`：可选，作为 system 消息拼接在对话前
-- 说明：函数在服务端调用 SiliconFlow `POST https://api.siliconflow.cn/v1/chat/completions`，模型 `deepseek-ai/DeepSeek-V4-Flash`；优先读取环境变量 `SILICONFLOW_API_KEY`，未配置时使用内置备用密钥（密钥不下发到前端）
-- 响应格式（成功示例）：
-
-```json
-{
-  "code": 0,
-  "msg": "成功",
-  "data": {
-    "chen_reply": "你好！我是你的中文 AI 助手……",
-    "chen_model": "deepseek-ai/DeepSeek-V4-Flash",
-    "chen_usage": { "prompt_tokens": 42, "completion_tokens": 83, "total_tokens": 125 }
-  }
-}
-```
-
-- 失败示例：`{ "code": 400, "msg": "消息不能为空", "data": null }`、`{ "code": 500, "msg": "大模型接口返回异常（HTTP 401）", "data": null }`
-- 前端页面：`frontend/supabase-chat.html`，逻辑 `frontend/js/chen_supabase_chat.js`，通过本地 supabase-js 的 `functions.invoke('chen-ai-chat')` 调用
-- 修改时间：2026-11-26 15:44
-
----
-
-## 35. 个人中心：账号资料
+## 34. 个人中心：账号资料
 
 - 接口路径：`/api/user/info`
 - HTTP 方法：GET
@@ -1014,7 +973,7 @@ curl -X POST "http://localhost:8703/api/ai/asr" -F "chen_file=@C:\Windows\Temp\c
 
 ---
 
-## 36. 个人中心：修改密码
+## 35. 个人中心：修改密码
 
 - 接口路径：`/api/user/password`
 - HTTP 方法：PUT
@@ -1036,7 +995,7 @@ curl -X POST "http://localhost:8703/api/ai/asr" -F "chen_file=@C:\Windows\Temp\c
 
 ---
 
-## 37. 个人中心：我的点赞
+## 36. 个人中心：我的点赞
 
 - 接口路径：`/api/article/liked`
 - HTTP 方法：GET
@@ -1069,7 +1028,7 @@ curl -X POST "http://localhost:8703/api/ai/asr" -F "chen_file=@C:\Windows\Temp\c
 
 ---
 
-## 38. 后台图文管理（列表 / 新增 / 修改 / 删除）
+## 37. 后台图文管理（列表 / 新增 / 修改 / 删除）
 
 - 接口路径与 HTTP 方法：
   - `GET /api/admin/articles`（列表，搜索 + 分页）
@@ -1133,7 +1092,7 @@ curl -X POST "http://localhost:8703/api/ai/asr" -F "chen_file=@C:\Windows\Temp\c
 
 ---
 
-## 39. 后台天气预报管理（列表 / 新增 / 修改 / 删除）
+## 38. 后台天气预报管理（列表 / 新增 / 修改 / 删除）
 
 - 接口路径与 HTTP 方法：
   - `GET /api/admin/forecast`（列表，搜索 + 分页）
@@ -1174,7 +1133,7 @@ curl -X POST "http://localhost:8703/api/ai/asr" -F "chen_file=@C:\Windows\Temp\c
 
 ---
 
-## 40. 后台新增账号
+## 39. 后台新增账号
 
 - 接口路径：`/api/admin/users`
 - HTTP 方法：POST
@@ -1197,7 +1156,7 @@ curl -X POST "http://localhost:8703/api/ai/asr" -F "chen_file=@C:\Windows\Temp\c
 
 ---
 
-## 41. 后台仪表盘统计（性能优化：并发查询 + 短缓存）
+## 40. 后台仪表盘统计（性能优化：并发查询 + 短缓存）
 
 - 接口路径：`/api/admin/stats`
 - HTTP 方法：GET
@@ -1250,7 +1209,7 @@ curl -X POST "http://localhost:8703/api/ai/asr" -F "chen_file=@C:\Windows\Temp\c
 
 ---
 
-## 42. AI 新闻列表（本机 MySQL）
+## 41. AI 新闻列表（本机 MySQL）
 
 - 接口地址：`GET /api/news/list`
 - 认证：无（前台只读）
@@ -1296,7 +1255,7 @@ curl -X POST "http://localhost:8703/api/ai/asr" -F "chen_file=@C:\Windows\Temp\c
 - 排序规则：`chen_is_top DESC, chen_published_at DESC, chen_id DESC`，置顶的 4 条固定在最前
 - 数据来源：本机 MySQL 库 `chen_dalian_weather` 的 `chen_ai_news` 表（20 条，分类分布 大模型 4 / 产品应用 6 / 研究前沿 4 / 行业动态 4 / 政策与治理 2）
 - 失败示例：分类不在枚举内返回 `{ "code": 400, "msg": "分类不合法", "data": null }`
-- 说明：原方案由前端 supabase-js 直连 Supabase 的 REST 接口，该项目下线后域名无法解析，改为本机接口；`frontend/js/vendor/supabase-js.min.js` 仍保留，供 supabase-chat.html 调用云端 Edge Function 并在失败时降级到 `/api/chat/send`
+- 说明：前端只调用本机后端只读接口，数据库连接与鉴权都在服务端完成，密钥不下发前端；数据落在本机 MySQL 的 `chen_ai_news` 表
 - 修改时间：2026-12-07 18:30
 
 ---

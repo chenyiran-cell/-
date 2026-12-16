@@ -41,7 +41,6 @@
   var CHEN_PAGE_ALIAS = {
     'article-detail.html': 'article.html',
     'register.html': 'login.html',
-    'supabase-chat.html': 'chat.html',
     'database.html': 'kb.html'
   };
 

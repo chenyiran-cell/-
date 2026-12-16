@@ -20,9 +20,9 @@
 
 ```text
 chen/
-├── AGENTS.md                 项目开发规则
+├── agents.md                 项目开发规则
 ├── chenyiran_prompt.md       开发指令记录
-├── readme.md                 项目说明
+├── README.md                 项目说明
 ├── start.bat                 一键启动后端服务
 ├── frontend/                 前端静态资源
 │   ├── index.html            首页（姓名/学号/项目信息 + 页面导航 + canvas 背景）
@@ -78,3 +78,8 @@ chen/
 | `/api/ai/asr` | POST | 上传音频（现场录音转 WAV），大模型语音转写 |
 
 统一响应格式：`{ "code": 0, "msg": "提示信息", "data": {...} }`，`code=0` 表示成功。
+
+## 项目发布
+
+- 仓库地址：<https://github.com/chenyiran-cell/->
+- 分支：`master`，公开仓库，可直接 clone 后按“运行方式”启动。

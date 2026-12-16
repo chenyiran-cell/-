@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>页面说明 · AI 新闻列表 | 陈依然 24001010703</title>
-  <meta name="description" content="前端用 supabase-js 直连 Supabase 的 chen_ai_news 表，支持搜索、分类筛选与分页加载。">
+  <meta name="description" content="前端调用本机后端 GET /api/news/list，读取本机 MySQL 的 chen_ai_news 表，支持搜索、分类筛选与分页加载。">
   <link rel="stylesheet" href="../css/chen_home.css">
 </head>
 <body class="chen_doc-body" data-chen-page="ai-news">
@@ -38,9 +38,9 @@
       <p class="chen_doc-breadcrumb"><a href="../index.html">首页</a> / 页面说明 / 12</p>
 
       <header class="chen_doc-header">
-        <p class="chen_doc-kicker">SUPABASE · PAGE 12</p>
+        <p class="chen_doc-kicker">MYSQL · PAGE 12</p>
         <h1 class="chen_doc-title">AI 新闻列表</h1>
-        <p class="chen_doc-summary">前端用 supabase-js 直连 Supabase 的 chen_ai_news 表，支持搜索、分类筛选与分页加载。</p>
+        <p class="chen_doc-summary">前端调用本机后端 GET /api/news/list，读取本机 MySQL 的 chen_ai_news 表，支持搜索、分类筛选与分页加载。</p>
         <div class="chen_doc-actions">
           <a class="chen_doc-btn chen_doc-btn-primary" href="../ai-news.html">打开 ai-news.html →</a>
           <a class="chen_doc-btn chen_doc-btn-ghost" href="../index.html">返回首页</a>
@@ -49,8 +49,8 @@
 
       <section class="chen_doc-section">
         <h2 class="chen_doc-h2">页面用途</h2>
-<p class="chen_doc-p">展示 Supabase 作为托管数据库的用法：前端只带 publishable key，依靠 RLS 只读策略读取数据。</p><p class="chen_doc-p">新闻按发布时间倒序排列，支持标题 / 摘要关键字搜索与四类分类筛选。</p>
-        <ul class="chen_doc-list"><li>20 条真实业务数据</li><li>关键字搜索</li><li>分类筛选（产品 / 行业 / 研究 / 政策）</li><li>每页 5 条加载更多</li></ul>
+<p class="chen_doc-p">展示本机 MySQL 方案：前端只调用本机后端的只读接口，数据库连接与鉴权都在服务端完成，密钥不下发前端。</p><p class="chen_doc-p">新闻按置顶优先、发布时间倒序排列，支持标题 / 摘要 / 正文关键字搜索与五类分类筛选。</p>
+        <ul class="chen_doc-list"><li>20 条真实业务数据</li><li>关键字搜索</li><li>分类筛选（大模型 / 产品应用 / 研究前沿 / 行业动态 / 政策与治理）</li><li>每页 5 条加载更多</li></ul>
       </section>
 
       <section class="chen_doc-section">
@@ -72,8 +72,8 @@
               <tr><th>HTTP 方法</th><th>接口路径</th><th>用途</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>GET</code></td><td><code>/rest/v1/chen_ai_news?select=*&amp;order=chen_published_at.desc&amp;limit=5&amp;offset=0</code></td><td>PostgREST 自动生成的查询接口，按发布时间倒序分页。</td></tr>
-              <tr><td><code>GET</code></td><td><code>/rest/v1/chen_ai_news?chen_title=ilike.*关键字*&amp;chen_category=eq.产品应用</code></td><td>搜索与分类筛选，两者可组合使用。</td></tr>
+              <tr><td><code>GET</code></td><td><code>/api/news/list?chen_page=1&amp;chen_page_size=5</code></td><td>分页查询，按置顶优先、发布时间倒序返回新闻列表。</td></tr>
+              <tr><td><code>GET</code></td><td><code>/api/news/list?chen_keyword=关键字&amp;chen_category=产品应用</code></td><td>搜索与分类筛选，两者可组合使用。</td></tr>
             </tbody>
           </table>
         </div>
@@ -81,43 +81,54 @@
       <article class="chen_doc-api">
         <div class="chen_doc-api-head">
           <span class="chen_doc-method">GET</span>
-          <span class="chen_doc-path">/rest/v1/chen_ai_news?select=*&amp;order=chen_published_at.desc&amp;limit=5&amp;offset=0</span>
+          <span class="chen_doc-path">/api/news/list?chen_page=1&amp;chen_page_size=5</span>
         </div>
         <div class="chen_doc-api-body">
-          <p class="chen_doc-p">PostgREST 自动生成的查询接口，按发布时间倒序分页。</p>
+          <p class="chen_doc-p">分页查询本机 MySQL 的 chen_ai_news 表，按置顶优先、发布时间倒序分页。</p>
           <div class="chen_doc-field">
             <div class="chen_doc-field-name">
               <span>请求参数 / 调用示例</span>
               <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_ai_news_0_params">复制</button>
             </div>
-            <code class="chen_doc-code" id="chen_cp_ai_news_0_params">GET https://mtrrbfaqtzcfndnpqknc.supabase.co/rest/v1/chen_ai_news?select=*&amp;order=chen_published_at.desc&amp;limit=5&amp;offset=0
-apikey: &lt;publishable key&gt;
-Authorization: Bearer &lt;publishable key&gt;</code>
+            <code class="chen_doc-code" id="chen_cp_ai_news_0_params">GET /api/news/list?chen_page=1&amp;chen_page_size=5
+（本机后端只读接口，前端不携带数据库密钥）</code>
           </div>
           <div class="chen_doc-field">
             <div class="chen_doc-field-name">
               <span>响应格式（JSON 示例）</span>
               <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_ai_news_0_res">复制</button>
             </div>
-            <code class="chen_doc-code" id="chen_cp_ai_news_0_res">[
-  {
-    "chen_id": 1,
-    "chen_title": "通义千问开放新一批多模态能力",
-    "chen_summary": "开发者可在同一接口内完成图文理解与视频摘要。",
-    "chen_category": "产品应用",
-    "chen_source": "阿里云开发者社区",
-    "chen_tags": ["多模态", "API"],
-    "chen_view_count": 1280,
-    "chen_published_at": "2026-11-25T09:20:00+00:00"
+            <code class="chen_doc-code" id="chen_cp_ai_news_0_res">{
+  "code": 0,
+  "msg": "请求成功",
+  "data": {
+    "chen_total": 20,
+    "chen_page": 1,
+    "chen_page_size": 5,
+    "chen_total_page": 4,
+    "chen_list": [
+      {
+        "chen_id": 1,
+        "chen_title": "多模态大模型推理成本再降四成，长上下文成为标配",
+        "chen_summary": "新一代多模态大模型通过稀疏注意力与算子融合，把长文本推理成本降低约四成。",
+        "chen_category": "大模型",
+        "chen_source": "智源观察",
+        "chen_author": "林澈",
+        "chen_tags": ["多模态", "推理成本", "长上下文"],
+        "chen_view_count": 1862,
+        "chen_is_top": true,
+        "chen_published_at": "2026-11-23 09:20:00"
+      }
+    ]
   }
-]</code>
+}</code>
           </div>
         </div>
       </article>
       <article class="chen_doc-api">
         <div class="chen_doc-api-head">
           <span class="chen_doc-method">GET</span>
-          <span class="chen_doc-path">/rest/v1/chen_ai_news?chen_title=ilike.*关键字*&amp;chen_category=eq.产品应用</span>
+          <span class="chen_doc-path">/api/news/list?chen_keyword=关键字&amp;chen_category=产品应用</span>
         </div>
         <div class="chen_doc-api-body">
           <p class="chen_doc-p">搜索与分类筛选，两者可组合使用。</p>
@@ -126,16 +137,16 @@ Authorization: Bearer &lt;publishable key&gt;</code>
               <span>请求参数 / 调用示例</span>
               <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_ai_news_1_params">复制</button>
             </div>
-            <code class="chen_doc-code" id="chen_cp_ai_news_1_params">chen_title=ilike.*大模型*    标题模糊搜索（前端同时匹配摘要）
-chen_category=eq.产品应用     分类精确匹配
-select=*                     返回全部字段</code>
+            <code class="chen_doc-code" id="chen_cp_ai_news_1_params">chen_keyword=大模型        关键字模糊匹配（标题 / 摘要 / 正文）
+chen_category=产品应用      分类精确匹配，all 或省略表示全部
+chen_page=1                  页码，从 1 开始；chen_page_size=5 每页条数</code>
           </div>
           <div class="chen_doc-field">
             <div class="chen_doc-field-name">
               <span>响应格式（JSON 示例）</span>
               <button class="chen_doc-copy" type="button" data-chen-copy="chen_cp_ai_news_1_res">复制</button>
             </div>
-            <code class="chen_doc-code" id="chen_cp_ai_news_1_res">{ "code": 0, "msg": "请求成功", "data": [ /* 与上一条结构相同 */ ] }</code>
+            <code class="chen_doc-code" id="chen_cp_ai_news_1_res">{ "code": 0, "msg": "请求成功", "data": { "chen_total": 20, "chen_list": [ /* 与上一条结构相同 */ ] } }</code>
           </div>
         </div>
       </article>
@@ -144,7 +155,7 @@ select=*                     返回全部字段</code>
       <section class="chen_doc-section">
         <h2 class="chen_doc-h2">实现说明</h2>
         <div class="chen_doc-callout">
-          <ul class="chen_doc-list"><li>数据表 public.chen_ai_news，字段统一 chen_ 前缀，RLS 仅开放 select。</li><li>publishable key 可公开在前端使用，真正的写权限由 RLS 策略控制。</li><li>只修改了 frontend 目录，Supabase 表结构记录在根目录 database.md。</li></ul>
+          <ul class="chen_doc-list"><li>数据表 chen_ai_news 位于本机 MySQL 库 chen_dalian_weather，字段统一 chen_ 前缀。</li><li>数据库连接与鉴权都在后端完成，前端只调用只读接口，密钥不下发前端。</li><li>表结构与种子数据记录在 backend/chen_database.md，接口字段记录在 backend/chen_interface.md。</li></ul>
         </div>
       </section>
 

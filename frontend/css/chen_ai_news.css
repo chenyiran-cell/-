@@ -1,5 +1,5 @@
 /* 姓名：陈依然 | 学号：24001010703 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash */
-/* 功能：AI 新闻列表页面样式（数据来自 Supabase） */
+/* 功能：AI 新闻列表页面样式（数据来自本机 MySQL 的 chen_ai_news 表） */
 
 body {
   background: #eef3f9;

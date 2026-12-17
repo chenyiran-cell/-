@@ -157,3 +157,77 @@ a {
   border: none;
   border-top: 1px solid #dfe6ee;
 }
+
+/* 自定义确认弹窗（替代浏览器原生 confirm） */
+.chen_confirm_mask {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 32, 54, 0.45);
+}
+
+.chen_confirm_mask[hidden] {
+  display: none;
+}
+
+.chen_confirm_card {
+  width: 100%;
+  max-width: 360px;
+  padding: 24px 22px 18px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 48px rgba(15, 32, 54, 0.28);
+  text-align: center;
+}
+
+.chen_confirm_title {
+  margin: 0 0 10px;
+  font-size: 17px;
+  color: #1f3350;
+}
+
+.chen_confirm_text {
+  margin: 0 0 20px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #5d7692;
+  word-break: break-all;
+}
+
+.chen_confirm_actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.chen_confirm_btn {
+  min-width: 96px;
+  padding: 9px 18px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chen_confirm-btn-danger {
+  background: #e5484d;
+  color: #fff;
+}
+
+.chen_confirm-btn-danger:hover {
+  background: #d33b40;
+}
+
+.chen_confirm-btn-ghost {
+  background: #fff;
+  color: #2f6fed;
+  border-color: #dbe5f1;
+}
+
+.chen_confirm-btn-ghost:hover {
+  background: #f3f8ff;
+}

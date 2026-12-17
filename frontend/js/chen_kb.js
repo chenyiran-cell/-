@@ -95,28 +95,30 @@
 
   // 删除单个知识库文件（连同其文本片段与磁盘文件）
   function chen_removeFile(chen_id) {
-    if (!window.confirm('确定删除这份资料吗？删除后引用它的片段将同时失效。')) {
-      return;
-    }
+    // 弹出自定义确认框，确认后才执行删除
+    chen_confirm('确定删除这份资料吗？删除后引用它的片段将同时失效。', { title: '删除确认', okText: '删除' })
+      .then(function (ok) {
+        if (!ok) { return; }
 
-    chen_setStatus('正在删除资料…', '');
+        chen_setStatus('正在删除资料…', '');
 
-    fetch(chen_filesUrl + '/' + chen_id + chen_userQuery, { method: 'DELETE' })
-      .then(function (chen_res) {
-        return chen_res.json();
-      })
-      .then(function (chen_result) {
-        console.log('【知识库】删除接口返回：', chen_result);
-        if (chen_result.code === 0) {
-          chen_setStatus('已删除《' + chen_result.data.chen_file_name + '》，片段同步清理。', 'success');
-          chen_loadFiles();
-        } else {
-          chen_setStatus('删除失败：' + chen_result.msg, 'error');
-        }
-      })
-      .catch(function (chen_err) {
-        chen_setStatus('删除请求失败：' + chen_err.message, 'error');
-        console.error('【知识库】删除请求失败：', chen_err);
+        fetch(chen_filesUrl + '/' + chen_id + chen_userQuery, { method: 'DELETE' })
+          .then(function (chen_res) {
+            return chen_res.json();
+          })
+          .then(function (chen_result) {
+            console.log('【知识库】删除接口返回：', chen_result);
+            if (chen_result.code === 0) {
+              chen_setStatus('已删除《' + chen_result.data.chen_file_name + '》，片段同步清理。', 'success');
+              chen_loadFiles();
+            } else {
+              chen_setStatus('删除失败：' + chen_result.msg, 'error');
+            }
+          })
+          .catch(function (chen_err) {
+            chen_setStatus('删除请求失败：' + chen_err.message, 'error');
+            console.error('【知识库】删除请求失败：', chen_err);
+          });
       });
   }
 

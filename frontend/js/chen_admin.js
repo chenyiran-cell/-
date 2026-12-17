@@ -854,10 +854,15 @@
     chenDeleteBtn.className = 'chen_auth_link-btn chen_auth_link-btn-danger';
     chenDeleteBtn.textContent = '删除';
     chenDeleteBtn.addEventListener('click', function () {
-      if (window.confirm('确定删除' + CHEN_ENTITY_META[chenType].chen_name + '「' +
-        (chenItem.chen_title || chenItem.chen_day_label) + '」吗？删除后不可恢复。')) {
-        chen_deleteEntity(chenType, chenItem.chen_id);
-      }
+      // 拼接删除确认文案（实体名 + 标题/日期）
+      var message = '确定删除' + CHEN_ENTITY_META[chenType].chen_name + '「' +
+        (chenItem.chen_title || chenItem.chen_day_label) + '」吗？删除后不可恢复。';
+      // 弹出自定义确认框，确认后才执行删除
+      chen_confirm(message, { title: '删除确认', okText: '删除' }).then(function (ok) {
+        if (ok) {
+          chen_deleteEntity(chenType, chenItem.chen_id);
+        }
+      });
     });
     chenActionCell.appendChild(chenDeleteBtn);
 

@@ -12,7 +12,7 @@ body {
 }
 
 .chen_chat-app {
-  height: calc(100vh - 56px);
+  height: calc(100vh - 56px - 84px);
   max-width: 760px;
   margin: 56px auto 0;
   display: flex;

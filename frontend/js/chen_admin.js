@@ -77,6 +77,7 @@
   let chenKeyword = '';
   let chenPage = 1;
   let chenTotalPage = 1;
+  let chenPageSize = 10;
   let chenPageCount = 0;
   let chenPendingDelete = null;
 
@@ -393,13 +394,13 @@
       return;
     }
 
-    chenUsers.forEach(function (chenUser) {
+    chenUsers.forEach(function (chenUser, chenIndex) {
       const chenIsAdmin = chenUser.chen_role === 'admin';
       const chenRow = document.createElement('tr');
 
-      // 编号
+      // 编号（按当前页顺序连续编号，不显示数据库主键）
       const chenIdCell = document.createElement('td');
-      chenIdCell.textContent = chenUser.chen_id;
+      chenIdCell.textContent = (chenPage - 1) * chenPageSize + chenIndex + 1;
       chenRow.appendChild(chenIdCell);
 
       // 账号（可编辑）
@@ -504,6 +505,7 @@
       const chenUsers = chenData.chen_list || [];
       chenPage = chenData.chen_page || 1;
       chenTotalPage = chenData.chen_total_page || 1;
+      chenPageSize = chenData.chen_page_size || 10;
 
       chenStat.textContent = '共 ' + (chenData.chen_total || 0) + ' 个账号' +
         (chenKeyword ? '（搜索“' + chenKeyword + '”）' : '') +
@@ -768,8 +770,8 @@
   };
 
   const chenEntityState = {
-    articles: { chen_keyword: '', chen_page: 1, chen_total_page: 1, chen_rows: 0 },
-    forecast: { chen_keyword: '', chen_page: 1, chen_total_page: 1, chen_rows: 0 }
+    articles: { chen_keyword: '', chen_page: 1, chen_total_page: 1, chen_rows: 0, chen_page_size: 8 },
+    forecast: { chen_keyword: '', chen_page: 1, chen_total_page: 1, chen_rows: 0, chen_page_size: 8 }
   };
 
   const chenEntityDom = {
@@ -817,10 +819,10 @@
     return chenTd;
   }
 
-  // 渲染单行数据（图文 / 预报共用）
-  function chen_renderEntityRow(chenType, chenItem) {
+  // 渲染单行数据（图文 / 预报共用），chenSeq 为按列表顺序的展示序号
+  function chen_renderEntityRow(chenType, chenItem, chenSeq) {
     const chenRow = document.createElement('tr');
-    chenRow.appendChild(chen_cell(chenItem.chen_id));
+    chenRow.appendChild(chen_cell(chenSeq));
 
     if (chenType === 'articles') {
       chenRow.appendChild(chen_cell(chenItem.chen_title));
@@ -898,6 +900,7 @@
       chenState.chen_page = chenData.chen_page || 1;
       chenState.chen_total_page = chenData.chen_total_page || 1;
       chenState.chen_rows = chenList.length;
+      chenState.chen_page_size = chenData.chen_page_size || 8;
 
       chenDom.chenTbody.innerHTML = '';
       if (chenList.length === 0) {
@@ -909,8 +912,10 @@
         chenEmptyRow.appendChild(chenEmptyCell);
         chenDom.chenTbody.appendChild(chenEmptyRow);
       } else {
-        chenList.forEach(function (chenItem) {
-          chenDom.chenTbody.appendChild(chen_renderEntityRow(chenType, chenItem));
+        chenList.forEach(function (chenItem, chenIndex) {
+          // 编号按当前页顺序连续编号，不显示数据库主键
+          var chenSeq = (chenState.chen_page - 1) * chenState.chen_page_size + chenIndex + 1;
+          chenDom.chenTbody.appendChild(chen_renderEntityRow(chenType, chenItem, chenSeq));
         });
       }
 

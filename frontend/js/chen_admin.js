@@ -420,7 +420,7 @@
       chenRoleCell.appendChild(chenRoleBadge);
       chenRow.appendChild(chenRoleCell);
 
-      // 状态（可选）
+      // 状态（管理员账号固定为正常，不可修改）
       const chenStatusCell = document.createElement('td');
       const chenStatusSelect = document.createElement('select');
       chenStatusSelect.className = 'chen_auth_cell-input';
@@ -433,6 +433,12 @@
         }
         chenStatusSelect.appendChild(chenOption);
       });
+      if (chenIsAdmin) {
+        // 管理员状态锁定为正常，下拉置灰不可改
+        chenStatusSelect.disabled = true;
+        chenStatusSelect.value = 'active';
+        chenStatusSelect.title = '管理员账号状态固定为正常';
+      }
       chenStatusCell.appendChild(chenStatusSelect);
       chenRow.appendChild(chenStatusCell);
 
@@ -460,7 +466,9 @@
       chenSaveBtn.className = 'chen_auth_link-btn';
       chenSaveBtn.textContent = '保存修改';
       chenSaveBtn.addEventListener('click', function () {
-        chen_updateUser(chenUser.chen_id, chenNameInput.value.trim(), chenStatusSelect.value, chenPwdInput.value);
+        // 管理员状态固定正常，仅普通账号可调整状态
+        var chenSaveStatus = chenIsAdmin ? 'active' : chenStatusSelect.value;
+        chen_updateUser(chenUser.chen_id, chenNameInput.value.trim(), chenSaveStatus, chenPwdInput.value);
       });
       chenActionCell.appendChild(chenSaveBtn);
 

@@ -209,9 +209,13 @@ async function chenAdminUpdate(chenReq, chenRes) {
       }
     }
 
+    // 管理员账号状态固定为正常，不允许被禁用或注销
+    const chenTargetIsAdmin = chenUser.chen_role === 'admin';
+    const chenFinalStatus = chenTargetIsAdmin ? 'active' : (chenStatus || null);
+
     const chenRows = await chenUserModel.chenUpdate(chenId, {
       chen_username: chenUsername || null,
-      chen_status: chenStatus || null,
+      chen_status: chenFinalStatus,
       chen_password: chenPassword ? chenSha256(chenPassword) : null
     });
 
